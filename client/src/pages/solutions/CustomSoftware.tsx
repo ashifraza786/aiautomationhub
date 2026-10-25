@@ -26,15 +26,19 @@ const softwareAreas = [
     icon: LayoutDashboard,
     title: "Business Dashboards",
     description:
-      "Bring important information into one clear workspace instead of managing scattered reports and tools.",
-    items: ["Operational dashboards", "Business reporting", "Role-based views"],
+      "Bring key business information into one clear workspace, making it easier to review performance and monitor daily operations.",
+    items: [
+      "Operational dashboards",
+      "Performance reporting",
+      "Role-based views",
+    ],
   },
   {
     number: "02",
     icon: Users,
     title: "Customer & CRM Systems",
     description:
-      "Manage leads, customer records and relationships around the way your team works.",
+      "Organize customer records, manage enquiries and track sales opportunities around the way your team works.",
     items: ["Lead management", "Customer records", "Sales pipelines"],
   },
   {
@@ -42,7 +46,7 @@ const softwareAreas = [
     icon: Package,
     title: "Inventory & Operations",
     description:
-      "Digitize operational processes that are difficult to manage across spreadsheets and disconnected software.",
+      "Manage stock, orders and operational tasks through workflows designed for your business processes.",
     items: ["Inventory management", "Order tracking", "Stock visibility"],
   },
   {
@@ -50,15 +54,15 @@ const softwareAreas = [
     icon: FileText,
     title: "Billing & Business Tools",
     description:
-      "Create focused software for the repetitive administrative processes that keep your business moving.",
-    items: ["Billing workflows", "Records & documents", "Business reports"],
+      "Simplify recurring administrative work with tools for billing, documentation and business reporting.",
+    items: ["Billing workflows", "Business records", "Operational reports"],
   },
   {
     number: "05",
     icon: Workflow,
     title: "Custom Workflows",
     description:
-      "Design business logic and task flows around your actual requirements rather than forcing a generic process.",
+      "Structure tasks, approvals and process steps around your requirements instead of adapting to a generic workflow.",
     items: ["Approval flows", "Task management", "Process tracking"],
   },
   {
@@ -66,7 +70,7 @@ const softwareAreas = [
     icon: Database,
     title: "Connected Business Data",
     description:
-      "Organize business information so teams can access the right records and work from a more connected system.",
+      "Organize business information so teams can access relevant records and work with a clearer view of shared data.",
     items: ["Centralized records", "Data organization", "Business insights"],
   },
 ];
@@ -75,23 +79,23 @@ const processSteps = [
   {
     number: "01",
     title: "Understand",
-    summary: "Understand the real business requirement.",
+    summary: "Start with a clear understanding of the business need.",
     description:
-      "We explore how your business operates, how information moves and where your existing processes create friction.",
+      "We review how your business operates, how information moves between teams and where existing processes create bottlenecks.",
     points: [
-      "Current workflows",
-      "Team responsibilities",
-      "Existing business tools",
-      "Pain points and constraints",
+      "Existing workflows",
+      "Team roles and responsibilities",
+      "Current tools and systems",
+      "Challenges and constraints",
     ],
-    output: "A clear understanding of the requirement",
+    output: "A clearly defined business requirement",
   },
   {
     number: "02",
     title: "Design",
-    summary: "Plan the right system before building.",
+    summary: "Plan a practical solution before development begins.",
     description:
-      "We translate the requirement into a practical system structure, user experience and workflow.",
+      "We translate the agreed requirements into a system structure, user experience and workflow plan.",
     points: [
       "System structure",
       "User experience",
@@ -103,30 +107,30 @@ const processSteps = [
   {
     number: "03",
     title: "Build",
-    summary: "Build around how your business works.",
+    summary: "Develop software around your actual workflow.",
     description:
-      "We develop the agreed software around the business process instead of forcing the process into a generic tool.",
+      "We build the agreed features around your business processes, with interfaces and functionality shaped by the project requirements.",
     points: [
       "Business-specific features",
-      "Useful user interfaces",
+      "Clear user interfaces",
       "Data and workflow handling",
       "Relevant system connections",
     ],
-    output: "Software shaped around the requirement",
+    output: "A solution built to the agreed scope",
   },
   {
     number: "04",
     title: "Improve",
-    summary: "Make room for the business to evolve.",
+    summary: "Keep the system aligned as your needs change.",
     description:
-      "The system can be reviewed and refined as the business, team and requirements change.",
+      "Review the system over time and identify refinements as workflows, teams and business requirements evolve.",
     points: [
       "Review usability",
       "Refine workflows",
-      "Address new requirements",
-      "Plan future improvements",
+      "Assess new requirements",
+      "Plan future enhancements",
     ],
-    output: "A foundation for ongoing improvement",
+    output: "A clear path for future improvements",
   },
 ];
 
@@ -210,7 +214,7 @@ function Reveal({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-4 text-xs font-medium tracking-[0.04em] text-[#004225] sm:text-[13px]">
+    <p className="editorial-eyebrow mb-4 text-sm font-normal uppercase tracking-[0.06em] text-[#004225]">
       {children}
     </p>
   );
@@ -228,7 +232,7 @@ function SectionHeading({
   return (
     <div className="max-w-3xl">
       <SectionLabel>{eyebrow}</SectionLabel>
-      <h2 className="text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+      <h2 className="editorial-section-heading max-w-3xl text-[34px] font-normal leading-[1.08] tracking-[-0.025em] text-[#24231F] sm:text-[42px] lg:text-[48px]">
         {title}
       </h2>
       <p className="mt-5 text-[15px] leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
@@ -276,11 +280,13 @@ function SystemNode({
   icon: Icon,
   title,
   description,
+  image,
   active = false,
 }: {
   icon: typeof LayoutDashboard;
   title: string;
   description?: string;
+  image?: string;
   active?: boolean;
 }) {
   return (
@@ -291,16 +297,26 @@ function SystemNode({
           : "border-[#E3DDD2] bg-[#FAF9F6]"
       }`}
     >
-      <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
-          active
-            ? "border-[#D9E5DB] bg-white text-[#004225]"
-            : "border-[#E3DDD2] bg-white text-[#5F5B53]"
-        }`}
-      >
-        <Icon size={18} strokeWidth={1.7} />
-      </span>
+      {" "}
+      <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E3DDD2] bg-white sm:h-[72px] sm:w-24">
+        {image ? (
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center">
+            <Icon size={20} strokeWidth={1.7} />
+          </span>
+        )}
 
+        <span className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-tl-lg bg-[#004225] text-white">
+          <Icon size={14} strokeWidth={2} aria-hidden="true" />
+        </span>
+      </span>
       <span className="min-w-0">
         <span className="block text-sm font-semibold text-[#24231F]">
           {title}
@@ -336,6 +352,7 @@ function SystemVisual() {
             icon={Users}
             title="Customers & Leads"
             description="Customer records and enquiries"
+            image="/images/apps/customer-leads.jpg"
           />
 
           <div className="flex justify-center">
@@ -346,6 +363,7 @@ function SystemVisual() {
             icon={LayoutDashboard}
             title="Business Dashboard"
             description="One view of important operations"
+            image="/images/apps/bussiness-dashboard.jpg"
             active
           />
 
@@ -354,22 +372,39 @@ function SystemVisual() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <SystemNode icon={Package} title="Operations" />
-            <SystemNode icon={FileText} title="Billing & Records" />
+            <SystemNode
+              icon={Package}
+              title="Operations"
+              image="/images/apps/operations.jpg"
+            />
+            <SystemNode
+              icon={FileText}
+              title="Billing & Records"
+              image="/images/apps/billing-records.jpg"
+            />
           </div>
         </div>
 
         <div className="mt-4 rounded-xl border border-[#E3DDD2] bg-[#FAF9F6] p-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9E5DB] bg-white text-[#004225]">
-              <BarChart3 size={19} />
+            <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E3DDD2] bg-white sm:h-[72px] sm:w-24">
+              <img
+                src="/images/apps/bussiness-visibility.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-tl-lg bg-[#004225] text-white">
+                <BarChart3 size={14} aria-hidden="true" />
+              </span>
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[#24231F]">
                 Business visibility
               </p>
               <p className="mt-1 text-xs leading-5 text-[#5F5B53]">
-                Relevant information organized around the workflow
+                Business information organized around connected workflows
               </p>
             </div>
           </div>
@@ -400,7 +435,7 @@ function ProcessExperience() {
         <div>
           <p className="text-xs text-[#777167]">Our working method</p>
           <p className="mt-1 text-sm font-semibold text-[#24231F]">
-            From requirement to working system
+            From business requirements to a working solution
           </p>
         </div>
         <span className="rounded-lg bg-[#EAF1EB] px-3 py-1.5 text-xs font-medium text-[#004225]">
@@ -556,17 +591,17 @@ export default function CustomSoftware() {
             </div>
 
             <h1 className="hero-editorial-heading max-w-[620px] text-[44px] font-normal leading-[1.02] tracking-[-0.035em] text-[#24231F] sm:text-[56px] lg:text-[68px]">
-              Software That Fits the Way You Work.
+              Software Built Around Your Business.
             </h1>
             <p className="mt-6 max-w-[580px] text-[16px] leading-7 text-[#5F5B53] sm:text-[17px] sm:leading-[1.85]">
-              Off-the-shelf software may not fit the way your business operates.
-              We build tailored applications around your team's workflows,
-              business data and day-to-day needs.
+              Every business has its own workflows, priorities and operational
+              needs. We build tailored software around the way your team works
+              and the systems your business depends on.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <PrimaryButton href="/start-project">
-                Tell Us What You Need
+                Discuss Your Project
                 <ArrowRight size={16} />
               </PrimaryButton>
               <SecondaryButton href="#software-areas">
@@ -601,21 +636,21 @@ export default function CustomSoftware() {
           <Reveal>
             <SectionHeading
               eyebrow="The business problem"
-              title="Your business should not have to fit the software."
-              description="As businesses grow, spreadsheets, separate tools and manual processes can become difficult to coordinate."
+              title="Your business should not have to adapt to its software."
+              description="As your business grows, disconnected tools, spreadsheets and manual processes can become harder to coordinate."
             />
           </Reveal>
 
           <Reveal delay={0.05} className="space-y-5">
             <p className="text-base leading-8 text-[#5F5B53]">
-              Standard products are built for broad use cases. Your business,
-              however, may have specific approval steps, reporting needs, team
+              Standard products serve broad use cases, while your business may
+              have specific approval steps, reporting needs, team
               responsibilities or operational workflows.
             </p>
             <p className="text-base leading-8 text-[#5F5B53]">
-              Custom software allows those requirements to shape the system
-              instead of forcing your team to work around a tool that does not
-              quite fit.
+              Custom software lets those requirements guide the system, helping
+              your team follow workflows that fit the way your business
+              operates.
             </p>
 
             <div className="rounded-xl border border-[#D9E5DB] bg-[#F2F6F1] p-5 sm:p-6">
@@ -623,8 +658,8 @@ export default function CustomSoftware() {
                 The objective
               </p>
               <p className="mt-2 text-sm leading-7 text-[#5F5B53]">
-                Build the right system for the process, the people and the
-                business requirement.
+                Build a practical system around your processes, your people and
+                your business requirements.
               </p>
             </div>
           </Reveal>
@@ -637,8 +672,8 @@ export default function CustomSoftware() {
           <Reveal>
             <SectionHeading
               eyebrow="What we build"
-              title="Business software for the work that matters."
-              description="From internal tools to operational systems, we can shape the software around your actual requirements."
+              title="Software for the way your business works."
+              description="From internal tools to operational systems, we shape each solution around your requirements and priorities."
             />
           </Reveal>
 
@@ -693,8 +728,8 @@ export default function CustomSoftware() {
           <Reveal>
             <SectionHeading
               eyebrow="One connected system"
-              title="Make your business processes easier to manage."
-              description="Custom software becomes more useful when the parts of the business that depend on each other are designed to work together."
+              title="Bring your business processes into better alignment."
+              description="Connect related workflows and information so teams can manage day-to-day work with greater clarity."
             />
 
             <div className="mt-8 space-y-4">
@@ -756,8 +791,8 @@ export default function CustomSoftware() {
                     Clearer business visibility
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[#5F5B53]">
-                    An illustrative concept of how business information can be
-                    organized around a connected workflow.
+                    An illustration of how business information can be organized
+                    within a connected business system.
                   </p>
                 </div>
               </div>
@@ -772,8 +807,8 @@ export default function CustomSoftware() {
           <Reveal>
             <SectionHeading
               eyebrow="What a system can support"
-              title="Designed around the needs of your team."
-              description="The modules and features depend on your project scope. These examples illustrate common areas a custom business application may cover."
+              title="Built around your team's needs."
+              description="Features and modules depend on your project scope. These examples show common capabilities of a custom business application."
             />
           </Reveal>
 
@@ -807,8 +842,8 @@ export default function CustomSoftware() {
           <Reveal>
             <SectionHeading
               eyebrow="How we build"
-              title="Understand the requirement. Then build the right system."
-              description="A clear process helps keep the software aligned with the business problem from the first discussion through future improvements."
+              title="Understand the need. Design the solution. Build with purpose."
+              description="We follow a structured process that connects business requirements to system design, development and future improvements."
             />
           </Reveal>
 
@@ -820,10 +855,10 @@ export default function CustomSoftware() {
             <div className="flex flex-col gap-3 rounded-xl border border-[#D9E5DB] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>
                 <p className="text-sm font-semibold text-[#24231F]">
-                  Business requirement first. Software second.
+                  Business needs first. Technology with purpose.
                 </p>
                 <p className="mt-1 text-sm leading-6 text-[#5F5B53]">
-                  The implementation should follow the need—not the other way
+                  The solution should follow the business need—not the other way
                   around.
                 </p>
               </div>
@@ -845,14 +880,13 @@ export default function CustomSoftware() {
 
             <SectionLabel>Our principle</SectionLabel>
 
-            <h2 className="text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+            <h2 className="editorial-section-heading text-[32px] font-normal leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
               Good software should make work clearer.
             </h2>
 
             <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
-              We focus on building systems that reduce unnecessary complexity,
-              make information easier to access and give teams a better way to
-              manage the work they already do.
+              We focus on practical systems that organize information, simplify
+              workflows and help teams manage their day-to-day responsibilities.
             </p>
           </Reveal>
         </div>
@@ -866,18 +900,18 @@ export default function CustomSoftware() {
               <div>
                 <SectionLabel>Build what your business needs</SectionLabel>
                 <h2 className="max-w-3xl text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
-                  Have a process that standard software cannot handle?
+                  Need software that fits your business process?
                 </h2>
                 <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
-                  Tell us how your business works, what is slowing the team down
-                  and what you want the system to achieve. We can help turn the
-                  requirement into a practical software solution.
+                  Tell us how your business operates, where your current process
+                  falls short and what you need the system to support. We can
+                  help define a practical solution around those requirements.
                 </p>
               </div>
 
               <div className="flex flex-col items-start gap-3">
                 <PrimaryButton href="/start-project">
-                  Tell Us What You Need
+                  Discuss Your Project
                   <ArrowRight size={16} />
                 </PrimaryButton>
                 <Link
@@ -891,7 +925,7 @@ export default function CustomSoftware() {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#EAE5DC] pt-5 text-xs text-[#777167]">
-              <span>Business problem first</span>
+              <span>Business needs first</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#B8B1A5] sm:block" />
               <span>Technology second</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#B8B1A5] sm:block" />
