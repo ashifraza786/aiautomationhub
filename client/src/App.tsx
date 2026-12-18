@@ -1,3 +1,7 @@
+import Offering, { offerings } from "./pages/Offering";
+import { useLayoutEffect } from "react";
+import { useLocation } from "wouter";
+import Legal from "./pages/Legal";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch } from "wouter";
@@ -24,9 +28,18 @@ import Technology from "./pages/Technology";
 import ERPCaseStudy from "@/pages/ERPCaseStudy";
 import Process from "./pages/Process";
 import About from "./pages/About";
+import AcademicProject from "./pages/AcademicProject";
 import Work from "./pages/Work";
 
 function Router() {
+  const [path] = useLocation();
+  useLayoutEffect(() => {
+    if (
+      !window.location.hash &&
+      /^\/(solutions|services|start-project)(\/|$)/.test(path)
+    )
+      window.scrollTo({ top: 0, behavior: "instant" });
+  }, [path]);
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
@@ -35,6 +48,11 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
 
+          {offerings.map((item) => (
+            <Route key={item.path} path={item.path}>
+              <Offering item={item} />
+            </Route>
+          ))}
           <Route path="/solutions" component={Solutions} />
           <Route path="/solutions/ai-automation" component={AIAutomation} />
           <Route path="/solutions/custom-software" component={CustomSoftware} />
@@ -50,6 +68,10 @@ function Router() {
 
           <Route path="/technology" component={Technology} />
           <Route path="/work" component={Work} />
+          <Route
+            path="/work/ai-based-early-detection-of-medication-non-adherence"
+            component={AcademicProject}
+          />
           <Route path="/process" component={Process} />
           <Route path="/about" component={About} />
 
@@ -64,6 +86,12 @@ function Router() {
             component={AIAutomationCaseStudy}
           />
           <Route path="/work/erp-management-system" component={ERPCaseStudy} />
+          <Route path="/privacy-policy">
+            <Legal policy="privacy" />
+          </Route>
+          <Route path="/terms-and-conditions">
+            <Legal policy="terms" />
+          </Route>
           <Route path="/404" component={NotFound} />
           <Route component={NotFound} />
         </Switch>

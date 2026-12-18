@@ -1,3 +1,4 @@
+import ProjectReview from "./ProjectReview";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -163,7 +164,7 @@ function Reveal({
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-xs font-medium tracking-[0.04em] text-[#004225] sm:text-[13px]">
+    <p className="text-xs font-medium tracking-[0.04em] text-primary sm:text-[13px]">
       {children}
     </p>
   );
@@ -183,11 +184,11 @@ function SectionHeading({
   return (
     <div className={`max-w-3xl ${centered ? "mx-auto text-center" : ""}`}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+      <h2 className="mt-4 text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[44px]">
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-[15px] leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
+        <p className="mt-5 text-[15px] leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           {description}
         </p>
       )}
@@ -205,7 +206,7 @@ function PrimaryButton({
   return (
     <Link
       href={href}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#004225] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#00351E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004225] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F0E8]"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#913012] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EF]"
     >
       {children}
     </Link>
@@ -222,7 +223,7 @@ function SecondaryButton({
   return (
     <a
       href={href}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#DAD5CA] bg-white px-5 py-3 text-[15px] font-medium text-[#24231F] transition-colors hover:border-[#004225]/40 hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004225] focus-visible:ring-offset-2"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#DDD6CA] bg-white px-5 py-3 text-[15px] font-medium text-foreground transition-colors hover:border-[#B83E18]/40 hover:bg-[#FAF6EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18] focus-visible:ring-offset-2"
     >
       {children}
     </a>
@@ -254,28 +255,34 @@ function ArchitectureVisual() {
   ];
 
   return (
-    <div className="w-full rounded-2xl border border-[#E4DFD5] bg-white shadow-[0_12px_40px_rgba(36,35,31,0.05)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[#EAE5DC] px-5 py-4 sm:px-6">
+    <div className="w-full rounded-2xl border border-[#DDD6CA] bg-white shadow-[0_12px_40px_rgba(36,37,36,0.05)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#F6E9DE] px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F0EA] text-[#004225]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F6E9DE] text-primary">
             <Workflow className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#24231F] sm:text-base">
+            <p className="text-sm font-semibold text-foreground sm:text-base">
               Workflow architecture
             </p>
-            <p className="mt-1 text-xs text-[#5F5B53]">Example system design</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Example system design
+            </p>
           </div>
         </div>
-        <span className="rounded-lg bg-[#E8F0EA] px-3 py-1.5 text-xs font-medium text-[#004225]">
+        <span className="rounded-lg bg-[#F6E9DE] px-3 py-1.5 text-xs font-medium text-primary">
           Concept
         </span>
       </div>
 
       <div className="p-4 sm:p-6">
         <div className="mb-5 flex items-center justify-between gap-3">
-          <p className="text-xs font-medium text-[#5F5B53]">Process overview</p>
-          <span className="text-xs text-[#777167]">Illustrative flow</span>
+          <p className="text-xs font-medium text-muted-foreground">
+            Process overview
+          </p>
+          <span className="text-xs text-muted-foreground">
+            Illustrative flow
+          </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -285,15 +292,15 @@ function ArchitectureVisual() {
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-[#E7E2D8] bg-[#FAF9F6] p-3.5 sm:p-5"
+                className="rounded-xl border border-[#E7E2D8] bg-[#FAF6EF] p-3.5 sm:p-5"
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E5DB] bg-[#EAF1EB] text-[#004225]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6CA] bg-[#F6E9DE] text-primary">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-semibold text-[#24231F]">
+                <h3 className="text-sm font-semibold text-foreground">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-5 text-[#5F5B53] sm:text-sm">
+                <p className="mt-2 text-xs leading-5 text-muted-foreground sm:text-sm">
                   {item.description}
                 </p>
               </div>
@@ -302,21 +309,21 @@ function ArchitectureVisual() {
         </div>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#E4DFD5]" />
-          <span className="flex items-center gap-2 text-xs text-[#5F5B53]">
-            <Zap className="h-4 w-4 text-[#004225]" />
+          <div className="h-px flex-1 bg-[#DDD6CA]" />
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Zap className="h-4 w-4 text-primary" />
             Connected actions
           </span>
-          <div className="h-px flex-1 bg-[#E4DFD5]" />
+          <div className="h-px flex-1 bg-[#DDD6CA]" />
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-[#D9E5DB] bg-[#F2F6F1] p-4">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#004225]" />
+        <div className="flex items-start gap-3 rounded-xl border border-[#DDD6CA] bg-[#FAF6EF] p-4">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
           <div>
-            <p className="text-sm font-semibold text-[#24231F]">
+            <p className="text-sm font-semibold text-foreground">
               Traceable outcomes
             </p>
-            <p className="mt-1 text-xs leading-6 text-[#5F5B53] sm:text-sm">
+            <p className="mt-1 text-xs leading-6 text-muted-foreground sm:text-sm">
               Record actions, monitor status, and route uncertain cases to a
               person instead of guessing.
             </p>
@@ -324,12 +331,12 @@ function ArchitectureVisual() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE5DC] px-5 py-3.5 sm:px-6">
-        <span className="text-xs text-[#777167]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F6E9DE] px-5 py-3.5 sm:px-6">
+        <span className="text-xs text-muted-foreground">
           Illustrative architecture
         </span>
-        <span className="flex items-center gap-2 text-xs text-[#5F5B53]">
-          <span className="h-2 w-2 rounded-full bg-[#004225]" />
+        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className="h-2 w-2 rounded-full bg-primary" />
           Human-in-the-loop
         </span>
       </div>
@@ -350,15 +357,15 @@ export default function AIAutomationCaseStudy() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F4F0E8] font-sans text-[#24231F]">
+    <main className="pt-28 min-h-screen overflow-hidden bg-[#FAF6EF] font-sans text-foreground">
       {/* HERO */}
-      <section className="border-b border-[#E3DDD2]">
+      <section className="border-b border-[#DDD6CA]">
         <div className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-10 lg:px-12 lg:pb-28">
           <Reveal className="mb-7">
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#DED8CD] bg-white px-4 py-2 text-sm font-medium text-[#24231F] transition-colors hover:border-[#004225]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004225]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#DDD6CA] bg-white px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-[#B83E18]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -368,17 +375,17 @@ export default function AIAutomationCaseStudy() {
           <Reveal delay={0.04}>
             <nav
               aria-label="Breadcrumb"
-              className="mb-10 flex flex-wrap items-center gap-2 text-sm text-[#777167]"
+              className="mb-10 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
             >
-              <Link href="/" className="hover:text-[#004225]">
+              <Link href="/" className="hover:text-primary">
                 Home
               </Link>
               <ChevronRight className="h-4 w-4" />
-              <Link href="/work" className="hover:text-[#004225]">
+              <Link href="/work" className="hover:text-primary">
                 Work
               </Link>
               <ChevronRight className="h-4 w-4" />
-              <span aria-current="page" className="text-[#24231F]">
+              <span aria-current="page" className="text-foreground">
                 AI Automation Concept
               </span>
             </nav>
@@ -386,32 +393,32 @@ export default function AIAutomationCaseStudy() {
 
           <div className="grid items-center gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14">
             <Reveal delay={0.08}>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-lg border border-[#D9E5DB] bg-white px-3.5 py-2">
-                <span className="h-2 w-2 rounded-full bg-[#004225]" />
-                <span className="text-xs font-medium text-[#004225]">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-lg border border-[#DDD6CA] bg-white px-3.5 py-2">
+                <span className="h-2 w-2 rounded-full bg-primary" />
+                <span className="text-xs font-medium text-primary">
                   Illustrative concept project
                 </span>
               </div>
 
-              <p className="mb-5 text-xs font-medium tracking-[0.06em] text-[#004225] sm:text-[13px]">
+              <p className="mb-5 text-xs font-medium tracking-[0.06em] text-primary sm:text-[13px]">
                 AI AUTOMATION / WORKFLOW DESIGN / INTEGRATIONS
               </p>
 
-              <h1 className="max-w-2xl text-[40px] font-semibold leading-[1.04] tracking-[-0.045em] text-[#24231F] sm:text-6xl lg:text-[64px]">
+              <h1 className="max-w-2xl text-[40px] font-semibold leading-[1.04] tracking-[-0.045em] text-foreground sm:text-6xl lg:text-[64px]">
                 Less repetitive work.
-                <span className="mt-2 block text-[#004225]">
+                <span className="mt-2 block text-primary">
                   More connected operations.
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
+              <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                 Explore a connected workflow that brings incoming requests,
                 AI-assisted understanding, business rules, and everyday tools
                 together—with clear handoffs and people in control.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <PrimaryButton href="/start-project">
+                <PrimaryButton href="/start-project?topic=AI%20Automation">
                   Discuss an automation project
                   <ArrowRight className="h-4 w-4" />
                 </PrimaryButton>
@@ -421,9 +428,9 @@ export default function AIAutomationCaseStudy() {
                 </SecondaryButton>
               </div>
 
-              <div className="mt-8 flex items-start gap-3 border-t border-[#DED8CD] pt-5">
-                <CircleHelp className="mt-0.5 h-4 w-4 shrink-0 text-[#777167]" />
-                <p className="max-w-lg text-xs leading-6 text-[#777167]">
+              <div className="mt-8 flex items-start gap-3 border-t border-[#DDD6CA] pt-5">
+                <CircleHelp className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                <p className="max-w-lg text-xs leading-6 text-muted-foreground">
                   Concept only—not a completed client engagement. No client
                   outcomes or performance metrics are claimed.
                 </p>
@@ -438,7 +445,7 @@ export default function AIAutomationCaseStudy() {
       </section>
 
       {/* PROJECT SNAPSHOT */}
-      <section className="border-b border-[#E3DDD2] bg-[#EEE9DF]">
+      <section className="border-b border-[#DDD6CA] bg-[#FAF6EF]">
         <div className="mx-auto grid max-w-7xl gap-0 px-5 py-2 sm:grid-cols-3 sm:px-8 lg:px-12">
           {[
             {
@@ -459,14 +466,14 @@ export default function AIAutomationCaseStudy() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-start gap-4 border-b border-[#DED8CD] py-5 last:border-0 sm:border-b-0 sm:border-r sm:px-6 sm:py-7 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
+              className="flex items-start gap-4 border-b border-[#DDD6CA] py-5 last:border-0 sm:border-b-0 sm:border-r sm:px-6 sm:py-7 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
             >
-              <span className="pt-1 text-xs font-medium text-[#004225]">
+              <span className="pt-1 text-xs font-medium text-primary">
                 {item.number}
               </span>
               <div>
-                <p className="text-xs text-[#777167]">{item.label}</p>
-                <p className="mt-2 text-sm font-semibold text-[#24231F] sm:text-base">
+                <p className="text-xs text-muted-foreground">{item.label}</p>
+                <p className="mt-2 text-sm font-semibold text-foreground sm:text-base">
                   {item.value}
                 </p>
               </div>
@@ -486,21 +493,21 @@ export default function AIAutomationCaseStudy() {
         </Reveal>
 
         <Reveal delay={0.06} className="space-y-5">
-          <p className="text-base leading-8 text-[#5F5B53]">
+          <p className="text-base leading-8 text-muted-foreground">
             In many growing businesses, requests arrive through different
             channels, information gets copied between tools, and follow-ups rely
             on manual reminders. Those handoffs can make routine work harder to
             track and coordinate.
           </p>
-          <p className="text-base leading-8 text-[#5F5B53]">
+          <p className="text-base leading-8 text-muted-foreground">
             This concept explores how a connected automation layer could
             organize repeatable steps, improve process visibility, and make the
             next action clearer—without attempting to automate every decision.
           </p>
 
-          <div className="rounded-xl border border-[#D9E5DB] bg-white p-5 sm:p-6">
+          <div className="rounded-xl border border-[#DDD6CA] bg-white p-5 sm:p-6">
             <Eyebrow>Design objective</Eyebrow>
-            <p className="mt-3 text-sm leading-7 text-[#5F5B53]">
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
               Reduce repetitive coordination and make work easier to trace. The
               actual scope and impact must be validated against a real business
               workflow before implementation.
@@ -512,7 +519,7 @@ export default function AIAutomationCaseStudy() {
       {/* WORKFLOW */}
       <section
         id="workflow"
-        className="scroll-mt-20 border-y border-[#E3DDD2] bg-[#EEE9DF]"
+        className="scroll-mt-20 border-y border-[#DDD6CA] bg-[#FAF6EF]"
       >
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
           <Reveal>
@@ -530,21 +537,23 @@ export default function AIAutomationCaseStudy() {
 
               return (
                 <Reveal key={step.number} delay={index * 0.05}>
-                  <article className="h-full rounded-2xl border border-[#E3DDD2] bg-white p-5 transition-colors hover:border-[#A7BBAA] sm:p-6">
+                  <article className="h-full rounded-2xl border border-[#DDD6CA] bg-white p-5 transition-colors hover:border-[#A7BBAA] sm:p-6">
                     <div className="mb-7 flex items-center justify-between">
-                      <span className="text-xs font-medium text-[#777167]">
+                      <span className="text-xs font-medium text-muted-foreground">
                         STEP {step.number}
                       </span>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D9E5DB] bg-[#EAF1EB] text-[#004225]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DDD6CA] bg-[#F6E9DE] text-primary">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#777167]">{step.detail}</p>
-                    <h3 className="mt-2 text-[19px] font-semibold text-[#24231F] sm:text-[22px]">
+                    <p className="text-xs text-muted-foreground">
+                      {step.detail}
+                    </p>
+                    <h3 className="mt-2 text-[19px] font-semibold text-foreground sm:text-[22px]">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-7 text-[#5F5B53]">
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">
                       {step.description}
                     </p>
                   </article>
@@ -553,9 +562,9 @@ export default function AIAutomationCaseStudy() {
             })}
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#D9E5DB] bg-white p-4 sm:items-center sm:px-5">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#004225] sm:mt-0" />
-            <p className="text-sm leading-6 text-[#5F5B53]">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#DDD6CA] bg-white p-4 sm:items-center sm:px-5">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary sm:mt-0" />
+            <p className="text-sm leading-6 text-muted-foreground">
               Production workflows require validated logic, appropriate access
               controls, error handling, monitoring, and human escalation paths.
             </p>
@@ -573,22 +582,22 @@ export default function AIAutomationCaseStudy() {
               description="Useful automation combines intelligent processing with integrations, business rules, permissions, and sensible fallback paths."
             />
 
-            <div className="mt-8 flex items-center gap-3 border-t border-[#DED8CD] pt-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9E5DB] bg-white text-[#004225]">
+            <div className="mt-8 flex items-center gap-3 border-t border-[#DDD6CA] pt-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6CA] bg-white text-primary">
                 <Layers3 className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#24231F]">
+                <p className="text-sm font-semibold text-foreground">
                   Designed around the process
                 </p>
-                <p className="mt-1 text-xs text-[#777167]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Not AI for its own sake
                 </p>
               </div>
             </div>
           </Reveal>
 
-          <div className="divide-y divide-[#E3DDD2]">
+          <div className="divide-y divide-[#DDD6CA]">
             {capabilities.map((item, index) => {
               const Icon = item.icon;
 
@@ -596,19 +605,19 @@ export default function AIAutomationCaseStudy() {
                 <Reveal key={item.number} delay={index * 0.04}>
                   <article className="grid gap-4 py-6 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr] sm:gap-5 sm:py-7">
                     <div className="flex items-center gap-4 sm:block">
-                      <span className="text-xs font-medium text-[#777167]">
+                      <span className="text-xs font-medium text-muted-foreground">
                         {item.number}
                       </span>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D9E5DB] bg-white text-[#004225]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DDD6CA] bg-white text-primary">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
 
                     <div>
-                      <h3 className="text-[19px] font-semibold text-[#24231F] sm:text-[22px]">
+                      <h3 className="text-[19px] font-semibold text-foreground sm:text-[22px]">
                         {item.title}
                       </h3>
-                      <p className="mt-2 max-w-xl text-sm leading-7 text-[#5F5B53]">
+                      <p className="mt-2 max-w-xl text-sm leading-7 text-muted-foreground">
                         {item.description}
                       </p>
                     </div>
@@ -621,7 +630,7 @@ export default function AIAutomationCaseStudy() {
       </section>
 
       {/* PROCESS COMPARISON */}
-      <section className="border-y border-[#E3DDD2] bg-[#EEE9DF]">
+      <section className="border-y border-[#DDD6CA] bg-[#FAF6EF]">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
           <Reveal>
             <SectionHeading
@@ -631,15 +640,15 @@ export default function AIAutomationCaseStudy() {
             />
           </Reveal>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[#E3DDD2] bg-white">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white">
             <div className="hidden grid-cols-[0.72fr_1fr_1fr] bg-[#F8F6F1] sm:grid">
-              <div className="p-5 text-xs font-medium text-[#777167]">
+              <div className="p-5 text-xs font-medium text-muted-foreground">
                 Process area
               </div>
-              <div className="border-l border-[#E8E3DA] p-5 text-xs font-medium text-[#777167]">
+              <div className="border-l border-[#F6E9DE] p-5 text-xs font-medium text-muted-foreground">
                 Manual pattern
               </div>
-              <div className="border-l border-[#E8E3DA] bg-[#F2F6F1] p-5 text-xs font-medium text-[#004225]">
+              <div className="border-l border-[#F6E9DE] bg-[#FAF6EF] p-5 text-xs font-medium text-primary">
                 Proposed approach
               </div>
             </div>
@@ -649,32 +658,32 @@ export default function AIAutomationCaseStudy() {
                 key={row.label}
                 className={`grid gap-0 sm:grid-cols-[0.72fr_1fr_1fr] ${
                   index !== comparisons.length - 1
-                    ? "border-b border-[#E8E3DA]"
+                    ? "border-b border-[#F6E9DE]"
                     : ""
                 }`}
               >
-                <div className="bg-[#FAF9F6] px-4 pb-2 pt-4 sm:bg-transparent sm:p-5">
-                  <p className="text-sm font-semibold text-[#24231F]">
+                <div className="bg-[#FAF6EF] px-4 pb-2 pt-4 sm:bg-transparent sm:p-5">
+                  <p className="text-sm font-semibold text-foreground">
                     {row.label}
                   </p>
                 </div>
 
-                <div className="px-4 pb-4 pt-1 sm:border-l sm:border-[#E8E3DA] sm:p-5">
-                  <p className="mb-1.5 text-xs font-medium text-[#777167] sm:hidden">
+                <div className="px-4 pb-4 pt-1 sm:border-l sm:border-[#F6E9DE] sm:p-5">
+                  <p className="mb-1.5 text-xs font-medium text-muted-foreground sm:hidden">
                     Manual pattern
                   </p>
-                  <p className="text-sm leading-6 text-[#5F5B53]">
+                  <p className="text-sm leading-6 text-muted-foreground">
                     {row.before}
                   </p>
                 </div>
 
-                <div className="border-t border-[#E8E3DA] bg-[#F2F6F1] px-4 py-4 sm:border-l sm:border-t-0 sm:p-5">
-                  <p className="mb-1.5 text-xs font-medium text-[#004225] sm:hidden">
+                <div className="border-t border-[#F6E9DE] bg-[#FAF6EF] px-4 py-4 sm:border-l sm:border-t-0 sm:p-5">
+                  <p className="mb-1.5 text-xs font-medium text-primary sm:hidden">
                     Proposed approach
                   </p>
                   <div className="flex items-start gap-2.5">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#004225]" />
-                    <p className="text-sm leading-6 text-[#24231F]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <p className="text-sm leading-6 text-foreground">
                       {row.after}
                     </p>
                   </div>
@@ -691,23 +700,23 @@ export default function AIAutomationCaseStudy() {
           <Reveal>
             <div className="mb-8">
               <Eyebrow>Inside the workflow</Eyebrow>
-              <h2 className="mt-4 text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+              <h2 className="mt-4 text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[44px]">
                 AI automation, visualized.
               </h2>
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[#5F5B53] sm:text-lg">
+              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground sm:text-lg">
                 A closer look at how AI, business rules, and connected tools
                 work together in a structured automation process.
               </p>
             </div>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#E3DDD2] bg-white shadow-[0_12px_40px_rgba(36,35,31,0.04)]">
+            <figure className="overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white shadow-[0_12px_40px_rgba(36,37,36,0.04)]">
               <img
                 src="/images/ai-automation.png"
                 alt="Illustrative AI automation workflow connecting incoming requests, AI processing, business rules, and connected systems"
                 className="block h-auto w-full object-contain"
                 loading="lazy"
               />
-              <figcaption className="border-t border-[#EAE5DC] px-4 py-3 text-center text-xs text-[#777167] sm:px-6">
+              <figcaption className="border-t border-[#F6E9DE] px-4 py-3 text-center text-xs text-muted-foreground sm:px-6">
                 Illustrative AI automation workflow concept
               </figcaption>
             </figure>
@@ -718,12 +727,12 @@ export default function AIAutomationCaseStudy() {
       {/* INTENDED VALUE AND RELIABILITY */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
         <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-          <Reveal className="rounded-2xl border border-[#D9E5DB] bg-white p-6 sm:p-9 lg:p-10">
+          <Reveal className="rounded-2xl border border-[#DDD6CA] bg-white p-6 sm:p-9 lg:p-10">
             <Eyebrow>05 / Intended business value</Eyebrow>
-            <h2 className="mt-5 max-w-md text-[28px] font-semibold leading-tight tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+            <h2 className="mt-5 max-w-md text-[28px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-3xl">
               Make routine work easier to manage.
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#5F5B53]">
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">
               Potential benefits to evaluate when selecting and validating a
               real workflow.
             </p>
@@ -732,15 +741,15 @@ export default function AIAutomationCaseStudy() {
               {intendedBenefits.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm leading-6 text-[#5F5B53]"
+                  className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#004225]" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   {item}
                 </li>
               ))}
             </ul>
 
-            <p className="mt-8 border-t border-[#E8E3DA] pt-5 text-xs leading-6 text-[#777167]">
+            <p className="mt-8 border-t border-[#F6E9DE] pt-5 text-xs leading-6 text-muted-foreground">
               These are intended benefits, not verified outcomes. Actual results
               depend on the process, data quality, system access, adoption, and
               measurement.
@@ -749,13 +758,13 @@ export default function AIAutomationCaseStudy() {
 
           <Reveal
             delay={0.06}
-            className="rounded-2xl border border-[#E3DDD2] bg-[#FAF9F6] p-6 sm:p-9 lg:p-10"
+            className="rounded-2xl border border-[#DDD6CA] bg-[#FAF6EF] p-6 sm:p-9 lg:p-10"
           >
             <Eyebrow>06 / Reliability by design</Eyebrow>
-            <h2 className="mt-5 max-w-md text-[28px] font-semibold leading-tight tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+            <h2 className="mt-5 max-w-md text-[28px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-3xl">
               Know when to act—and when to ask.
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#5F5B53]">
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">
               A responsible workflow defines what can happen automatically and
               what requires review. It also plans for incomplete data, failed
               integrations, and ambiguous requests.
@@ -767,18 +776,18 @@ export default function AIAutomationCaseStudy() {
                   key={item.title}
                   className={`flex gap-4 py-4 ${
                     index !== reliabilityItems.length - 1
-                      ? "border-b border-[#E3DDD2]"
+                      ? "border-b border-[#DDD6CA]"
                       : ""
                   }`}
                 >
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D9E5DB] bg-white text-[#004225]">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DDD6CA] bg-white text-primary">
                     <Check className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#24231F]">
+                    <h3 className="text-sm font-semibold text-foreground">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-6 text-[#5F5B53]">
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
@@ -790,16 +799,17 @@ export default function AIAutomationCaseStudy() {
       </section>
 
       {/* FINAL CTA */}
+      <ProjectReview slug="ai-automation-case-study" />
       <section className="px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12">
         <Reveal>
-          <div className="mx-auto max-w-7xl rounded-2xl border border-[#D9E5DB] bg-white px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="mx-auto max-w-7xl rounded-2xl border border-[#DDD6CA] bg-white px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
               <div>
                 <Eyebrow>07 / Your workflow, your rules</Eyebrow>
-                <h2 className="mt-5 max-w-3xl text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+                <h2 className="mt-5 max-w-3xl text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[44px]">
                   Have a repetitive process worth simplifying?
                 </h2>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-[#5F5B53] sm:text-lg sm:leading-8">
+                <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                   Start with one clear business problem. Map the current
                   process, identify suitable automation opportunities, and
                   define how success should be measured before building.
@@ -807,11 +817,11 @@ export default function AIAutomationCaseStudy() {
               </div>
 
               <div className="flex flex-col items-start gap-3 lg:items-end">
-                <PrimaryButton href="/start-project">
+                <PrimaryButton href="/start-project?topic=AI%20Automation">
                   Start a project conversation
                   <ArrowUpRight className="h-4 w-4" />
                 </PrimaryButton>
-                <p className="text-xs text-[#777167]">
+                <p className="text-xs text-muted-foreground">
                   Start with the problem, not the tool.
                 </p>
               </div>

@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { productIdeas } from "../layout/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -15,38 +17,35 @@ const stages = [
   {
     number: "01",
     title: "Digital Presence",
-    description:
-      "Create the digital foundation customers can discover and trust.",
+    description: "Collect enquiries through a website or booking form.",
     icon: Globe2,
     color: "blue",
   },
   {
     number: "02",
     title: "Business Systems",
-    description: "Bring tools, information and everyday operations together.",
+    description: "Connect each enquiry to the right customer record.",
     icon: Layers3,
     color: "blue",
   },
   {
     number: "03",
     title: "Automation",
-    description: "Connect lead response, follow-ups and repetitive workflows.",
+    description: "Set rules for reminders and follow-up tasks.",
     icon: Workflow,
     color: "violet",
   },
   {
     number: "04",
     title: "Intelligence",
-    description:
-      "Build toward AI-assisted insights and better-informed decisions.",
+    description: "Use AI to summarise requests for staff review.",
     icon: BrainCircuit,
     color: "violet",
   },
   {
     number: "05",
-    title: "Intelligent Platform",
-    description:
-      "A connected ecosystem that brings systems, automation and intelligence together.",
+    title: "SaaS Platform",
+    description: "Let each team configure its own rules and permissions.",
     icon: Sparkles,
     color: "mint",
   },
@@ -55,6 +54,25 @@ const stages = [
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function FutureVision() {
+  const [selected, setSelected] = useState(0);
+  const product = productIdeas[selected];
+  useEffect(() => {
+    function sync() {
+      const index = productIdeas.findIndex(
+        (p) => location.hash === "#product-" + p.id,
+      );
+      if (index < 0) return;
+      setSelected(index);
+      requestAnimationFrame(() =>
+        document
+          .getElementById("product-ideas")
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const reduceMotion = useReducedMotion();
 
   const reveal = (delay = 0) => ({
@@ -67,6 +85,7 @@ export default function FutureVision() {
   return (
     <section
       id="future-vision"
+      style={{ scrollMarginTop: 116 }}
       aria-labelledby="future-vision-heading"
       className="section-feature section-fade-divider relative isolate overflow-hidden"
     >
@@ -76,7 +95,7 @@ export default function FutureVision() {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute left-1/2 top-[15%] h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-primary/[0.055] blur-[130px]" />
-        <div className="absolute right-[-12%] top-[45%] h-[360px] w-[360px] rounded-full bg-violet/[0.045] blur-[110px]" />
+        <div className="absolute right-[-12%] top-[45%] h-[360px] w-[360px] rounded-full bg-primary/[0.045] blur-[110px]" />
         <div
           className="absolute inset-0 opacity-[0.035]"
           style={{
@@ -94,28 +113,28 @@ export default function FutureVision() {
         <motion.div {...reveal()} className="mx-auto max-w-[900px] text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.055] px-3.5 py-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-40" />
+              <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-primary opacity-40" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-              The bigger picture
+              Future vision · SaaS products
             </span>
           </div>
 
           <h2
             id="future-vision-heading"
+            style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
             className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[64px]"
           >
-            From digital solutions
-            <span className="mt-1 block bg-gradient-to-r from-primary via-[#9AA9FF] to-violet bg-clip-text pb-2 text-transparent">
-              to intelligent business.
+            From custom projects
+            <span className="mt-1 block pb-2 text-primary">
+              to subscription software.
             </span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-[660px] text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-            We see a future where your digital presence, business systems,
-            automation and AI work together — evolving around real business
-            needs, one meaningful step at a time.
+            When several teams face the same problem, we look for ways to turn a
+            custom workflow into software they can configure and reuse.
           </p>
         </motion.div>
 
@@ -129,7 +148,7 @@ export default function FutureVision() {
               The evolution
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Five stages. One connected direction.
+              How a workflow becomes a product.
             </p>
           </div>
 
@@ -144,7 +163,7 @@ export default function FutureVision() {
           {/* Connected rail */}
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-[21px] top-5 w-px bg-gradient-to-b from-primary/50 via-violet/40 to-mint/50 md:hidden"
+            className="absolute bottom-0 left-[21px] top-5 w-px bg-gradient-to-b from-primary/50 via-primary/40 to-primary/50 md:hidden"
           />
 
           <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-5">
@@ -155,16 +174,16 @@ export default function FutureVision() {
 
               const iconColor =
                 stage.color === "mint"
-                  ? "text-mint"
+                  ? "text-primary"
                   : stage.color === "violet"
-                    ? "text-violet"
+                    ? "text-primary"
                     : "text-primary";
 
               const iconSurface =
                 stage.color === "mint"
-                  ? "border-mint/25 bg-mint/[0.07]"
+                  ? "border-primary/25 bg-primary/[0.07]"
                   : stage.color === "violet"
-                    ? "border-violet/25 bg-violet/[0.07]"
+                    ? "border-primary/25 bg-primary/[0.07]"
                     : "border-primary/25 bg-primary/[0.07]";
 
               return (
@@ -174,9 +193,9 @@ export default function FutureVision() {
                   className={[
                     "group relative min-w-0 rounded-2xl border p-5 transition-all duration-300 md:p-5",
                     isAutomation
-                      ? "border-violet/35 bg-gradient-to-br from-violet/[0.12] via-surface to-surface shadow-[0_12px_55px_rgba(139,92,246,0.09)] hover:border-violet/55"
+                      ? "border-primary/35 bg-gradient-to-br from-primary/[0.12] via-surface to-surface shadow-[0_12px_55px_rgba(184,62,24,0.09)] hover:border-primary/55"
                       : isFuture
-                        ? "border-mint/20 bg-gradient-to-br from-mint/[0.06] to-surface hover:border-mint/35"
+                        ? "border-primary/20 bg-gradient-to-br from-primary/[0.06] to-surface hover:border-primary/35"
                         : "border-border/80 bg-surface/65 hover:border-primary/25 hover:bg-elevated/80",
                   ].join(" ")}
                 >
@@ -185,9 +204,9 @@ export default function FutureVision() {
                       className={[
                         "font-mono text-[11px] tracking-[0.14em]",
                         isFuture
-                          ? "text-mint"
+                          ? "text-primary"
                           : isAutomation
-                            ? "text-violet"
+                            ? "text-primary"
                             : "text-muted-foreground",
                       ].join(" ")}
                     >
@@ -195,13 +214,13 @@ export default function FutureVision() {
                     </span>
 
                     {isAutomation && (
-                      <span className="rounded-full border border-violet/25 bg-violet/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-violet">
+                      <span className="rounded-full border border-primary/25 bg-primary/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-primary">
                         Key enabler
                       </span>
                     )}
 
                     {isFuture && (
-                      <span className="rounded-full border border-mint/20 px-2 py-1 text-[9px] font-medium uppercase tracking-[0.1em] text-mint">
+                      <span className="rounded-full border border-primary/20 px-2 py-1 text-[9px] font-medium uppercase tracking-[0.1em] text-primary">
                         Vision
                       </span>
                     )}
@@ -242,9 +261,9 @@ export default function FutureVision() {
                       className={[
                         "h-1 w-7 rounded-full transition-all duration-300 group-hover:w-11",
                         isFuture
-                          ? "bg-mint/60"
+                          ? "bg-primary/60"
                           : isAutomation
-                            ? "bg-violet/70"
+                            ? "bg-primary/70"
                             : "bg-primary/50",
                       ].join(" ")}
                     />
@@ -264,8 +283,10 @@ export default function FutureVision() {
 
         {/* Premium vision panel */}
         <motion.div
+          id="product-ideas"
+          style={{ scrollMarginTop: 116 }}
           {...reveal(0.12)}
-          className="relative mt-8 overflow-hidden rounded-3xl border border-border/80 bg-[#11141B] p-6 sm:p-9 lg:mt-10 lg:p-12"
+          className="relative mt-8 overflow-hidden rounded-3xl border border-border/80 bg-[#242524] p-6 sm:p-9 lg:mt-10 lg:p-12"
         >
           <div
             aria-hidden="true"
@@ -273,60 +294,101 @@ export default function FutureVision() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-[-160px] left-[35%] h-[260px] w-[260px] rounded-full bg-violet/[0.07] blur-[90px]"
+            className="pointer-events-none absolute bottom-[-160px] left-[35%] h-[260px] w-[260px] rounded-full bg-primary/[0.07] blur-[90px]"
           />
 
-          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
-            <div className="max-w-[700px]">
-              <div className="flex items-center gap-2 text-primary">
-                <Sparkles className="h-4 w-4" strokeWidth={1.7} />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                  The vision ahead
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl lg:text-[38px]">
-                Technology should move your business forward.
-              </h3>
-
-              <p className="mt-4 max-w-[620px] text-sm leading-7 text-slate-400 sm:text-base">
-                Start with a real challenge. Connect the right systems. Automate
-                the repetitive work. Then build toward a more intelligent way of
-                operating.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
-                {[
-                  "Business-first thinking",
-                  "Practical automation",
-                  "A connected future",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center gap-2 text-xs text-slate-300"
-                  >
-                    <CheckCircle2
-                      className="h-3.5 w-3.5 text-mint"
-                      strokeWidth={1.8}
-                    />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <a
-              href="/solutions"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(88,112,255,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_38px_rgba(88,112,255,0.32)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141B] lg:self-center"
+          <div className="relative">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#ffad88]">
+              <Network size={17} /> Product roadmap
+            </p>
+            <h3
+              className="mt-3 text-3xl sm:text-4xl text-white"
+              style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
             >
-              Explore Our Solutions
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
+              Five ideas we’re exploring
+            </h3>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-[#eee5dc]">
+              These are early concepts. Subscriptions are unavailable, and
+              pricing and release dates are undecided.
+            </p>
+            <div
+              role="group"
+              aria-label="Product concepts"
+              className="my-6 flex flex-wrap gap-2"
+            >
+              {productIdeas.map(({ icon: Icon, title, id }, i) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={i === selected}
+                  aria-controls="product-detail"
+                  className={
+                    "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffad88] " +
+                    (i === selected
+                      ? "bg-[#f6e9de] text-[#812c10] border-[#f6e9de]"
+                      : "text-white border-white/30 hover:border-[#ffad88]")
+                  }
+                  onClick={() => {
+                    setSelected(i);
+                    history.replaceState(history.state, "", "#product-" + id);
+                  }}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  {title}
+                </button>
+              ))}
+            </div>
+            <div
+              id="product-detail"
+              aria-live="polite"
+              aria-atomic="true"
+              className="border-t border-white/20 pt-6"
+            >
+              <motion.div
+                key={product.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="grid gap-6 lg:grid-cols-[1.5fr_1fr]"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#ffad88]">
+                    {product.audience}
+                  </p>
+                  <h4 className="mt-2 text-xl font-semibold text-white">
+                    {product.title}
+                  </h4>
+                  <p className="mt-2 max-w-2xl text-[#eee5dc] leading-7">
+                    {product.example}
+                  </p>
+                </div>
+                <ul className="grid content-center gap-3">
+                  {product.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-3 text-sm text-white"
+                    >
+                      <CheckCircle2 aria-hidden size={17} color="#ffad88" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
+              <a
+                href="/start-project"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#b83e18] hover:bg-[#973312] px-5 min-h-12 text-white"
+              >
+                Share a requirement <ArrowUpRight size={17} />
+              </a>
+              <a
+                href="/solutions"
+                className="inline-flex items-center gap-2 min-h-12 text-white hover:underline"
+              >
+                Explore our solutions <ArrowRight size={17} />
+              </a>
+            </div>
           </div>
-
           <div
             aria-hidden="true"
             className="absolute right-6 top-6 hidden h-7 w-7 border-r border-t border-white/10 sm:block"
@@ -338,8 +400,8 @@ export default function FutureVision() {
         </motion.div>
 
         <p className="mx-auto mt-5 max-w-[650px] text-center text-[11px] leading-5 text-muted-foreground/75">
-          This roadmap represents our long-term direction. Not every stage
-          represents a currently available product or service.
+          Need a workflow now? Tell us about your requirements for a custom
+          project.
         </p>
       </div>
     </section>

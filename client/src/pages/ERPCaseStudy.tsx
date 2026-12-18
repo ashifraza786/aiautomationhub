@@ -1,3 +1,4 @@
+import ProjectReview from "./ProjectReview";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -69,7 +70,7 @@ export default function ERPCaseStudy() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="pt-28 min-h-screen overflow-hidden bg-background text-foreground">
       {/* 01 — EDITORIAL HERO */}
       <section className="relative px-5 pb-12 pt-8 sm:pb-16 md:px-8 md:pt-10 lg:pb-20">
         <div
@@ -359,6 +360,7 @@ export default function ERPCaseStudy() {
       </section>
 
       {/* 05 — FINAL CTA */}
+      <ProjectReview slug="erp-management-system" />
       <section className="border-t border-border px-5 py-16 sm:py-20 md:px-8 lg:py-24">
         <motion.div
           initial="hidden"
@@ -385,7 +387,7 @@ export default function ERPCaseStudy() {
 
           <div className="flex shrink-0 flex-wrap gap-3">
             <a
-              href="/#contact"
+              href="/start-project?topic=ERP%20%2F%20Business%20System"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Discuss your project

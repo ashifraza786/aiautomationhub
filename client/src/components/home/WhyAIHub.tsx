@@ -1,3 +1,4 @@
+import "./why.css";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -12,127 +13,117 @@ import {
   RefreshCw,
   Sparkles,
   WandSparkles,
-  type LucideIcon,
 } from "lucide-react";
 
 const journey = [
   {
     number: "01",
-    eyebrow: "START WITH THE BUSINESS",
-    title: "Understand before we build.",
+    eyebrow: "Scope",
+    title: "Start with one costly delay.",
     description:
-      "We look at your business goals, current processes and everyday bottlenecks before deciding which technology makes sense.",
-    outcome: "Find the problem worth solving.",
+      "If quotes take days to reach customers, we trace a recent request from the inbox to the sales desk. The first change might be as simple as routing each request to an owner.",
+    outcome: "Agree on a pilot and a baseline for quote turnaround time.",
+    flow: ["New enquiry", "Assign owner", "Track reply"],
     icon: Workflow,
-    flow: ["Business goals", "Workflow research", "Problem identified"],
   },
   {
     number: "02",
-    eyebrow: "MAKE WORK DIGITAL",
-    title: "Bring your operations online.",
+    eyebrow: "Compatibility",
+    title: "Keep the tools your team knows.",
     description:
-      "We identify where digital tools can replace scattered records, disconnected information and manual ways of working.",
-    outcome: "Create a stronger digital foundation.",
+      "We check how your current systems share data before recommending a replacement. For example, a website enquiry can create a record in the CRM your sales team already uses.",
+    outcome: "Know which tools can stay and where an integration is needed.",
+    flow: ["Web form", "Check details", "Update CRM"],
     icon: Globe2,
-    flow: ["Manual processes", "Digital information", "Organized operations"],
   },
   {
     number: "03",
-    eyebrow: "CONNECT THE SYSTEMS",
-    title: "Build around your workflow.",
+    eyebrow: "Control",
+    title: "Keep people in charge of exceptions.",
     description:
-      "When needed, we design custom software, ERP solutions and integrations that fit the way your team actually works.",
-    outcome: "Make the right systems work together.",
+      "You decide which actions need approval. A routine invoice reminder can go out automatically, while a disputed balance goes to a member of your accounts team.",
+    outcome:
+      "Set clear approval rules and name the person who handles exceptions.",
+    flow: ["Check balance", "Flag dispute", "Team review"],
     icon: Blocks,
-    flow: ["Business requirements", "Software and ERP", "Connected workflow"],
   },
   {
     number: "04",
-    eyebrow: "AUTOMATE WHAT MATTERS",
-    title: "Give repetitive work a better way.",
+    eyebrow: "Accountability",
+    title: "Choose a result you can measure.",
     description:
-      "We find suitable opportunities to automate repeatable tasks, reduce unnecessary handoffs and free up time for valuable work.",
-    outcome: "Less manual effort. More room to grow.",
+      "We agree on a measure with you before building. For a booking pilot, compare the share of missed calls that lead to appointments before and after the change.",
+    outcome: "Use the same measure to decide whether to expand the pilot.",
+    flow: ["Baseline", "Pilot", "Compare"],
     icon: Sparkles,
-    flow: ["Repetitive tasks", "Practical automation", "Work moves forward"],
   },
 ];
-
-type Service = {
-  name: string;
-  label: string;
-  description: string;
-  icon: LucideIcon;
-  steps: string[];
-};
-
-const services: Service[] = [
+const services = [
   {
     name: "Automation",
-    label: "LET ROUTINE WORK FLOW",
+    label: "Avoid duplicate reminders",
     description:
-      "Identify repeatable tasks and design workflows that reduce manual effort where automation makes sense.",
+      "Check the latest payment record before sending a reminder. If the customer has paid, stop the message.",
+    steps: ["Due invoice", "Check ledger", "Send or skip"],
     icon: RefreshCw,
-    steps: ["Trigger", "Workflow", "Action"],
   },
   {
     name: "Custom Software",
-    label: "SOFTWARE THAT FITS",
+    label: "Give every repair a clear owner",
     description:
-      "Design business tools around your actual requirements instead of forcing every process into a generic product.",
+      "A repair request stays visible to the service desk until a technician records the fix and the customer confirms it.",
+    steps: ["Log issue", "Assign repair", "Confirm fix"],
     icon: Layers3,
-    steps: ["Requirements", "Custom solution", "Daily operations"],
   },
   {
     name: "ERP Systems",
-    label: "BRING OPERATIONS TOGETHER",
+    label: "Check delivery promises",
     description:
-      "Plan connected business processes and information across the functions that need to work together.",
+      "Show sales staff the quantity available after existing reservations so they can offer a realistic delivery date.",
+    steps: ["Stock count", "Reservations", "Delivery date"],
     icon: Blocks,
-    steps: ["Business functions", "Shared system", "Connected data"],
   },
   {
     name: "Websites",
-    label: "BUILD YOUR DIGITAL PRESENCE",
+    label: "Help customers book directly",
     description:
-      "Create a clear digital home for your business that helps people understand your services and take the next step.",
+      "Show available times on the service page and confirm the slot only after the calendar accepts the booking.",
+    steps: ["Pick service", "Choose time", "Confirm"],
     icon: Globe2,
-    steps: ["Your business", "Digital experience", "Customer action"],
   },
   {
     name: "Integrations",
-    label: "CONNECT YOUR TOOLS",
+    label: "Keep customer records consistent",
     description:
-      "Explore ways to connect existing platforms and reduce avoidable switching, duplication and handoffs.",
+      "Match each incoming order to a customer ID. Send uncertain matches to a person before creating another record.",
+    steps: ["New order", "Match ID", "Sync or flag"],
     icon: Workflow,
-    steps: ["Existing tools", "Integration", "Information flow"],
   },
   {
     name: "AI Solutions",
-    label: "USE AI WITH A PURPOSE",
+    label: "Keep sensitive replies under review",
     description:
-      "Apply AI where it can support a real business task, improve a workflow or help people work with information.",
+      "An assistant can draft answers from approved policy documents. A team member checks refund requests before replying.",
+    steps: ["Read request", "Draft reply", "Staff review"],
     icon: WandSparkles,
-    steps: ["Business need", "Useful AI", "Supported workflow"],
   },
 ];
-
 function SystemDiagram({ steps }: { steps: string[] }) {
   return (
-    <div className="mt-7 grid gap-2 sm:grid-cols-3">
+    <div className="reason-flow">
       {steps.map((step, index) => (
         <div key={step} className="flex min-w-0 items-center gap-2">
-          <div className="flex min-h-[74px] w-full items-center gap-3 rounded-xl border border-[#DCDDD2] bg-white p-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAF0D6] text-xs font-semibold text-[#323B1F]">
+          <div className="flex min-h-[74px] w-full flex-col items-center gap-2 text-center rounded-xl border border-[#DDD6CA] bg-white p-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F6E9DE] text-xs font-semibold text-foreground">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-sm font-medium leading-5 text-[#24251F]">
+            <span className="text-sm font-medium leading-5 text-foreground">
               {step}
             </span>
           </div>
           {index < steps.length - 1 && (
             <ArrowRight
-              className="hidden h-4 w-4 shrink-0 text-[#737663] sm:block"
+              className="hidden h-4 w-4 shrink-0 text-muted-foreground sm:block"
               aria-hidden="true"
             />
           )}
@@ -159,41 +150,40 @@ export default function WhyAIHub() {
     <section
       id="why-ai-automationhub"
       aria-labelledby="why-ai-automationhub-heading"
-      className="why-ai-editorial"
+      className="reason-editorial"
     >
       {/* SECTION ONE — THE APPROACH */}
-      <div className="why-ai-paper">
-        <div className="why-ai-container">
+      <div className="reason-paper">
+        <div className="reason-container">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={transition}
-            className="why-ai-intro"
+            className="reason-intro"
           >
-            <div className="why-ai-meta">
-              <span>WHY AI AUTOMATIONHUB</span>
-              <span>OUR APPROACH / 01</span>
+            <div className="reason-meta">
+              <span>WHY CHOOSE AI AUTOMATION HUB</span>
             </div>
 
-            <div className="why-ai-hero-copy">
+            <div className="reason-hero-copy">
               <h2 id="why-ai-automationhub-heading">
-                Built around your business.
+                Your project.
                 <br />
-                <span>Not just another tool.</span>
+                <span>Your call on what matters.</span>
               </h2>
-              <div className="why-ai-intro-aside">
+              <div className="reason-intro-aside">
                 <ArrowDownRight size={22} strokeWidth={1.5} />
                 <p>
-                  We find what slows you down, then build the digital systems
-                  that help your business work better.
+                  You choose the priorities, the tools worth keeping and the
+                  decisions that need a human check.
                 </p>
               </div>
             </div>
           </motion.div>
 
-          <div className="why-ai-journey">
-            <div className="why-ai-journey-list" aria-label="Our approach">
+          <div className="reason-journey">
+            <div className="reason-journey-list" aria-label="Our approach">
               {journey.map((item, index) => {
                 const Icon = item.icon;
                 const isActive = activeJourney === index;
@@ -202,22 +192,23 @@ export default function WhyAIHub() {
                   <button
                     key={item.number}
                     type="button"
+                    aria-controls="reason-detail"
                     aria-pressed={isActive}
                     onClick={() => setActiveJourney(index)}
-                    className={`why-ai-journey-item ${
+                    className={`reason-journey-item ${
                       isActive ? "is-active" : ""
                     }`}
                   >
-                    <span className="why-ai-journey-number">{item.number}</span>
-                    <span className="why-ai-journey-icon">
+                    <span className="reason-journey-number">{item.number}</span>
+                    <span className="reason-journey-icon">
                       <Icon size={19} strokeWidth={1.6} />
                     </span>
-                    <span className="why-ai-journey-title">
+                    <span className="reason-journey-title">
                       <span>{item.eyebrow}</span>
                       <strong>{item.title}</strong>
                     </span>
                     <ArrowUpRight
-                      className="why-ai-journey-arrow"
+                      className="reason-journey-arrow"
                       size={19}
                       strokeWidth={1.6}
                     />
@@ -231,35 +222,36 @@ export default function WhyAIHub() {
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={transition}
-              className="why-ai-story-panel"
+              className="reason-story-panel"
+              id="reason-detail"
+              aria-live="polite"
             >
-              <div className="why-ai-story-top">
-                <span>THE THINKING BEHIND THE WORK</span>
+              <div className="reason-story-top">
+                <span>Example decision</span>
                 <span>{active.number} / 04</span>
               </div>
 
-              <div className="why-ai-story-body">
-                <p className="why-ai-story-kicker">{active.eyebrow}</p>
+              <div className="reason-story-body">
+                <p className="reason-story-kicker">{active.eyebrow}</p>
                 <h3>{active.title}</h3>
-                <p className="why-ai-story-description">{active.description}</p>
+                <p className="reason-story-description">{active.description}</p>
               </div>
 
               <SystemDiagram steps={active.flow} />
 
-              <div className="why-ai-outcome">
-                <span className="why-ai-check">
+              <div className="reason-outcome">
+                <span className="reason-check">
                   <Check size={15} />
                 </span>
                 <span>
-                  <small>THE OBJECTIVE</small>
+                  <small>What you decide</small>
                   <strong>{active.outcome}</strong>
                 </span>
               </div>
             </motion.div>
           </div>
 
-          <div className="why-ai-paper-footer">
-            <span>BUSINESS FIRST. TECHNOLOGY SECOND.</span>
+          <div className="reason-paper-footer">
             <a href="#process">
               See how we work <ArrowRight size={16} />
             </a>
@@ -268,34 +260,27 @@ export default function WhyAIHub() {
       </div>
 
       {/* SECTION TWO — EXPLORE THE SYSTEMS */}
-      <div className="why-ai-lime">
-        <div className="why-ai-container">
-          <div className="why-ai-lime-heading">
-            <p className="why-ai-lime-eyebrow">
-              FROM PROBLEM TO PRACTICAL SOLUTION
-            </p>
+      <div className="reason-lime">
+        <div className="reason-container">
+          <div className="reason-lime-heading">
+            <p className="reason-lime-eyebrow">EXAMPLES BY SERVICE</p>
             <h2>
-              Systems that do
-              <br />
-              <span>the work you shouldn’t.</span>
+              What that looks like <span>in practice.</span>
             </h2>
-            <p>
-              Explore the digital systems we can shape around your business. The
-              right solution starts with the problem—not the trend.
-            </p>
           </div>
 
           <div
-            className="why-ai-service-pills"
+            className="reason-service-pills"
             aria-label="Explore our solutions"
           >
             {services.map((service) => (
               <button
                 type="button"
                 key={service.name}
+                aria-controls="reason-demo"
                 aria-pressed={activeService === service.name}
                 onClick={() => setActiveService(service.name)}
-                className={`why-ai-service-pill ${
+                className={`reason-service-pill ${
                   activeService === service.name ? "is-active" : ""
                 }`}
               >
@@ -310,49 +295,28 @@ export default function WhyAIHub() {
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={transition}
-            className="why-ai-service-panel"
+            className="reason-service-panel"
+            id="reason-demo"
+            aria-live="polite"
           >
-            <div className="why-ai-service-copy">
-              <div className="why-ai-service-icon">
+            <div className="reason-service-copy">
+              <div className="reason-service-icon">
                 <selectedService.icon size={23} strokeWidth={1.6} />
               </div>
-              <p className="why-ai-service-label">{selectedService.label}</p>
-              <h3>{selectedService.name}</h3>
-              <p className="why-ai-service-description">
+              <p className="reason-service-label">{selectedService.name}</p>
+              <h3>{selectedService.label}</h3>
+              <p className="reason-service-description">
                 {selectedService.description}
               </p>
-              <a href="#process" className="why-ai-service-link">
-                Explore our approach <ArrowRight size={16} />
+              <a href="/start-project" className="reason-service-link">
+                Discuss your project <ArrowRight size={16} />
               </a>
             </div>
 
-            <div className="why-ai-service-visual">
-              <div className="why-ai-visual-header">
-                <span>WORKFLOW CONCEPT</span>
-                <span>
-                  <span className="why-ai-status-dot" />
-                  SYSTEM OVERVIEW
-                </span>
-              </div>
-
-              <div className="why-ai-visual-core">
-                <div className="why-ai-visual-orbit">
-                  <div className="why-ai-visual-node">
-                    <selectedService.icon size={27} strokeWidth={1.5} />
-                  </div>
-                </div>
-                <p>Designed around your workflow</p>
-                <span>Business need → Practical system → Better work</span>
-              </div>
-
+            <div className="reason-service-visual">
               <SystemDiagram steps={selectedService.steps} />
             </div>
           </motion.div>
-
-          <div className="why-ai-lime-footer">
-            <span>NO ONE-SIZE-FITS-ALL SYSTEMS.</span>
-            <span>THE RIGHT TECHNOLOGY FOR THE RIGHT PROBLEM.</span>
-          </div>
         </div>
       </div>
     </section>

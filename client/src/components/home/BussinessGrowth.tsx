@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -18,111 +19,91 @@ const stages = [
   {
     number: "01",
     label: "Build",
-    description: "Create the digital foundation.",
-    items: ["Websites", "E-commerce", "Software", "ERP"],
+    description: "Create a page for one offer.",
+    items: ["Landing page", "Mobile form", "CRM"],
     workflow: [
-      "Map the customer journey",
-      "Build the right digital touchpoints",
-      "Connect core business systems",
+      "Describe the repair service and the areas you cover.",
+      "Ask for a postcode and a preferred callback time.",
+      "Test the form on a phone and check that the enquiry reaches your team.",
     ],
+    metric: "Form completions per landing page visit",
     icon: Wrench,
-    color: "blue",
   },
   {
     number: "02",
     label: "Promote",
-    description: "Reach the right customers.",
-    items: ["Advertising", "Promotion", "Campaigns", "Leads"],
+    description: "Reach people looking for a repair.",
+    items: ["Search ads", "Local SEO", "Campaign tags"],
     workflow: [
-      "Choose the right channels",
-      "Launch targeted campaigns",
-      "Route responses into one lead flow",
+      "Choose local searches that match the repair service.",
+      "Send visitors to the matching service page.",
+      "Tag each campaign so the team can trace an enquiry back to its source.",
     ],
+    metric: "Cost per qualified enquiry by campaign",
     icon: Megaphone,
-    color: "blue",
   },
   {
     number: "03",
     label: "Capture",
-    description: "Turn attention into opportunities.",
-    items: ["Search", "Social", "Website", "CRM"],
+    description: "Give each enquiry an owner.",
+    items: ["Enquiries", "CRM", "Routing"],
     workflow: [
-      "Capture enquiries from each channel",
-      "Record context in the CRM",
-      "Make the next action clear",
+      "Record the service request and campaign source.",
+      "Check for an existing customer before adding a record.",
+      "Assign the request to the team covering that postcode.",
     ],
+    metric: "Enquiries still waiting for an owner",
     icon: MousePointerClick,
-    color: "violet",
   },
   {
     number: "04",
     label: "Automate",
-    description: "Reduce repetitive work.",
-    items: ["Qualification", "Follow-ups", "WhatsApp", "Workflows"],
+    description: "Follow up at the right time.",
+    items: ["Reminders", "Consent", "Handoffs"],
     workflow: [
-      "Trigger the right workflow",
-      "Qualify and route each enquiry",
-      "Run timely follow-ups with human handoff",
+      "Check the customer\u2019s preferred contact method and permission.",
+      "Offer a callback slot and record the reply.",
+      "Stop reminders after a booking or opt-out. Pass unusual requests to staff.",
     ],
+    metric: "Time to first response",
     icon: Bot,
-    color: "blue",
   },
   {
     number: "05",
     label: "Grow",
-    description: "Improve business performance.",
-    items: ["Qualified Leads", "Response", "Efficiency", "Decisions"],
+    description: "Match demand to team capacity.",
+    items: ["Bookings", "Availability", "Budget"],
     workflow: [
-      "Reduce manual bottlenecks",
-      "Improve response consistency",
-      "Use capacity and lead signals to prioritise",
+      "Compare available repair slots with incoming requests by area.",
+      "Flag areas where the team is already fully booked.",
+      "Let the manager review a budget shift toward areas with open slots.",
     ],
+    metric: "Confirmed bookings by service area",
     icon: TrendingUp,
-    color: "mint",
   },
   {
     number: "06",
     label: "Analyze",
-    description: "Learn and improve continuously.",
-    items: ["Visibility", "Signals", "Data", "Insights"],
+    description: "See which campaigns lead to jobs.",
+    items: ["Attribution", "Costs", "Reporting"],
     workflow: [
-      "Bring key signals into view",
-      "Review what is converting",
-      "Feed insights back into the next cycle",
+      "Match completed jobs to the original enquiry source.",
+      "Compare campaign spend with completed jobs and flag missing source data.",
+      "Choose one change to test in the next campaign.",
     ],
+    metric: "Campaign spend per completed job",
     icon: BarChart3,
-    color: "mint",
   },
 ] as const;
 
 type Stage = (typeof stages)[number];
 
-function accentClasses(color: string) {
-  if (color === "mint") {
-    return {
-      text: "text-mint",
-      border: "border-mint/30",
-      background: "bg-mint/[0.07]",
-      glow: "shadow-[0_0_32px_rgba(90,220,180,0.08)]",
-      dot: "bg-mint",
-    };
-  }
-
-  if (color === "violet") {
-    return {
-      text: "text-violet",
-      border: "border-violet/30",
-      background: "bg-violet/[0.07]",
-      glow: "shadow-[0_0_32px_rgba(160,110,255,0.09)]",
-      dot: "bg-violet",
-    };
-  }
-
+function accentClasses() {
   return {
     text: "text-primary",
     border: "border-primary/30",
     background: "bg-primary/[0.07]",
-    glow: "shadow-[0_0_32px_rgba(79,124,255,0.12)]",
+    glow: "shadow-[0_0_32px_rgba(184,62,24,0.12)]",
     dot: "bg-primary",
   };
 }
@@ -143,11 +124,13 @@ function StageButton({
   onSelect,
 }: StageButtonProps) {
   const Icon = stage.icon;
-  const accent = accentClasses(stage.color);
+  const accent = accentClasses();
 
   return (
     <motion.button
       type="button"
+      id={"growth-step-" + stage.number}
+      aria-controls="growth-actions"
       aria-pressed={selected}
       aria-label={`Explore ${stage.label}: ${stage.description}`}
       onClick={onSelect}
@@ -242,10 +225,10 @@ function GrowthVisualization({
 }) {
   const selected = stages[selectedIndex];
   const SelectedIcon = selected.icon;
-  const accent = accentClasses(selected.color);
+  const accent = accentClasses();
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px]">
+    <div className="relative mx-auto w-full max-w-[440px]">
       <div className="relative aspect-square w-full">
         <div
           className="absolute inset-[8%] rounded-full border border-border/70"
@@ -283,10 +266,10 @@ function GrowthVisualization({
           initial={reduceMotion ? false : { opacity: 0.4, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : 0.25 }}
-          className={`absolute left-1/2 top-1/2 z-10 flex aspect-square w-[35%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border ${accent.border} bg-elevated/95 ${accent.glow}`}
+          className={`absolute left-1/2 top-1/2 z-10 flex aspect-square w-[40%] sm:w-[35%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border ${accent.border} bg-elevated/95 ${accent.glow}`}
         >
           <span
-            className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${accent.border} ${accent.background} ${accent.text} sm:h-14 sm:w-14`}
+            className={`flex h-8 w-8 items-center justify-center rounded-2xl border ${accent.border} ${accent.background} ${accent.text} sm:h-14 sm:w-14`}
           >
             <SelectedIcon size={26} strokeWidth={1.6} aria-hidden="true" />
           </span>
@@ -294,7 +277,7 @@ function GrowthVisualization({
             {selected.label}
           </span>
           <span className="mt-1 font-mono text-[9px] text-muted-foreground">
-            SYSTEM {selected.number}
+            STAGE {selected.number}
           </span>
         </motion.div>
 
@@ -309,12 +292,13 @@ function GrowthVisualization({
             "left-[16%] top-[68%]",
             "left-[16%] top-[23%]",
           ];
-          const nodeAccent = accentClasses(stage.color);
+          const nodeAccent = accentClasses();
 
           return (
             <button
               key={stage.number}
               type="button"
+              aria-controls="growth-actions"
               aria-pressed={isSelected}
               aria-label={`Select ${stage.label}`}
               onClick={() => onSelect(index)}
@@ -322,7 +306,7 @@ function GrowthVisualization({
                 positions[index]
               } ${
                 isSelected
-                  ? `${nodeAccent.border} ${nodeAccent.background} ${nodeAccent.text} shadow-[0_0_28px_rgba(79,124,255,0.16)]`
+                  ? `${nodeAccent.border} ${nodeAccent.background} ${nodeAccent.text} shadow-[0_0_28px_rgba(184,62,24,0.16)]`
                   : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
@@ -354,7 +338,7 @@ function GrowthVisualization({
       <div className="mt-2 flex items-center justify-center gap-2 text-center">
         <CircleDot size={13} className="text-primary" aria-hidden="true" />
         <span className="text-[10px] uppercase tracking-[0.13em] text-muted-foreground">
-          One connected growth system
+          Select an icon to explore a stage
         </span>
       </div>
     </div>
@@ -364,13 +348,25 @@ function GrowthVisualization({
 export default function BusinessGrowth() {
   const reducedMotion = useReducedMotion();
   const reduceMotion = Boolean(reducedMotion);
-  const [selectedIndex, setSelectedIndex] = useState(3);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const selectedStage = stages[selectedIndex];
 
+  function choose(index: number) {
+    flushSync(() => setSelectedIndex(index));
+    if (window.innerWidth < 1024) {
+      const panel = document.getElementById("growth-actions");
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView({
+        block: "start",
+        behavior: reduceMotion ? "instant" : "smooth",
+      });
+    }
+  }
   return (
     <section
       id="business-growth"
+      style={{ scrollMarginTop: 116 }}
       aria-labelledby="business-growth-heading"
       className="section-feature section-fade-divider relative overflow-hidden"
     >
@@ -379,7 +375,7 @@ export default function BusinessGrowth() {
         aria-hidden="true"
       >
         <div className="absolute -right-40 top-[8%] h-[420px] w-[420px] rounded-full bg-primary/[0.055] blur-[110px]" />
-        <div className="absolute -left-40 bottom-[5%] h-[340px] w-[340px] rounded-full bg-mint/[0.035] blur-[100px]" />
+        <div className="absolute -left-40 bottom-[5%] h-[340px] w-[340px] rounded-full bg-primary/[0.035] blur-[100px]" />
         <div
           className="absolute inset-0 opacity-[0.045]"
           style={{
@@ -401,21 +397,25 @@ export default function BusinessGrowth() {
           className="section-intro-left"
         >
           <p className="section-eyebrow type-eyebrow">
-            BUILD • PROMOTE • AUTOMATE • GROW
+            BUSINESS GROWTH &amp; DIGITAL MARKETING
           </p>
 
           <h2
             id="business-growth-heading"
+            style={{
+              fontFamily: "DM Serif Display, serif",
+              fontWeight: 400,
+              display: "block",
+            }}
             className="section-title type-section-title max-w-[800px]"
           >
-            Build the Right System.
-            <span className="block text-primary">Then Grow With It.</span>
+            Which campaigns bring in
+            <span className="block text-primary">booked jobs?</span>
           </h2>
 
           <p className="section-description type-body-large max-w-[700px]">
-            Your digital presence is only the beginning. We help businesses
-            build the right technology, reach the right customers, automate
-            operations and use data to make better decisions.
+            Follow a local repair business from its first ad to a completed job.
+            Select a stage to see what the team does and what to measure.
           </p>
         </motion.div>
 
@@ -427,7 +427,7 @@ export default function BusinessGrowth() {
                   THE GROWTH FRAMEWORK
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                  Six systems. One direction.
+                  From search to service.
                 </h3>
               </div>
               <span className="shrink-0 rounded-full border border-border bg-surface/70 px-3 py-1.5 font-mono text-[10px] text-muted-foreground">
@@ -443,7 +443,7 @@ export default function BusinessGrowth() {
                   index={index}
                   selected={selectedIndex === index}
                   reduceMotion={reduceMotion}
-                  onSelect={() => setSelectedIndex(index)}
+                  onSelect={() => choose(index)}
                 />
               ))}
             </div>
@@ -454,19 +454,22 @@ export default function BusinessGrowth() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 SYSTEM OVERVIEW
               </p>
-              <span className="flex items-center gap-2 text-[10px] text-mint">
-                <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-                Connected
+              <span className="flex items-center gap-2 text-[10px] text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                Illustrative example
               </span>
             </div>
 
             <GrowthVisualization
               selectedIndex={selectedIndex}
-              onSelect={setSelectedIndex}
+              onSelect={choose}
               reduceMotion={reduceMotion}
             />
 
             <motion.div
+              id="growth-actions"
+              tabIndex={-1}
+              style={{ scrollMarginTop: 116 }}
               key={selectedStage.number}
               initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -478,7 +481,7 @@ export default function BusinessGrowth() {
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${accentClasses(selectedStage.color).border} ${accentClasses(selectedStage.color).background} ${accentClasses(selectedStage.color).text}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${accentClasses().border} ${accentClasses().background} ${accentClasses().text}`}
                 >
                   <selectedStage.icon
                     size={19}
@@ -491,11 +494,10 @@ export default function BusinessGrowth() {
                     STAGE {selectedStage.number} / 06
                   </p>
                   <h3 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
-                    {selectedStage.label}: the next steps
+                    {selectedStage.label}
                   </h3>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                    {selectedStage.description} Here is how this stage works
-                    within your growth system.
+                    {selectedStage.description}
                   </p>
                 </div>
               </div>
@@ -515,7 +517,26 @@ export default function BusinessGrowth() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-4 rounded-xl bg-[#f6e9de] p-4 text-sm text-[#242524]">
+                <strong className="block mb-1 text-[#963111]">
+                  What to measure
+                </strong>
+                {selectedStage.metric}
+              </div>
             </motion.div>
+            <button
+              type="button"
+              className="lg:hidden min-h-11 text-sm font-bold text-primary"
+              onClick={() => {
+                const el = document.getElementById(
+                  "growth-step-" + selectedStage.number,
+                );
+                el?.focus({ preventScroll: true });
+                el?.scrollIntoView({ block: "center" });
+              }}
+            >
+              Choose another stage ↑
+            </button>
           </div>
         </div>
 
@@ -534,18 +555,18 @@ export default function BusinessGrowth() {
             />
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                THE GROWTH LOOP
+                YOUR NEXT CAMPAIGN
               </p>
               <p className="mt-1.5 max-w-[700px] text-sm leading-6 text-muted-foreground">
-                Build what your business needs today. Connect it to what your
-                business will need tomorrow.
+                Tell us which services you want to promote and how your team
+                handles enquiries today.
               </p>
             </div>
           </div>
 
           <a
             href="/start-project"
-            className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(79,124,255,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-[0_0_34px_rgba(79,124,255,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(184,62,24,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-[0_0_34px_rgba(184,62,24,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Start Your Project
             <ArrowRight

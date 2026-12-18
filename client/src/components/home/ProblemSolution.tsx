@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { PhoneMissed, Receipt, ShieldCheck, Zap, Boxes } from "lucide-react";
+import "./problems.css";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -12,81 +15,93 @@ import {
 import { Link } from "wouter";
 
 const C = {
-  ivory: "#F4F0E8",
-  sage: "#E4E8DF",
-  green: "#004225",
-  charcoal: "#24231F",
-  gray: "#5F5B53",
+  ivory: "#FAF6EF",
+  sage: "#F6E9DE",
+  green: "#B83E18",
+  charcoal: "#242524",
+  gray: "#54534F",
   white: "#FFFFFF",
-  border: "#DDD6C9",
+  border: "#DDD6CA",
 };
 
 const beforeItems = [
   {
-    icon: FileSpreadsheet,
-    image: "/images/apps/excel.svg",
-    label: "Excel / Sheets",
-    description: "Information spread across multiple files",
+    icon: PhoneMissed,
+    label: "Missed calls",
+    description: "A caller hangs up while the front desk is busy.",
+    title: "AI receptionist",
+    steps: [
+      ["Phone", "Missed call"],
+      ["Calendar", "Open slots"],
+      ["Match", "Check availability"],
+      ["Reply", "Offer times"],
+      ["CRM", "Log enquiry"],
+    ],
+    result:
+      "The caller receives a booking link. If they need help, a callback task goes to reception.",
   },
   {
-    icon: MessageCircle,
-    image: "/images/apps/whatsapp.svg",
-    label: "WhatsApp Messages",
-    description: "Important messages can get overlooked",
+    icon: Receipt,
+    label: "Overdue invoices",
+    description: "Staff chase payments that may have already cleared.",
+    title: "Payment recovery",
+    steps: [
+      ["Invoice", "Due date"],
+      ["Ledger", "Payments"],
+      ["Verify", "Check balance"],
+      ["Reminder", "Unpaid only"],
+      ["Review", "Disputes"],
+    ],
+    result:
+      "A reminder goes out only if a balance remains. Disputed invoices go to accounts for review.",
   },
   {
-    icon: Workflow,
-    image: "/images/apps/dataentry.svg",
-    label: "Manual Data Entry",
-    description: "Repetitive tasks take time every day",
+    icon: ShieldCheck,
+    label: "After-hours entry",
+    description: "An unexpected door opening goes unnoticed overnight.",
+    title: "Business monitoring",
+    steps: [
+      ["Door", "Entry time"],
+      ["Roster", "Shift times"],
+      ["Compare", "Check access"],
+      ["Alert", "Duty lead"],
+      ["Log", "Entry details"],
+    ],
+    result:
+      "If the entry falls outside the approved schedule, the duty manager gets the location and time.",
   },
   {
-    icon: BarChart3,
-    image: "/images/apps/workflow.svg",
-    label: "Disconnected Tools",
-    description: "Your tools don't work together",
+    icon: Zap,
+    label: "Energy waste",
+    description: "Equipment keeps drawing power after closing.",
+    title: "Equipment monitoring",
+    steps: [
+      ["Meter", "Power use"],
+      ["Hours", "Shift ends"],
+      ["Detect", "Check idle load"],
+      ["Notify", "Site team"],
+      ["Ticket", "Inspect unit"],
+    ],
+    result:
+      "If power use stays above the idle limit, maintenance gets a ticket identifying the equipment.",
   },
   {
-    icon: FileSpreadsheet,
-    image: "/images/apps/reports.svg",
-    label: "Manual Reports",
-    description: "Reports take time to prepare",
+    icon: Boxes,
+    label: "Stock shortages",
+    description: "A popular item runs out before the next delivery.",
+    title: "Inventory protection",
+    steps: [
+      ["Stock", "Units left"],
+      ["Orders", "Due dates"],
+      ["Forecast", "Check demand"],
+      ["Flag", "Stock gap"],
+      ["Buyer", "Review order"],
+    ],
+    result:
+      "The buyer sees a suggested reorder quantity that accounts for incoming deliveries and expected sales.",
   },
 ];
-
-const afterItems = [
-  {
-    icon: Workflow,
-    image: "/images/apps/website.svg",
-    label: "Website",
-    description: "Digital entry point",
-  },
-  {
-    icon: BarChart3,
-    image: "/images/apps/crm.svg",
-    label: "CRM / ERP",
-    description: "Business data stays connected",
-  },
-  {
-    icon: Bot,
-    image: "/images/apps/ai.svg",
-    label: "AI",
-    description: "Intelligent assistance where useful",
-  },
-  {
-    icon: Workflow,
-    image: "/images/apps/automation.svg",
-    label: "Automation",
-    description: "Repetitive work runs automatically",
-  },
-  {
-    icon: BarChart3,
-    image: "/images/apps/analytics.svg",
-    label: "Analytics",
-    description: "Clear visibility for better decisions",
-  },
-];
-
+type Scenario = (typeof beforeItems)[number];
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0 },
@@ -95,9 +110,13 @@ const fadeUp = {
 function BeforeItem({
   item,
   index,
+  selected,
+  choose,
 }: {
   item: (typeof beforeItems)[number];
   index: number;
+  selected: boolean;
+  choose: () => void;
 }) {
   const Icon = item.icon;
 
@@ -110,12 +129,14 @@ function BeforeItem({
       transition={{ duration: 0.35, delay: index * 0.045 }}
       className="relative"
     >
-      {" "}
-      <div
-        className="flex items-center gap-3 rounded-xl border bg-white px-3.5 py-3 transition-colors duration-200 hover:border-[#004225]/35"
-        style={{ borderColor: C.border }}
+      <button
+        className="problem-choice"
+        type="button"
+        aria-pressed={selected}
+        aria-controls="workflow-example"
+        onClick={choose}
       >
-        <div
+        <span
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
           style={{
             borderColor: C.border,
@@ -123,32 +144,17 @@ function BeforeItem({
             color: C.green,
           }}
         >
-          {item.image ? (
-            <img
-              src={item.image}
-              alt=""
-              className="h-7 w-7 object-contain"
-              aria-hidden="true"
-            />
-          ) : (
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          )}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold" style={{ color: C.charcoal }}>
-            {item.label}
-          </p>
-          <p className="mt-0.5 text-[11px] leading-4" style={{ color: C.gray }}>
+          <Icon size={20} aria-hidden="true" />{" "}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold">{item.label}</span>
+          <span className="block text-xs mt-1" style={{ color: C.gray }}>
             {item.description}
-          </p>
-        </div>
+          </span>
+        </span>
 
-        <span
-          className="h-1.5 w-1.5 shrink-0 rounded-full"
-          style={{ backgroundColor: "#B7B1A5" }}
-          aria-hidden="true"
-        />
-      </div>
+        <ArrowRight size={16} aria-hidden="true" />
+      </button>
       {index < beforeItems.length - 1 && (
         <div className="flex justify-center py-1.5 lg:hidden">
           <div className="h-2.5 w-px" style={{ backgroundColor: C.border }} />
@@ -162,35 +168,24 @@ function SystemNode({
   title,
   subtitle,
   icon: Icon,
-  image,
   className = "",
 }: {
   title: string;
   subtitle: string;
   icon: typeof Workflow;
-  image?: string;
   className?: string;
 }) {
   return (
     <div
-      className={`relative z-10 rounded-xl border bg-white p-3 shadow-[0_3px_10px_rgba(36,35,31,0.045)] ${className}`}
+      className={`relative z-10 rounded-xl border bg-white p-3 shadow-[0_3px_10px_rgba(36,37,36,0.045)] ${className}`}
       style={{ borderColor: C.border }}
     >
-      <div className="flex items-center gap-2.5">
+      <div className="problem-node flex items-center gap-2.5">
         <div
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
           style={{ backgroundColor: C.sage, color: C.green }}
         >
-          {image ? (
-            <img
-              src={image}
-              alt=""
-              className="h-6 w-6 object-contain"
-              aria-hidden="true"
-            />
-          ) : (
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          )}
+          <Icon className="h-4 w-4" aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <p className="text-xs font-semibold" style={{ color: C.charcoal }}>
@@ -205,7 +200,7 @@ function SystemNode({
   );
 }
 
-function ConnectedSystemVisual() {
+function ConnectedSystemVisual({ steps }: Scenario) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -222,7 +217,7 @@ function ConnectedSystemVisual() {
         aria-hidden="true"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(95,91,83,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(95,91,83,0.045) 1px, transparent 1px)",
+            "linear-gradient(rgba(84,83,79,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(84,83,79,0.045) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -245,7 +240,7 @@ function ConnectedSystemVisual() {
             <path
               d={path}
               fill="none"
-              stroke="#004225"
+              stroke="#B83E18"
               strokeWidth="0.4"
               strokeLinecap="round"
               opacity="0.65"
@@ -256,7 +251,7 @@ function ConnectedSystemVisual() {
               <motion.path
                 d={path}
                 fill="none"
-                stroke="#004225"
+                stroke="#B83E18"
                 strokeWidth="0.6"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -272,7 +267,7 @@ function ConnectedSystemVisual() {
 
             {/* Moving data dot */}
             {!reduceMotion && (
-              <circle r="0.8" fill="#004225">
+              <circle r="0.8" fill="#B83E18">
                 <animateMotion
                   path={path}
                   dur={`${2.4 + index * 0.35}s`}
@@ -290,18 +285,16 @@ function ConnectedSystemVisual() {
         {/* Input systems */}
         <div className="flex min-w-0 flex-col justify-center gap-16">
           <SystemNode
-            title="Website"
-            subtitle="Digital entry"
+            title={steps[0][0]}
+            subtitle={steps[0][1]}
             icon={Workflow}
-            image="/images/apps/website.svg"
             className="w-full !p-2 sm:!p-3"
           />
 
           <SystemNode
-            title="CRM / ERP"
-            subtitle="Business data"
+            title={steps[1][0]}
+            subtitle={steps[1][1]}
             icon={BarChart3}
-            image="/images/apps/crm-erp.svg"
             className="w-full !p-2 sm:!p-3"
           />
         </div>
@@ -311,21 +304,21 @@ function ConnectedSystemVisual() {
         <div className="relative flex min-w-0 flex-col items-center justify-center">
           <div
             className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2"
-            style={{ backgroundColor: "rgba(0,66,37,0.28)" }}
+            style={{ backgroundColor: "rgba(184,62,24,0.28)" }}
             aria-hidden="true"
           />
 
           <motion.div
-            className="relative z-10 w-full min-w-0 rounded-xl border bg-white p-2 text-center shadow-[0_5px_20px_rgba(0,66,37,0.07)] sm:p-3"
-            style={{ borderColor: "rgba(0,66,37,0.28)" }}
+            className="relative z-10 w-full min-w-0 rounded-xl border bg-white p-2 text-center shadow-[0_5px_20px_rgba(184,62,24,0.07)] sm:p-3"
+            style={{ borderColor: "rgba(184,62,24,0.28)" }}
             animate={
               reduceMotion
                 ? undefined
                 : {
                     boxShadow: [
-                      "0 5px 20px rgba(0,66,37,0.05)",
-                      "0 8px 24px rgba(0,66,37,0.11)",
-                      "0 5px 20px rgba(0,66,37,0.05)",
+                      "0 5px 20px rgba(184,62,24,0.05)",
+                      "0 8px 24px rgba(184,62,24,0.11)",
+                      "0 5px 20px rgba(184,62,24,0.05)",
                     ],
                   }
             }
@@ -336,25 +329,21 @@ function ConnectedSystemVisual() {
             }}
           >
             <div className="mx-auto flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14">
-              <img
-                src="/images/apps/aiassistant.svg"
-                alt="AI assistant robot"
-                className="h-full w-full object-contain"
-              />
+              <Workflow color={C.green} size={28} aria-hidden="true" />
             </div>
 
             <p
               className="mt-2 text-xs font-semibold sm:text-sm"
               style={{ color: C.charcoal }}
             >
-              AI Assistance
+              {steps[2][0]}
             </p>
 
             <p
               className="mt-1 text-[9px] leading-4 sm:text-[10px]"
               style={{ color: C.gray }}
             >
-              Support for relevant tasks
+              {steps[2][1]}
             </p>
           </motion.div>
 
@@ -379,18 +368,16 @@ function ConnectedSystemVisual() {
         {/* Connected outputs */}
         <div className="flex min-w-0 flex-col justify-center gap-16">
           <SystemNode
-            title="Automation"
-            subtitle="Connected processes"
+            title={steps[3][0]}
+            subtitle={steps[3][1]}
             icon={Workflow}
-            image="/images/apps/automation.svg"
             className="w-full !p-2 sm:!p-3"
           />
 
           <SystemNode
-            title="Analytics"
-            subtitle="Clearer business insights"
+            title={steps[4][0]}
+            subtitle={steps[4][1]}
             icon={BarChart3}
-            image="/images/apps/analytics.svg"
             className="w-full !p-2 sm:!p-3"
           />
         </div>
@@ -430,7 +417,7 @@ function ConnectedSystemVisual() {
   );
 }
 
-function MobileConnectedSystem() {
+function MobileConnectedSystem({ steps }: Scenario) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -440,20 +427,19 @@ function MobileConnectedSystem() {
         style={{ borderColor: C.border, backgroundColor: C.sage }}
       >
         <div className="grid grid-cols-2 gap-2.5">
-          {afterItems.slice(0, 2).map((item) => (
+          {steps.slice(0, 2).map((item) => (
             <SystemNode
-              key={item.label}
-              title={item.label}
-              subtitle={item.description}
-              icon={item.icon}
-              image={item.image}
+              key={item[0]}
+              title={item[0]}
+              subtitle={item[1]}
+              icon={Workflow}
             />
           ))}
         </div>
 
         <div
           className="relative mx-auto my-3 h-10 w-px"
-          style={{ backgroundColor: "rgba(0,66,37,0.35)" }}
+          style={{ backgroundColor: "rgba(184,62,24,0.35)" }}
           aria-hidden="true"
         >
           {!reduceMotion && (
@@ -471,30 +457,26 @@ function MobileConnectedSystem() {
         </div>
 
         <motion.div
-          className="mx-auto w-[190px] rounded-xl border bg-white p-3.5 text-center shadow-[0_5px_22px_rgba(0,66,37,0.08)]"
-          style={{ borderColor: "rgba(0,66,37,0.28)" }}
+          className="mx-auto w-[190px] rounded-xl border bg-white p-3.5 text-center shadow-[0_5px_22px_rgba(184,62,24,0.08)]"
+          style={{ borderColor: "rgba(184,62,24,0.28)" }}
         >
           <div className="mx-auto flex h-12 w-12 items-center justify-center">
-            <img
-              src="/images/apps/aiassistant.svg"
-              alt="AI assistant robot"
-              className="h-full w-full object-contain"
-            />
+            <Workflow color={C.green} size={28} aria-hidden="true" />
           </div>
           <p
             className="mt-2 text-sm font-semibold"
             style={{ color: C.charcoal }}
           >
-            AI + Automation
+            {steps[2][0]}
           </p>
           <p className="mt-0.5 text-[10px]" style={{ color: C.gray }}>
-            Connected business workflow
+            {steps[2][1]}
           </p>
         </motion.div>
 
         <div
           className="relative mx-auto my-3 h-10 w-px"
-          style={{ backgroundColor: "rgba(0,66,37,0.35)" }}
+          style={{ backgroundColor: "rgba(184,62,24,0.35)" }}
           aria-hidden="true"
         >
           {!reduceMotion && (
@@ -512,13 +494,12 @@ function MobileConnectedSystem() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          {afterItems.slice(3).map((item) => (
+          {steps.slice(3).map((item) => (
             <SystemNode
-              key={item.label}
-              title={item.label}
-              subtitle={item.description}
-              icon={item.icon}
-              image={item.image}
+              key={item[0]}
+              title={item[0]}
+              subtitle={item[1]}
+              icon={Workflow}
             />
           ))}
         </div>
@@ -541,6 +522,17 @@ function MobileConnectedSystem() {
 }
 
 export default function ProblemSolution() {
+  const [selected, select] = useState(0);
+  const active = beforeItems[selected];
+  function choose(index: number) {
+    select(index);
+    if (window.matchMedia("(max-width:1023px)").matches) {
+      const panel = document.getElementById("workflow-example");
+      panel?.focus({ preventScroll: true });
+      panel?.scrollIntoView({ block: "start" });
+    }
+  }
+
   return (
     <section
       id="problem-solution"
@@ -560,7 +552,7 @@ export default function ProblemSolution() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45 }}
           >
-            YOUR BUSINESS. YOUR WORKFLOW.
+            BUSINESS PROBLEMS WE SOLVE
           </motion.p>
           <motion.h2
             id="problem-solution-heading"
@@ -572,7 +564,7 @@ export default function ProblemSolution() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.05 }}
           >
-            Is Manual Work Slowing Your Business Down?
+            Where does work slip through the cracks?
           </motion.h2>
 
           <motion.p
@@ -584,9 +576,8 @@ export default function ProblemSolution() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Spreadsheets, scattered messages and repetitive tasks make daily
-            work harder than it needs to be. We connect your tools and workflows
-            into one more organised, efficient way to run your business.
+            Choose a problem to see what triggers the workflow, what the system
+            checks and when your team steps in.
           </motion.p>
         </div>
 
@@ -597,7 +588,7 @@ export default function ProblemSolution() {
             style={{
               backgroundColor: C.white,
               borderColor: C.border,
-              boxShadow: "0 8px 28px rgba(36,35,31,0.035)",
+              boxShadow: "0 8px 28px rgba(36,37,36,0.035)",
             }}
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -619,7 +610,7 @@ export default function ProblemSolution() {
                   className="mt-2 text-xl font-semibold tracking-[-0.02em]"
                   style={{ color: C.charcoal }}
                 >
-                  Disconnected Processes
+                  Everyday problems
                 </h3>
               </div>
 
@@ -632,13 +623,19 @@ export default function ProblemSolution() {
                 }}
               >
                 <X className="h-3 w-3" aria-hidden="true" />
-                Manual Work
+                Select one
               </div>
             </div>
 
             <div className="mt-5 space-y-2">
               {beforeItems.map((item, index) => (
-                <BeforeItem key={item.label} item={item} index={index} />
+                <BeforeItem
+                  key={item.label}
+                  item={item}
+                  index={index}
+                  selected={index === selected}
+                  choose={() => choose(index)}
+                />
               ))}
             </div>
 
@@ -646,14 +643,14 @@ export default function ProblemSolution() {
               className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-[11px]"
               style={{ borderColor: C.border, color: C.gray }}
             >
-              <span>Too many manual steps</span>
-              <span>More room for errors</span>
+              <span>{active.label}</span>
+              <span>Example 0{selected + 1} / 05</span>
             </div>
           </motion.article>
 
           {/* Transformation indicator */}
           <motion.div
-            className="flex items-center justify-center lg:flex-col"
+            className="relative flex items-center justify-center lg:flex-col lg:w-16"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -663,10 +660,10 @@ export default function ProblemSolution() {
               className="hidden h-full w-px lg:block"
               style={{
                 background:
-                  "linear-gradient(to bottom, transparent, rgba(0,66,37,0.3), transparent)",
+                  "linear-gradient(to bottom, transparent, rgba(184,62,24,0.3), transparent)",
               }}
             />
-            <div className="flex items-center gap-3 lg:absolute">
+            <div className="flex items-center gap-3 lg:absolute lg:flex-col lg:bg-[#faf6ef] lg:py-2">
               <div
                 className="hidden h-px w-8 sm:block lg:hidden"
                 style={{ backgroundColor: C.border }}
@@ -674,13 +671,13 @@ export default function ProblemSolution() {
               <div
                 className="flex h-10 w-10 items-center justify-center rounded-full border bg-white"
                 style={{
-                  borderColor: "rgba(0,66,37,0.24)",
+                  borderColor: "rgba(184,62,24,0.24)",
                   color: C.green,
-                  boxShadow: "0 5px 18px rgba(0,66,37,0.08)",
+                  boxShadow: "0 5px 18px rgba(184,62,24,0.08)",
                 }}
               >
                 <ArrowRight
-                  className="h-4 w-4 lg:rotate-90"
+                  className="h-4 w-4 rotate-90 lg:rotate-0"
                   aria-hidden="true"
                 />
               </div>
@@ -698,11 +695,14 @@ export default function ProblemSolution() {
           </motion.div>
 
           <motion.article
+            id="workflow-example"
+            tabIndex={-1}
+            aria-label={active.title}
             className="relative overflow-hidden rounded-2xl border p-5 sm:p-6 md:p-7"
             style={{
               backgroundColor: C.white,
-              borderColor: "rgba(0,66,37,0.24)",
-              boxShadow: "0 10px 34px rgba(0,66,37,0.045)",
+              borderColor: "rgba(184,62,24,0.24)",
+              boxShadow: "0 10px 34px rgba(184,62,24,0.045)",
             }}
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -724,32 +724,46 @@ export default function ProblemSolution() {
                   className="mt-2 text-xl font-semibold tracking-[-0.02em]"
                   style={{ color: C.charcoal }}
                 >
-                  Connected Business Operations
+                  {active.title}
                 </h3>
               </div>
 
               <div
                 className="flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium"
                 style={{
-                  borderColor: "rgba(0,66,37,0.18)",
+                  borderColor: "rgba(184,62,24,0.18)",
                   backgroundColor: C.sage,
                   color: C.green,
                 }}
               >
                 <Check className="h-3 w-3" aria-hidden="true" />
-                Integrated
+                Example
               </div>
             </div>
 
-            <ConnectedSystemVisual />
-            <MobileConnectedSystem />
+            <ConnectedSystemVisual {...active} />
+            <MobileConnectedSystem {...active} />
 
             <div
               className="relative mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-[11px]"
               style={{ borderColor: C.border, color: C.gray }}
             >
-              <span>Connected operations</span>
-              <span>Built to scale</span>
+              <p aria-live="polite" className="text-sm leading-relaxed">
+                {active.result}
+              </p>
+              <button
+                type="button"
+                className="problem-return lg:hidden"
+                onClick={() => {
+                  const btn = document.querySelector<HTMLButtonElement>(
+                    ".problem-choice[aria-pressed=true]",
+                  );
+                  btn?.focus({ preventScroll: true });
+                  btn?.scrollIntoView({ block: "center" });
+                }}
+              >
+                Choose another problem ↑
+              </button>
             </div>
           </motion.article>
         </div>
@@ -771,26 +785,26 @@ export default function ProblemSolution() {
               aria-hidden="true"
             />
             <p className="text-sm" style={{ color: C.gray }}>
-              You don't need more tools.
+              Have a different problem?
             </p>
             <strong
               className="text-sm font-semibold"
               style={{ color: C.charcoal }}
             >
-              You need a system that works together.
+              Tell us where your team gets stuck.
             </strong>
           </div>
 
           <Link
             href="/start-project"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-lg border px-5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004225] focus-visible:ring-offset-2"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-lg border px-5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18] focus-visible:ring-offset-2"
             style={{
               borderColor: C.border,
               backgroundColor: C.white,
               color: C.green,
             }}
           >
-            Explore the Right Solution
+            Discuss your workflow
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"

@@ -1,3 +1,4 @@
+import { offerings } from "./Offering";
 import { FormEvent, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
@@ -22,7 +23,8 @@ type RequirementType =
   | "Business Analytics"
   | "Digital Marketing / Advertising"
   | "Existing System Improvement"
-  | "Something Custom";
+  | "Something Custom"
+  | (typeof offerings)[number]["name"];
 
 type CurrentSystem =
   | "Mostly Manual"
@@ -48,7 +50,7 @@ interface ProjectFormData {
   budget: Budget | "";
 }
 
-const requirementOptions: RequirementType[] = [
+const standardOptions: RequirementType[] = [
   "Website",
   "Custom Software",
   "ERP / Business System",
@@ -94,9 +96,30 @@ const initialForm: ProjectFormData = {
 
 const totalSteps = 5;
 
+import { trpc } from "@/lib/trpc";
 export default function StartProject() {
+  const submit = trpc.contact.submitForm.useMutation({ retry: false });
   const [step, setStep] = useState(1);
-  const [form, setForm] = useState<ProjectFormData>(initialForm);
+  const requirementOptions = useMemo(() => {
+    const selected = new URLSearchParams(window.location.search).getAll(
+      "topic",
+    );
+    return [
+      ...standardOptions,
+      ...offerings
+        .filter((item) => selected.includes(item.name))
+        .map((item) => item.name),
+    ];
+  }, []);
+  const [form, setForm] = useState<ProjectFormData>(() => {
+    const topics = new URLSearchParams(window.location.search).getAll("topic");
+    return {
+      ...initialForm,
+      requirements: requirementOptions.filter((option) =>
+        topics.includes(option),
+      ),
+    };
+  });
   const [submitted, setSubmitted] = useState(false);
   const [showValidation, setShowValidation] = useState(false);
 
@@ -131,7 +154,7 @@ export default function StartProject() {
 
   const isValidPhone = (phone: string) => {
     const digits = phone.replace(/\D/g, "");
-    return digits.length >= 10;
+    return digits.length >= 10 && phone.trim().length <= 20;
   };
 
   const canContinue = () => {
@@ -179,7 +202,7 @@ export default function StartProject() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!canContinue()) {
@@ -189,13 +212,30 @@ export default function StartProject() {
 
     setShowValidation(false);
 
-    /*
-     * Frontend-only submission for now.
-     * Backend / database / email integration can be connected later
-     * without changing this form structure.
-     */
-    console.info("[project-inquiry]", form);
-
+    if (step < totalSteps) {
+      nextStep();
+      return;
+    }
+    if (submit.isPending) return;
+    try {
+      const result = await submit.mutateAsync({
+        fullName: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        company: form.businessName.trim(),
+        requirements: [
+          form.requirements.join(", "),
+          form.description.trim(),
+          "Industry: " + form.industry,
+          "Current system: " + form.currentSystem,
+          "Website: " + (form.website || "Unspecified"),
+          "Budget: " + (form.budget || "Unspecified"),
+        ].join("\n"),
+      });
+      if (!result.success) return;
+    } catch {
+      return;
+    }
     setSubmitted(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -657,6 +697,7 @@ export default function StartProject() {
                     <button
                       type="button"
                       onClick={previousStep}
+                      disabled={submit.isPending}
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-muted-foreground transition-colors hover:bg-elevated hover:text-foreground"
                     >
                       <ArrowLeft
@@ -689,11 +730,12 @@ export default function StartProject() {
                   </button>
                 ) : (
                   <button
+                    key="submit-project"
                     type="submit"
-                    disabled={!canContinue()}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(79,124,255,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                    disabled={submit.isPending || !canContinue()}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(184,62,24,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                   >
-                    Start the Conversation
+                    {submit.isPending ? "Sending…" : "Start the Conversation"}
                     <Send
                       className="h-4 w-4"
                       strokeWidth={1.8}
@@ -703,6 +745,12 @@ export default function StartProject() {
                 )}
               </div>
             </div>
+            {submit.isError && (
+              <p role="alert" className="mt-4 text-center">
+                We couldn't confirm your enquiry. Your details are still here.
+                Please retry or contact us directly below.
+              </p>
+            )}
           </form>
 
           {/* Direct contact */}
@@ -713,7 +761,7 @@ export default function StartProject() {
 
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <a
-                href="tel:+917484821896"
+                href="tel:+919262838454"
                 className="flex min-h-16 items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 text-sm font-medium text-foreground transition-all hover:border-primary/30 hover:bg-elevated"
               >
                 <Phone
@@ -725,7 +773,7 @@ export default function StartProject() {
               </a>
 
               <a
-                href="mailto:team.afi.consultant@gmail.com?subject=Project%20Inquiry"
+                href="mailto:helloaiautomationhub@gmail.com?subject=Project%20Inquiry"
                 className="flex min-h-16 items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 text-sm font-medium text-foreground transition-all hover:border-primary/30 hover:bg-elevated"
               >
                 <Mail
@@ -737,7 +785,7 @@ export default function StartProject() {
               </a>
 
               <a
-                href="https://wa.me/917484821896?text=Hello%20AIAutomationHub%2C%20I%20want%20to%20discuss%20a%20project."
+                href="https://wa.me/919262838454?text=Hello%20AIAutomationHub%2C%20I%20want%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex min-h-16 items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 text-sm font-medium text-foreground transition-all hover:border-primary/30 hover:bg-elevated"
@@ -799,7 +847,7 @@ function ChoiceButton({
       aria-pressed={selected}
       className={`group flex min-h-14 items-center justify-between rounded-xl border px-4 text-left text-sm font-medium transition-all duration-200 ${
         selected
-          ? "border-primary/45 bg-primary/8 text-foreground shadow-[0_0_24px_rgba(79,124,255,0.06)]"
+          ? "border-primary/45 bg-primary/8 text-foreground shadow-[0_0_24px_rgba(184,62,24,0.06)]"
           : "border-border bg-background text-secondary-foreground hover:border-primary/25 hover:bg-elevated"
       }`}
     >

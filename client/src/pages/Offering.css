@@ -1,0 +1,8 @@
+main.offering {background:#faf6ef;color:#242524;font-family:Manrope,sans-serif;padding-top:var(--offering-nav,104px);overflow-wrap:anywhere}
+.offering h1 {font-size:clamp(36px,4.6vw,68px);letter-spacing:-.035em;line-height:1.07}
+.offering section[id] {scroll-margin-top:118px}
+.offering .section-feature {padding-block:clamp(48px,5vw,84px)}
+.offering a.bg-primary {border-radius:10px;min-height:46px}
+.offering .section-eyebrow {color:#a13515}
+.offering .bg-surface {background:#fff}
+@media(max-width:920px){main.offering{--offering-nav:72px}}

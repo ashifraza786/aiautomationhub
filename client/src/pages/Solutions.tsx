@@ -1,3 +1,4 @@
+import { Directory } from "./Offering";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -33,6 +34,7 @@ type Category = (typeof categories)[number];
 const solutions = [
   {
     number: "01",
+    topic: "AI Automation",
     category: "AI & Automation" as Category,
     icon: Bot,
     title: "AI Automation",
@@ -52,6 +54,7 @@ const solutions = [
   },
   {
     number: "02",
+    topic: "Custom Software",
     category: "Business Systems" as Category,
     icon: BriefcaseBusiness,
     title: "Custom Business Software",
@@ -71,6 +74,7 @@ const solutions = [
   },
   {
     number: "03",
+    topic: "ERP / Business System",
     category: "Business Systems" as Category,
     icon: Layers3,
     title: "ERP & Business Systems",
@@ -90,6 +94,7 @@ const solutions = [
   },
   {
     number: "04",
+    topic: "Website",
     category: "Digital Solutions" as Category,
     icon: Globe2,
     title: "Websites & Digital Solutions",
@@ -109,6 +114,7 @@ const solutions = [
   },
   {
     number: "05",
+    topic: "Digital Marketing / Advertising",
     category: "Business Growth" as Category,
     icon: Workflow,
     title: "Business Growth",
@@ -201,8 +207,8 @@ function WorkflowPreview({
         "group/preview relative isolate flex min-h-[260px] flex-col justify-center overflow-hidden rounded-2xl border p-5 sm:min-h-[300px] sm:p-7",
 
         featured
-          ? "border-[#004225]/20 bg-[#E4E8DF]"
-          : "border-[#D8D5CC] bg-[#F4F0E8]",
+          ? "border-[#B83E18]/20 bg-[#F6E9DE]"
+          : "border-[#DDD6CA] bg-[#FAF6EF]",
       ].join(" ")}
     >
       <div
@@ -210,7 +216,7 @@ function WorkflowPreview({
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.055]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(0,66,37,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,66,37,.12) 1px,transparent 1px)",
+            "linear-gradient(rgba(184,62,24,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(184,62,24,.12) 1px,transparent 1px)",
 
           backgroundSize: "32px 32px",
           maskImage: "radial-gradient(ellipse at center,black,transparent 80%)",
@@ -218,20 +224,20 @@ function WorkflowPreview({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full bg-[#004225]/[0.08] blur-[85px] transition-opacity duration-500 group-hover/preview:opacity-100"
+        className="pointer-events-none absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full bg-primary/[0.08] blur-[85px] transition-opacity duration-500 group-hover/preview:opacity-100"
       />
 
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5F5B53]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
             Process preview
           </p>
-          <p className="mt-1.5 text-xs font-medium text-[#5F5B53]">
+          <p className="mt-1.5 text-xs font-medium text-muted-foreground">
             Designed around your needs
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D5CC] bg-white/70 px-2.5 py-1 text-[9px] font-medium text-[#5F5B53]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#004225]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-white/70 px-2.5 py-1 text-[9px] font-medium text-muted-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Illustrative
         </span>
       </div>
@@ -245,8 +251,8 @@ function WorkflowPreview({
                 "flex min-h-[104px] min-w-0 flex-col justify-between rounded-xl border p-2.5 sm:min-h-[118px] sm:p-3.5",
 
                 index === 1
-                  ? "border-[#004225]/30 bg-[#E4E8DF] shadow-[0_6px_24px_rgba(0,66,37,0.07)]"
-                  : "border-[#D8D5CC] bg-white",
+                  ? "border-[#B83E18]/30 bg-[#F6E9DE] shadow-[0_6px_24px_rgba(184,62,24,0.07)]"
+                  : "border-[#DDD6CA] bg-white",
               ].join(" ")}
             >
               <div
@@ -254,7 +260,7 @@ function WorkflowPreview({
                   "flex h-7 w-7 items-center justify-center rounded-lg",
                   index === 1
                     ? "bg-primary/15 text-primary"
-                    : "border border-white/[0.08] text-slate-400",
+                    : "border border-white/[0.08] text-muted-foreground",
                 ].join(" ")}
               >
                 {index === 1 ? (
@@ -264,10 +270,10 @@ function WorkflowPreview({
                 )}
               </div>
               <div>
-                <p className="text-[10px] font-semibold leading-4 text-[#24231F] sm:text-[11px]">
+                <p className="text-[10px] font-semibold leading-4 text-foreground sm:text-[11px]">
                   {step.title}
                 </p>
-                <p className="mt-1 text-[8px] leading-3 text-[#5F5B53] sm:text-[9px]">
+                <p className="mt-1 text-[8px] leading-3 text-muted-foreground sm:text-[9px]">
                   {step.sub}
                 </p>
               </div>
@@ -283,16 +289,16 @@ function WorkflowPreview({
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#D8D5CC] bg-white/70 px-3.5 py-3">
+      <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#DDD6CA] bg-white/70 px-3.5 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E4E8DF]">
-            <Zap className="h-3.5 w-3.5 text-[#004225]" />
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F6E9DE]">
+            <Zap className="h-3.5 w-3.5 text-primary" />
           </div>
-          <span className="text-[10px] leading-4 text-[#5F5B53]">
+          <span className="text-[10px] leading-4 text-muted-foreground">
             Mapped to your business requirements
           </span>
         </div>
-        <span className="shrink-0 text-[9px] font-medium text-[#5F5B53]">
+        <span className="shrink-0 text-[9px] font-medium text-muted-foreground">
           Concept
         </span>
       </div>
@@ -335,11 +341,11 @@ function FeaturedAutomation() {
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.5 }}
-      className="relative overflow-hidden rounded-3xl border border-[#D8D5CC] bg-white shadow-[0_18px_55px_rgba(36,35,31,0.06)]"
+      className="relative overflow-hidden rounded-3xl border border-[#DDD6CA] bg-white shadow-[0_18px_55px_rgba(36,37,36,0.06)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-[#004225]/[0.07] blur-[120px]"
+        className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-primary/[0.07] blur-[120px]"
       />
 
       <div className="relative grid lg:grid-cols-[0.9fr_1.1fr]">
@@ -349,21 +355,21 @@ function FeaturedAutomation() {
               <Sparkles className="h-3.5 w-3.5" />
               Core focus
             </span>
-            <span className="text-[10px] text-slate-500">01 / 05</span>
+            <span className="text-[10px] text-muted-foreground">01 / 05</span>
           </div>
 
           <div className="mt-7 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/[0.10]">
-            <Bot className="h-6 w-6 text-[#A9B7FF]" strokeWidth={1.6} />
+            <Bot className="h-6 w-6 text-primary" strokeWidth={1.6} />
           </div>
 
-          <h3 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.045em] text-[#24231F] sm:text-4xl lg:text-[44px]">
+          <h3 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.045em] text-foreground sm:text-4xl lg:text-[44px]">
             AI automation
-            <span className="mt-1 block text-[#004225]">
+            <span className="mt-1 block text-primary">
               that works with your business.
             </span>
           </h3>
 
-          <p className="mt-5 max-w-[470px] text-sm leading-7 text-[#5F5B53] sm:text-base sm:leading-8">
+          <p className="mt-5 max-w-[470px] text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
             Reduce repetitive work by connecting the tasks, tools and follow-ups
             your team handles every day. Start with one process and build from
             there.
@@ -377,7 +383,7 @@ function FeaturedAutomation() {
             ].map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2.5 text-xs text-[#5F5B53] sm:text-sm"
+                className="flex items-center gap-2.5 text-xs text-muted-foreground sm:text-sm"
               >
                 <CircleCheck className="h-4 w-4 shrink-0 text-[#9BAAFF]" />
                 {item}
@@ -388,14 +394,14 @@ function FeaturedAutomation() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/solutions/ai-automation"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(79,124,255,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(184,62,24,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Explore AI Automation
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/start-project"
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-slate-400 transition hover:text-white"
+              href="/start-project?topic=AI%20Automation"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-muted-foreground transition hover:text-white"
             >
               Discuss your process
               <ArrowUpRight className="h-4 w-4" />
@@ -404,21 +410,21 @@ function FeaturedAutomation() {
         </div>
 
         <div className="relative flex items-center border-t border-white/[0.07] p-4 sm:p-7 lg:border-l lg:border-t-0 lg:p-9">
-          <div className="w-full rounded-2xl border border-[#D8D5CC] bg-[#F4F0E8] p-4 shadow-[0_12px_35px_rgba(36,35,31,0.06)] sm:p-6">
+          <div className="w-full rounded-2xl border border-[#DDD6CA] bg-[#FAF6EF] p-4 shadow-[0_12px_35px_rgba(36,37,36,0.06)] sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] pb-5">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5F5B53]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
                   Workflow studio
                 </p>
-                <h4 className="mt-1.5 text-base font-semibold text-[#24231F]">
+                <h4 className="mt-1.5 text-base font-semibold text-foreground">
                   Explore a workflow
                 </h4>
-                <p className="mt-1 text-xs text-[#5F5B53]">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Example flows—not live integrations
                 </p>
               </div>
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/20 bg-primary/[0.10]">
-                <SelectedIcon className="h-4 w-4 text-[#A9B7FF]" />
+                <SelectedIcon className="h-4 w-4 text-primary" />
               </div>
             </div>
 
@@ -443,7 +449,7 @@ function FeaturedAutomation() {
                     <ExampleIcon
                       className={[
                         "h-4 w-4",
-                        active ? "text-[#A9B7FF]" : "text-slate-500",
+                        active ? "text-primary" : "text-muted-foreground",
                       ].join(" ")}
                     />
                     <span
@@ -451,8 +457,8 @@ function FeaturedAutomation() {
                         "text-[9px] leading-4 sm:text-[10px]",
 
                         active
-                          ? "text-[#24231F] font-semibold"
-                          : "text-[#5F5B53]",
+                          ? "text-foreground font-semibold"
+                          : "text-muted-foreground",
                       ].join(" ")}
                     >
                       {example.label}
@@ -473,21 +479,23 @@ function FeaturedAutomation() {
               {selected.steps.map((step, index) => (
                 <div
                   key={step}
-                  className="flex items-center gap-3 rounded-xl border border-[#D8D5CC] bg-white p-3.5"
+                  className="flex items-center gap-3 rounded-xl border border-[#DDD6CA] bg-white p-3.5"
                 >
                   <div
                     className={[
                       "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-semibold",
                       index === 1
                         ? "border border-primary/25 bg-primary/[0.13] text-[#B8C4FF]"
-                        : "border border-white/[0.07] bg-white/[0.025] text-slate-400",
+                        : "border border-white/[0.07] bg-white/[0.025] text-muted-foreground",
                     ].join(" ")}
                   >
                     0{index + 1}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-[#24231F]">{step}</p>
-                    <p className="mt-1 text-[10px] text-[#5F5B53]">
+                    <p className="text-xs font-medium text-foreground">
+                      {step}
+                    </p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">
                       {index === 0
                         ? "Starting point"
                         : index === 1
@@ -496,7 +504,7 @@ function FeaturedAutomation() {
                     </p>
                   </div>
                   {index === 2 ? (
-                    <CircleCheck className="h-4 w-4 shrink-0 text-[#A9B7FF]" />
+                    <CircleCheck className="h-4 w-4 shrink-0 text-primary" />
                   ) : (
                     <ChevronRight className="h-4 w-4 shrink-0 text-slate-600" />
                   )}
@@ -505,8 +513,8 @@ function FeaturedAutomation() {
             </motion.div>
 
             <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
-              <Clock3 className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-              <p className="text-[10px] leading-4 text-slate-500">
+              <Clock3 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+              <p className="text-[10px] leading-4 text-muted-foreground">
                 The final workflow depends on your process and requirements.
               </p>
             </div>
@@ -636,15 +644,12 @@ export default function Solutions() {
     () =>
       activeCategory === "All Solutions"
         ? solutions.filter((solution) => !solution.featured)
-        : solutions.filter(
-            (solution) =>
-              solution.category === activeCategory && !solution.featured,
-          ),
+        : solutions.filter((solution) => solution.category === activeCategory),
     [activeCategory],
   );
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="offering min-h-screen overflow-hidden bg-background text-foreground">
       {/* PREMIUM HERO */}
       <section className="section-feature relative overflow-hidden border-b border-border/70">
         <div
@@ -652,7 +657,7 @@ export default function Solutions() {
           className="pointer-events-none absolute inset-0"
         >
           <div className="absolute left-[7%] top-[5%] h-80 w-80 rounded-full bg-primary/[0.08] blur-[120px]" />
-          <div className="absolute right-[3%] top-[18%] h-72 w-72 rounded-full bg-violet/[0.055] blur-[110px]" />
+          <div className="absolute right-[3%] top-[18%] h-72 w-72 rounded-full bg-primary/[0.055] blur-[110px]" />
           <div
             className="absolute inset-0 opacity-[0.035]"
             style={{
@@ -673,27 +678,25 @@ export default function Solutions() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.06] px-3.5 py-2">
               <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-300 sm:text-[11px]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:text-[11px]">
                 Digital solutions · Business systems · AI
               </span>
             </div>
 
             <h1 className="mx-auto mt-7 max-w-[900px] text-[clamp(40px,6.2vw,78px)] font-semibold leading-[1.02] tracking-[-0.06em] text-foreground">
-              Make your business
-              <span className="mt-2 block bg-gradient-to-r from-[#91A4FF] via-primary to-[#B0BAFF] bg-clip-text pb-2 text-transparent">
-                work better.
-              </span>
+              Where does your team
+              <span className="mt-2 block pb-2 text-primary">lose time?</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-[650px] text-base leading-7 text-muted-foreground sm:mt-7 sm:text-lg sm:leading-8">
-              Practical digital experiences, connected business systems and
-              automation—designed around the way your business works.
+              Explore five common problems or choose a service to improve your
+              workflow.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="#solution-discovery"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(79,124,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+                href="#examples"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(184,62,24,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
               >
                 Explore our solutions
                 <ArrowDownRight className="h-4 w-4" />
@@ -707,7 +710,7 @@ export default function Solutions() {
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] text-slate-500 sm:gap-x-7 sm:text-xs">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] text-muted-foreground sm:gap-x-7 sm:text-xs">
               <span className="inline-flex items-center gap-2">
                 <Check className="h-3.5 w-3.5 text-primary" />
                 Built around your needs
@@ -725,7 +728,9 @@ export default function Solutions() {
         </div>
       </section>
 
-      {/* FEATURED AI AUTOMATION */}
+      <section id="examples">
+        <Directory />
+      </section>
       <section className="section-feature">
         <div className="container">
           <div className="mb-7 flex flex-col justify-between gap-3 sm:mb-9 sm:flex-row sm:items-end">
@@ -768,7 +773,7 @@ export default function Solutions() {
             </div>
           </div>
 
-          <div className="mt-8 flex gap-2 overflow-x-auto pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 pb-3">
             {categories.map((category) => {
               const selected = activeCategory === category;
 
@@ -781,7 +786,7 @@ export default function Solutions() {
                   className={[
                     "shrink-0 rounded-full border px-4 py-2.5 text-xs font-medium transition-all sm:px-5 sm:text-[13px]",
                     selected
-                      ? "border-primary/45 bg-primary text-primary-foreground shadow-[0_5px_22px_rgba(79,124,255,0.15)]"
+                      ? "border-primary/45 bg-primary text-primary-foreground shadow-[0_5px_22px_rgba(184,62,24,0.15)]"
                       : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
                   ].join(" ")}
                 >
@@ -833,7 +838,7 @@ export default function Solutions() {
                         <h3 className="text-xl font-semibold tracking-[-0.035em] sm:text-2xl">
                           {solution.title}
                         </h3>
-                        <p className="mt-1.5 text-xs font-medium text-slate-400 sm:text-sm">
+                        <p className="mt-1.5 text-xs font-medium text-muted-foreground sm:text-sm">
                           {solution.subtitle}
                         </p>
                       </div>
@@ -849,7 +854,7 @@ export default function Solutions() {
                     />
 
                     <div className="mt-6">
-                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         What we can build
                       </p>
                       <ul className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
@@ -868,13 +873,16 @@ export default function Solutions() {
                     <div className="mt-auto flex flex-wrap items-center gap-4 pt-7">
                       <Link
                         href={solution.href}
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(79,124,255,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(184,62,24,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         Explore solution
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                       <Link
-                        href="/start-project"
+                        href={
+                          "/start-project?topic=" +
+                          encodeURIComponent(solution.topic)
+                        }
                         className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground"
                       >
                         Discuss your needs
@@ -936,7 +944,7 @@ export default function Solutions() {
               >
                 <Icon className="h-5 w-5 text-primary" strokeWidth={1.6} />
 
-                <span className="text-xs font-semibold text-[#5F5B53]">
+                <span className="text-xs font-semibold text-muted-foreground">
                   {label}
                 </span>
 
@@ -950,26 +958,27 @@ export default function Solutions() {
             ))}
           </div>
 
-          <p className="mx-auto mt-5 max-w-[650px] text-center text-[11px] leading-5 text-[#5F5B53]">
+          <p className="mx-auto mt-5 max-w-[650px] text-center text-[11px] leading-5 text-muted-foreground">
             This represents a long-term direction. Specific capabilities depend
             on the solution designed for each project.
           </p>
         </div>
       </section>
 
-      {/* FINAL CTA */}
       <section className="section-feature">
         <div className="container">
-          <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-[#191E2B] via-[#151923] to-[#10131A] px-5 py-12 text-center sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-[#242524] px-5 py-12 text-center sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-0 h-56 w-[70%] -translate-x-1/2 rounded-full bg-primary/[0.09] blur-[100px]"
             />
             <div className="relative mx-auto max-w-[720px]">
-              <p className="section-eyebrow">LET'S START WITH YOUR NEED</p>
+              <p className="text-[#FFC4A8] text-xs">
+                LET'S START WITH YOUR NEED
+              </p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-4xl lg:text-[48px]">
                 What would you like
-                <span className="block text-[#A9B7FF]">to work better?</span>
+                <span className="block text-[#FFC4A8]">to work better?</span>
               </h2>
               <p className="mx-auto mt-5 max-w-[600px] text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
                 Tell us about your business, the challenge you want to solve or
@@ -978,12 +987,12 @@ export default function Solutions() {
               </p>
               <Link
                 href="/start-project"
-                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_rgba(79,124,255,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(79,124,255,0.27)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_rgba(184,62,24,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(184,62,24,0.27)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Tell us what you need
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <p className="mt-5 text-xs text-slate-500">
+              <p className="mt-5 text-xs text-[#D4CAC1]">
                 No need to have every detail figured out yet.
               </p>
             </div>

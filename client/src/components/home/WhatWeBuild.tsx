@@ -17,13 +17,14 @@ import AIAutomationShowcase from "@/components/what-we-build/AIAutomationShowcas
 import CustomSoftwareShowcase from "@/components/what-we-build/CustomSoftwareShowcase";
 import ERPShowcase from "@/components/what-we-build/ERPShowcase";
 import WebsitesShowcase from "@/components/what-we-build/WebsitesShowcase";
-import BusinessGrowthShowcase from "@/components/what-we-build/BussinessGrowthShowcase";
+import "./services.css";
+import { Radio, Compass, Pause, Play } from "lucide-react";
 const categories = [
   {
     id: "ai",
     number: "01",
     shortLabel: "AI Automation",
-    title: "AI Automation",
+    title: "AI Automation & AI Agents",
     headline: "Turn Repetitive Tasks Into Smarter Workflows.",
     description:
       "Automate routine tasks and connect the tools your team already uses. Apply AI where it solves a real business problem and makes everyday work simpler.",
@@ -65,8 +66,8 @@ const categories = [
   {
     id: "erp",
     number: "03",
-    shortLabel: "ERP",
-    title: "ERP & Business Systems",
+    shortLabel: "ERP & CRM",
+    title: "ERP & CRM Development",
     headline: "Bring Your Core Operations Into One System.",
     description:
       "Connect sales, inventory, billing, employee management and reporting so your team can work with shared, consistent business information.",
@@ -85,8 +86,8 @@ const categories = [
   {
     id: "websites",
     number: "04",
-    shortLabel: "Websites",
-    title: "Websites & Digital Solutions",
+    shortLabel: "Web & Apps",
+    title: "Web & App Development",
     headline: "Create Digital Experiences That Move Business Forward.",
     description:
       "Create websites, online stores and digital platforms that help customers discover your business, explore your offerings and take the next step.",
@@ -103,24 +104,67 @@ const categories = [
     visualSubtitle: "Business Website",
   },
   {
-    id: "growth",
+    id: "iot",
     number: "05",
-    shortLabel: "Growth",
-    title: "Business Growth & Digital Marketing",
-    headline: "Turn Online Reach Into Meaningful Opportunities.",
+    shortLabel: "AI & IoT",
+    title: "AI & IoT Integration",
+    headline: "Catch unusual equipment behaviour early.",
     description:
-      "Connect digital campaigns with business goals through advertising, product promotion, lead generation and conversion-focused experiences.",
+      "Connect sensor readings to your maintenance team. Compare power use with operating hours and flag equipment that keeps running after closing.",
     items: [
-      "Digital Advertising",
-      "Product Promotion",
-      "Lead Generation",
-      "Conversion-Focused Experiences",
+      "Sensor integration",
+      "Energy monitoring",
+      "Anomaly detection",
+      "Maintenance alerts",
     ],
-    href: "/solutions/business-growth",
+    href: "/services/ai-iot",
+    icon: Radio,
+    accent: "blue",
+    visualTitle: "Equipment monitor",
+    visualSubtitle: "After-hours power",
+    rows: ["Packaging line", "Cooling unit", "Workshop lights"],
+  },
+  {
+    id: "analytics",
+    number: "06",
+    shortLabel: "Analytics & BI",
+    title: "Data Analytics & Business Intelligence",
+    headline: "See which orders are losing money.",
+    description:
+      "Bring sales, shipping and returns together so managers can trace changes in margin back to individual products and orders.",
+    items: [
+      "Data integration",
+      "Margin reports",
+      "Interactive dashboards",
+      "Exception alerts",
+    ],
+    href: "/services/analytics",
     icon: BarChart3,
     accent: "blue",
-    visualTitle: "Growth System",
-    visualSubtitle: "Campaign → Lead",
+    visualTitle: "Margin dashboard",
+    visualSubtitle: "Order breakdown",
+    rows: ["Product cost", "Shipping", "Gross margin"],
+  },
+  {
+    id: "consulting",
+    number: "07",
+    shortLabel: "Consulting",
+    title: "Technology Consulting",
+    headline: "Decide what to automate first.",
+    description:
+      "We map the steps in your current process, estimate the effort for each change and plan a small pilot with the people who will use it.",
+    items: [
+      "Workflow review",
+      "Tool selection",
+      "Integration planning",
+      "Pilot design",
+    ],
+    href: "/services/consulting",
+    icon: Compass,
+    accent: "blue",
+    visualTitle: "Pilot planning",
+    visualSubtitle: "Invoice processing",
+    rows: ["Map approval steps", "Review exceptions", "Test with finance"],
   },
 ];
 
@@ -129,7 +173,7 @@ function getAccentClasses(accent: string) {
     return {
       icon: "border-violet/20 bg-violet/5 text-violet",
       active:
-        "border-violet/40 bg-violet/[0.08] text-foreground shadow-[0_0_24px_rgba(109,92,255,0.10)]",
+        "border-violet/40 bg-violet/[0.08] text-foreground shadow-[0_0_24px_rgba(223,117,75,0.10)]",
       dot: "bg-violet",
     };
   }
@@ -146,7 +190,7 @@ function getAccentClasses(accent: string) {
   return {
     icon: "border-primary/20 bg-primary/5 text-primary",
     active:
-      "border-primary/40 bg-primary/[0.07] text-foreground shadow-[0_0_24px_rgba(79,124,255,0.10)]",
+      "border-primary/40 bg-primary/[0.07] text-foreground shadow-[0_0_24px_rgba(184,62,24,0.10)]",
     dot: "bg-primary",
   };
 }
@@ -163,7 +207,7 @@ function CategoryVisual({
     <div className="relative h-full min-h-[430px] overflow-hidden rounded-xl border border-border/80 bg-background/70 p-4 sm:p-5 lg:p-6">
       {/* Ambient system glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(79,124,255,0.10),transparent_36%),radial-gradient(circle_at_20%_85%,rgba(56,217,197,0.045),transparent_30%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(184,62,24,0.10),transparent_36%),radial-gradient(circle_at_20%_85%,rgba(56,217,197,0.045),transparent_30%)]"
         aria-hidden="true"
       />
 
@@ -193,7 +237,7 @@ function CategoryVisual({
 
           <span className="inline-flex items-center gap-2 rounded-full border border-mint/15 bg-mint/5 px-2.5 py-1 text-[9px] font-medium text-mint">
             <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-            System Ready
+            Example
           </span>
         </div>
 
@@ -215,91 +259,52 @@ function CategoryVisual({
               <ERPShowcase />
             ) : category.id === "websites" ? (
               <WebsitesShowcase />
-            ) : category.id === "business-growth" ? (
-              <BusinessGrowthShowcase />
             ) : (
-              <div className="space-y-3">
-                <div className="grid grid-cols-3 gap-3">
-                  {[1, 2, 3].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-xl border border-border/70 bg-surface/50 p-3"
-                    >
-                      <div className="h-2 w-12 rounded-full bg-border" />
-                      <div className="mt-4 h-5 w-16 rounded-md bg-elevated" />
-                      <div className="mt-3 h-1.5 w-full rounded-full bg-border/70" />
-                      <div className="mt-2 h-1.5 w-3/4 rounded-full bg-border/50" />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-[0.9fr_1.1fr] gap-3">
-                  <div className="rounded-xl border border-border/70 bg-surface/50 p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                        System
-                      </span>
-
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
-                      />
-                    </div>
-
-                    <div className="mt-5 space-y-2.5">
-                      {category.items.slice(0, 4).map((item, index) => (
-                        <div
-                          key={item}
-                          className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-2.5 py-2"
-                        >
-                          <span className="text-[9px] text-muted-foreground">
-                            0{index + 1}
-                          </span>
-                          <span className="truncate text-[10px] font-medium text-foreground">
-                            {item}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-border/70 bg-surface/50 p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                        Activity
-                      </span>
-
-                      <span className="text-[9px] text-muted-foreground">
-                        Live view
-                      </span>
-                    </div>
-
-                    <div className="mt-6 flex h-32 items-end gap-2">
-                      {[34, 52, 42, 68, 56, 78, 64, 88].map((height, index) => (
+              <div className="build-sample">
+                <strong>
+                  {category.id === "iot"
+                    ? "Power draw at 9 pm"
+                    : category.id === "analytics"
+                      ? "Share of order revenue"
+                      : "Pilot checklist"}
+                </strong>
+                {category.rows?.map((row, i) => {
+                  const value =
+                    category.id === "iot"
+                      ? [12, 68, 34][i]
+                      : category.id === "analytics"
+                        ? [62, 12, 26][i]
+                        : [100, 60, 0][i];
+                  return (
+                    <div key={row}>
+                      <div className="flex justify-between gap-2">
+                        <span>{row}</span>
+                        <b>
+                          {category.id === "iot"
+                            ? value / 10 + " kW"
+                            : category.id === "analytics"
+                              ? value + "%"
+                              : ["Done", "In review", "Pending"][i]}
+                        </b>
+                      </div>
+                      <div className="mt-2 h-2 rounded-full bg-border">
                         <motion.div
-                          key={index}
-                          className="flex-1 rounded-t-sm bg-primary/20"
-                          initial={{ height: 0 }}
-                          animate={{ height: `${height}%` }}
-                          transition={{
-                            duration: 0.5,
-                            delay: index * 0.035,
-                            ease: "easeOut",
-                          }}
+                          className="h-full rounded-full bg-primary"
+                          initial={{ width: 0 }}
+                          animate={{ width: value + "%" }}
+                          transition={{ duration: 0.65, delay: i * 0.14 }}
                         />
-                      ))}
+                      </div>
                     </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3">
-                      <span className="text-[9px] text-muted-foreground">
-                        Connected system
-                      </span>
-
-                      <span className="text-[9px] font-semibold text-foreground">
-                        READY
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
+                <p>
+                  {category.id === "iot"
+                    ? "Check why the packaging line is drawing power after shutdown."
+                    : category.id === "analytics"
+                      ? "Shipping takes 12% of this order’s revenue. Compare delivery options."
+                      : "Next step — agree on who approves disputed invoices."}
+                </p>
               </div>
             )}
           </motion.div>
@@ -316,7 +321,7 @@ function CategoryVisual({
           </div>
 
           <span className="text-[9px] font-semibold tracking-[0.08em] text-muted-foreground">
-            {category.number} / 05
+            {category.number} / 07
           </span>
         </div>
       </div>
@@ -326,14 +331,26 @@ function CategoryVisual({
 
 export default function WhatWeBuild() {
   const [activeCategory, setActiveCategory] = useState("ai");
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(
+    () =>
+      window.matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)")
+        .matches,
+  );
+  const [hover, setHover] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("build-" + activeCategory);
+    const scroller = el?.parentElement?.parentElement;
+    if (el && scroller)
+      scroller.scrollLeft =
+        el.offsetLeft - (scroller.clientWidth - el.offsetWidth) / 2;
+  }, [activeCategory]);
 
   const active =
     categories.find((category) => category.id === activeCategory) ??
     categories[0];
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || hover) return;
 
     const timer = window.setInterval(() => {
       setActiveCategory((current) => {
@@ -348,12 +365,12 @@ export default function WhatWeBuild() {
     }, 6000);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, hover]);
 
   return (
     <section
       id="solutions"
-      className="section-feature section-fade-divider !pt-[32px] sm:!pt-[36px] md:!pt-[40px] lg:!pt-[48px]"
+      className="build-revised section-feature section-fade-divider !pt-[32px] sm:!pt-[36px] md:!pt-[40px] lg:!pt-[48px]"
       aria-labelledby="what-we-build-heading"
     >
       <div className="container">
@@ -401,7 +418,7 @@ export default function WhatWeBuild() {
            ================================================================= */}
 
         <motion.div
-          className="mt-9 overflow-x-auto pb-2"
+          className="relative mt-6 overflow-x-auto pb-2"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -420,6 +437,29 @@ export default function WhatWeBuild() {
                   key={category.id}
                   type="button"
                   role="tab"
+                  id={"build-" + category.id}
+                  tabIndex={isActive ? 0 : -1}
+                  aria-controls="build-detail"
+                  onFocus={() => setIsPaused(true)}
+                  onKeyDown={(e) => {
+                    const n = categories.length,
+                      pos = categories.indexOf(category);
+                    const next = (
+                      {
+                        ArrowLeft: (pos + n - 1) % n,
+                        ArrowRight: (pos + 1) % n,
+                        Home: 0,
+                        End: n - 1,
+                      } as Record<string, number>
+                    )[e.key];
+                    if (typeof next === "number") {
+                      e.preventDefault();
+                      setActiveCategory(categories[next].id);
+                      document
+                        .getElementById("build-" + categories[next].id)
+                        ?.focus();
+                    }
+                  }}
                   aria-selected={isActive}
                   onClick={() => {
                     setActiveCategory(category.id);
@@ -428,7 +468,7 @@ export default function WhatWeBuild() {
                   className={[
                     "inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-xs font-semibold transition-all duration-250",
                     isActive
-                      ? "border-primary/40 bg-primary/[0.08] text-foreground shadow-[0_0_22px_rgba(79,124,255,0.08)]"
+                      ? "border-primary/40 bg-primary/[0.08] text-foreground shadow-[0_0_22px_rgba(184,62,24,0.08)]"
                       : "border-border/80 bg-surface/60 text-muted-foreground hover:border-border hover:bg-elevated/70 hover:text-foreground",
                   ].join(" ")}
                 >
@@ -453,16 +493,20 @@ export default function WhatWeBuild() {
            ================================================================= */}
 
         <motion.article
-          className="relative mt-5 overflow-hidden rounded-2xl border border-primary/20 bg-elevated/70 shadow-[0_0_65px_rgba(79,124,255,0.055)]"
+          role="tabpanel"
+          id="build-detail"
+          aria-labelledby={"build-" + active.id}
+          onFocus={() => setIsPaused(true)}
+          className="relative mt-5 overflow-hidden rounded-2xl border border-primary/20 bg-elevated/70 shadow-[0_0_65px_rgba(184,62,24,0.055)]"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65 }}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onMouseEnter={() => setHover(true)}
+          onMouseLeave={() => setHover(false)}
         >
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(79,124,255,0.10),transparent_35%),radial-gradient(circle_at_20%_90%,rgba(56,217,197,0.045),transparent_30%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(184,62,24,0.10),transparent_35%),radial-gradient(circle_at_20%_90%,rgba(56,217,197,0.045),transparent_30%)]"
             aria-hidden="true"
           />
 
@@ -533,7 +577,13 @@ export default function WhatWeBuild() {
                     href={active.href}
                     className="group mt-8 inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-xs font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    Explore {active.shortLabel}
+                    {active.id === "iot"
+                      ? "Explore AI & IoT"
+                      : active.id === "analytics"
+                        ? "Explore analytics"
+                        : active.id === "consulting"
+                          ? "Explore consulting"
+                          : "Explore " + active.shortLabel}
                     <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </motion.div>
@@ -549,6 +599,19 @@ export default function WhatWeBuild() {
             </div>
           </div>
         </motion.article>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-primary">
+          <Link href="/solutions/business-growth">
+            Business growth & digital marketing ↗
+          </Link>
+          <button
+            type="button"
+            className="flex min-h-11 items-center gap-2 cursor-pointer"
+            onClick={() => setIsPaused(!isPaused)}
+          >
+            {isPaused ? <Play size={15} /> : <Pause size={15} />}
+            {isPaused ? "Play" : "Pause"} slideshow
+          </button>
+        </div>
 
         {/* ================================================================
             CONVERSION
@@ -574,7 +637,7 @@ export default function WhatWeBuild() {
 
           <Link
             href="/start-project"
-            className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_rgba(79,124,255,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-[0_0_32px_rgba(79,124,255,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_rgba(184,62,24,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-[0_0_32px_rgba(184,62,24,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Discuss Your Requirements
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

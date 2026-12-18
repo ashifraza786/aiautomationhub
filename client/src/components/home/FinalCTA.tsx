@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -10,31 +11,41 @@ import {
 } from "lucide-react";
 
 const palette = {
-  ivory: "#F4F0E8",
-  sage: "#E4E8DF",
-  green: "#004225",
-  charcoal: "#24231F",
-  gray: "#5F5B53",
+  ivory: "#FAF6EF",
+  sage: "#F6E9DE",
+  green: "#B83E18",
+  charcoal: "#242524",
+  gray: "#54534F",
   white: "#FFFFFF",
-  border: "#D7DCCF",
+  border: "#DDD6CA",
 };
 
 const capabilities = [
   {
     icon: Globe2,
-    label: "Digital presence",
+    label: "Website",
   },
   {
     icon: Workflow,
-    label: "Business systems",
+    label: "ERP / Business System",
   },
   {
     icon: BrainCircuit,
-    label: "Intelligent automation",
+    label: "AI Automation",
   },
 ];
 
 export default function FinalCTA() {
+  const [topics, setTopics] = useState<string[]>([]);
+  const query = new URLSearchParams();
+  topics.forEach((topic) => query.append("topic", topic));
+  const request = topics.length
+    ? "/start-project?" + query.toString()
+    : "/start-project";
+  const message =
+    "Hello AI Automation Hub, I’d like to request a free consultation" +
+    (topics.length ? " about " + topics.join(", ") : "") +
+    ".";
   const reduceMotion = useReducedMotion();
 
   return (
@@ -45,7 +56,8 @@ export default function FinalCTA() {
       style={{
         backgroundColor: palette.ivory,
         color: palette.charcoal,
-        fontFamily: '"Geist", sans-serif',
+        fontFamily: '"Manrope", sans-serif',
+        scrollMarginTop: 116,
       }}
     >
       {/* Soft, neutral background detail */}
@@ -55,14 +67,14 @@ export default function FinalCTA() {
       >
         <div
           className="absolute left-1/2 top-1/2 h-[420px] w-[720px] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
-          style={{ backgroundColor: "rgba(0,66,37,0.045)" }}
+          style={{ backgroundColor: "rgba(184,62,24,0.045)" }}
         />
 
         <div
           className="absolute inset-0 opacity-40"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(95,91,83,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(95,91,83,0.045) 1px, transparent 1px)",
+              "linear-gradient(rgba(84,83,79,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(84,83,79,0.045) 1px, transparent 1px)",
             backgroundSize: "54px 54px",
             maskImage:
               "radial-gradient(ellipse at center, black 0%, transparent 76%)",
@@ -83,7 +95,7 @@ export default function FinalCTA() {
           style={{
             backgroundColor: palette.sage,
             borderColor: palette.border,
-            boxShadow: "0 18px 55px rgba(36,35,31,0.055)",
+            boxShadow: "0 18px 55px rgba(36,37,36,0.055)",
           }}
         >
           {/* Restrained top accent */}
@@ -92,7 +104,7 @@ export default function FinalCTA() {
             className="pointer-events-none absolute inset-x-[14%] top-0 h-px"
             style={{
               background:
-                "linear-gradient(90deg, transparent, rgba(0,66,37,0.35), transparent)",
+                "linear-gradient(90deg, transparent, rgba(184,62,24,0.35), transparent)",
             }}
           />
 
@@ -100,7 +112,7 @@ export default function FinalCTA() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full blur-[90px]"
-            style={{ backgroundColor: "rgba(0,66,37,0.055)" }}
+            style={{ backgroundColor: "rgba(184,62,24,0.055)" }}
           />
 
           <div className="relative mx-auto max-w-[850px] text-center">
@@ -108,7 +120,7 @@ export default function FinalCTA() {
             <div
               className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border px-3.5 py-2"
               style={{
-                borderColor: "rgba(0,66,37,0.16)",
+                borderColor: "rgba(184,62,24,0.16)",
                 backgroundColor: "rgba(255,255,255,0.68)",
               }}
             >
@@ -122,7 +134,7 @@ export default function FinalCTA() {
                 className="text-[10px] font-semibold uppercase tracking-[0.13em] sm:text-[11px]"
                 style={{ color: palette.green }}
               >
-                Your next business improvement starts here
+                Free consultation
               </span>
             </div>
 
@@ -130,7 +142,12 @@ export default function FinalCTA() {
             <h2
               id="final-cta-heading"
               className="mx-auto mt-7 max-w-[800px] text-[clamp(36px,5.2vw,64px)] font-semibold leading-[1.08] tracking-[-0.045em]"
-              style={{ color: palette.charcoal }}
+              style={{
+                color: palette.charcoal,
+                fontFamily: "DM Serif Display, serif",
+                fontWeight: 400,
+                display: "block",
+              }}
             >
               Have a business idea
               <br className="hidden sm:block" />{" "}
@@ -144,46 +161,61 @@ export default function FinalCTA() {
               className="mx-auto mt-6 max-w-[650px] text-[15px] leading-7 sm:text-[17px] sm:leading-8"
               style={{ color: palette.gray }}
             >
-              From a better digital experience to connected business systems and
-              practical automation, let’s identify what will make the biggest
-              difference to the way your business works.
+              Tell us where work slows down or what you want to build. We’ll
+              review your request and get in touch to arrange a conversation.
             </p>
-
-            {/* Capability chips */}
-            <div className="mx-auto mt-8 flex max-w-[680px] flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {capabilities.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[11px] sm:px-3.5 sm:text-xs"
-                  style={{
-                    borderColor: palette.border,
-                    backgroundColor: "rgba(255,255,255,0.76)",
-                    color: palette.charcoal,
-                  }}
-                >
-                  <Icon
-                    className="h-3.5 w-3.5 shrink-0"
-                    style={{ color: palette.green }}
-                    aria-hidden="true"
-                  />
-                  {label}
-                </div>
-              ))}
-            </div>
-
+            <fieldset className="mt-7">
+              <legend className="mx-auto text-sm font-semibold">
+                What would you like to discuss?{" "}
+                <span className="font-normal text-[#54534f]">(optional)</span>
+              </legend>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                {capabilities.map(({ icon: Icon, label }) => {
+                  const chosen = topics.includes(label);
+                  return (
+                    <button
+                      type="button"
+                      key={label}
+                      aria-pressed={chosen}
+                      onClick={() =>
+                        setTopics((prev) =>
+                          prev.includes(label)
+                            ? prev.filter((x) => x !== label)
+                            : [...prev, label],
+                        )
+                      }
+                      className={
+                        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b83e18] " +
+                        (chosen
+                          ? "bg-[#242524] text-white border-[#242524]"
+                          : "bg-white text-[#242524] border-[#ddd6ca] hover:border-[#b83e18]")
+                      }
+                    >
+                      <Icon
+                        aria-hidden
+                        size={16}
+                        color={chosen ? "#ffad88" : "#b83e18"}
+                      />
+                      {label}
+                      {chosen && <span aria-hidden>✓</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
             {/* Primary and secondary actions */}
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
-                href="/start-project"
-                className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl border px-6 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004225] focus-visible:ring-offset-2"
+                href={request}
+                className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl border px-3 sm:px-6 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18] focus-visible:ring-offset-2"
                 style={{
                   backgroundColor: palette.green,
                   borderColor: palette.green,
                   color: palette.white,
-                  boxShadow: "0 6px 18px rgba(0,66,37,0.14)",
+                  boxShadow: "0 6px 18px rgba(184,62,24,0.14)",
                 }}
               >
-                Tell Us What You Need
+                Request a free consultation
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -192,13 +224,13 @@ export default function FinalCTA() {
 
               <a
                 href="/work"
-                className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl border bg-white px-6 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004225] focus-visible:ring-offset-2"
+                className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl border bg-white px-3 sm:px-6 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83E18] focus-visible:ring-offset-2"
                 style={{
                   borderColor: palette.border,
                   color: palette.charcoal,
                 }}
               >
-                Explore Our Work
+                Explore our work
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   style={{ color: palette.green }}
@@ -207,35 +239,26 @@ export default function FinalCTA() {
               </a>
             </div>
 
-            {/* Reassurance */}
-            <div
-              className="mt-7 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs leading-5"
-              style={{ color: palette.gray }}
+            <a
+              href={
+                "https://wa.me/919262838454?text=" + encodeURIComponent(message)
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 mt-4 items-center justify-center gap-2 text-sm font-semibold text-[#963111] hover:underline focus-visible:outline-2 focus-visible:outline-[#b83e18]"
             >
-              <MessageSquare
-                className="h-3.5 w-3.5"
-                style={{ color: palette.green }}
-                aria-hidden="true"
-              />
-              <span>Start with your requirement.</span>
-              <span
-                className="hidden sm:inline"
-                style={{ color: palette.border }}
-                aria-hidden="true"
-              >
-                •
-              </span>
-              <span>We’ll explore the right approach together.</span>
-            </div>
+              <MessageSquare size={16} aria-hidden />
+              Chat on WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
-
           {/* Minimal corner details */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute bottom-0 left-[8%] h-16 w-px"
             style={{
               background:
-                "linear-gradient(to top, rgba(0,66,37,0.16), transparent)",
+                "linear-gradient(to top, rgba(184,62,24,0.16), transparent)",
             }}
           />
           <div
@@ -243,7 +266,7 @@ export default function FinalCTA() {
             className="pointer-events-none absolute bottom-0 right-[8%] h-16 w-px"
             style={{
               background:
-                "linear-gradient(to top, rgba(0,66,37,0.16), transparent)",
+                "linear-gradient(to top, rgba(184,62,24,0.16), transparent)",
             }}
           />
         </motion.div>

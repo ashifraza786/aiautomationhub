@@ -1,0 +1,183 @@
+#flagship {
+  background: #f6e9de;
+  color: #242524;
+  font:
+    16px/1.6 Manrope,
+    sans-serif;
+}
+#flagship,
+#flagship article,
+#flagship button {
+  scroll-margin-top: 116px;
+}
+.fs-inner {
+  width: min(90%, 1320px);
+  margin: auto;
+  padding: clamp(48px, 6vw, 90px) 0;
+}
+#flagship small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a63512;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+}
+#flagship small:before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+#flagship #fs-title,
+#flagship h4 {
+  display: block !important;
+  font:
+    400 clamp(36px, 4vw, 62px)/1.08 "DM Serif Display",
+    serif;
+  letter-spacing: -0.035em;
+  color: inherit;
+  margin: 16px 0 38px;
+}
+#flagship em {
+  font-style: normal;
+  color: #b83e18;
+}
+#flagship article {
+  border-top: 1px solid #d3beae;
+}
+#flagship article:last-child {
+  border-bottom: 1px solid #d3beae;
+}
+#flagship button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 18px;
+  padding: 22px 4px;
+  font:
+    700 clamp(17px, 1.5vw, 23px)/1.35 Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#flagship button span {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+#flagship button svg {
+  color: #b83e18;
+  flex: none;
+}
+#flagship button svg:last-child {
+  margin-left: auto;
+}
+#flagship button:hover,
+#flagship button[aria-expanded="true"] {
+  color: #a63512;
+}
+#flagship :focus-visible {
+  outline: 3px solid #a63512;
+  outline-offset: 3px;
+}
+.fs-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding: 10px 0 40px 42px;
+  align-items: center;
+}
+#flagship h4 {
+  font-size: clamp(26px, 2.3vw, 36px);
+  margin: 0 0 16px;
+}
+.fs-panel p,
+.fs-panel dd {
+  color: #54534f;
+}
+.fs-panel dt {
+  font-weight: 800;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.fs-panel dd {
+  font-size: 15px;
+}
+.fs-panel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #b83e18;
+  color: white;
+  border-radius: 10px;
+  padding: 13px 19px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 22px;
+}
+.fs-panel a:hover {
+  background: #913112;
+}
+.fs-sample {
+  background: #242524;
+  border-radius: 20px;
+  color: #faf6ef;
+  padding: clamp(24px, 3vw, 44px);
+}
+#flagship .fs-sample small {
+  color: #ffad88;
+  margin-bottom: 18px;
+}
+.fs-sample li {
+  position: relative;
+  padding: 0 0 18px 26px;
+  font-size: 15px;
+  border-left: 1px solid #76665d;
+  margin-left: 5px;
+}
+.fs-sample li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.fs-sample li:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  background: #ffad88;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.fs-sample b {
+  display: block;
+  color: #ffad88;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .fs-panel:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 4px 0 28px;
+  }
+  #flagship button {
+    gap: 10px;
+    padding: 18px 0;
+  }
+  #flagship button span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fs-panel:not([hidden]) {
+    animation: fs-enter 0.3s ease-out;
+  }
+  @keyframes fs-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

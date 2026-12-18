@@ -1,0 +1,139 @@
+.hub-intro {
+  background: #242524;
+  color: #faf6ef;
+  scroll-margin-top: 112px;
+  font-family: Manrope, sans-serif;
+}
+.intro-grid {
+  width: min(90%, 1320px);
+  margin: auto;
+  padding: clamp(52px, 7vw, 112px) 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8%;
+  align-items: start;
+}
+.intro-label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #ffad88;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 750;
+}
+.intro-label:before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.hub-intro h2,
+.hub-intro h3 {
+  font:
+    400 clamp(40px, 4.4vw, 66px)/1.06 "DM Serif Display",
+    serif;
+  letter-spacing: -0.035em;
+  margin: 22px 0;
+  color: inherit;
+}
+.hub-intro h2 em {
+  display: block;
+  font-style: normal;
+  color: #ffad88;
+}
+.hub-intro p {
+  font-size: clamp(16px, 1.16vw, 18px);
+  line-height: 1.7;
+  color: #e2ded8;
+  margin-top: 14px;
+}
+.intro-links,
+.intro-links a {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.intro-links {
+  margin-top: 24px;
+}
+.intro-links a {
+  color: inherit;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid #ffad88;
+  min-height: 44px;
+}
+.intro-links a:hover {
+  color: #ffad88;
+}
+.intro-example {
+  padding: clamp(22px, 3vw, 48px);
+  border-radius: 24px;
+  background: #faf6ef;
+  color: #242524;
+}
+.intro-example .intro-label,
+.intro-stage svg,
+.intro-stage span {
+  color: #b83e18;
+}
+.hub-intro h3 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  margin: 14px 0 28px;
+}
+.intro-stage {
+  border-top: 1px solid #ddd6ca;
+}
+.intro-stage button {
+  width: 100%;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+.intro-stage button:hover {
+  color: #b83e18;
+}
+.intro-stage span {
+  margin-left: auto;
+  font-size: 22px;
+}
+.intro-stage p {
+  color: #54534f;
+  font-size: 15px;
+  margin: 0 0 22px 32px;
+  line-height: 1.6;
+}
+@media (max-width: 920px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 610px;
+  }
+}
+@media (max-width: 420px) {
+  .intro-links {
+    gap: 14px;
+  }
+  .intro-stage button,
+  .intro-links a {
+    font-size: 14px;
+  }
+  .intro-stage p {
+    margin-left: 0;
+  }
+  .hub-intro h2 {
+    font-size: 36px;
+  }
+}
+.hub-intro #intro-title {
+  display: block !important;
+}

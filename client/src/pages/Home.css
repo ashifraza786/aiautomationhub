@@ -1,0 +1,71 @@
+/* Shared homepage scale. Keep the hero, feature artwork and dark intro distinct. */
+.hub-home {
+  --section-space: clamp(3.5rem, 6vw, 5.5rem);
+  --section-title: clamp(2.125rem, 4vw, 3.75rem);
+}
+.hub-home section[id] {
+  scroll-margin-top: 7.25rem !important;
+}
+.hub-home
+  :is(
+    #solutions,
+    #problem-solution,
+    #industries,
+    #selected-work,
+    #business-growth,
+    #future-vision,
+    #final-cta,
+    #contact
+  ) {
+  padding-block: var(--section-space) !important;
+}
+.hub-home :is(#solutions, #selected-work, #business-growth, #future-vision) {
+  padding-bottom: calc(var(--section-space) / 2) !important;
+}
+.hub-home :is(#problem-solution, #business-growth, #future-vision, #final-cta) {
+  padding-top: calc(var(--section-space) / 2) !important;
+}
+.hub-home
+  section
+  :is(
+    #what-we-build-heading,
+    #problem-solution-heading,
+    #fs-title,
+    #industries-title,
+    #how-we-work-heading,
+    #portfolio-title,
+    #business-growth-heading,
+    #future-vision-heading,
+    #final-cta-heading,
+    #contact-heading
+  ) {
+  font-size: var(--section-title) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.035em !important;
+}
+.hub-home #solutions [role="tablist"] {
+  min-width: 0;
+  flex-wrap: wrap;
+  padding: 5px;
+}
+.hub-home #solutions [role="tab"] {
+  min-height: 44px;
+  height: auto;
+  padding-block: 8px;
+  white-space: normal;
+}
+@media (max-width: 640px) {
+  .hub-home #solutions [role="tab"] {
+    flex: 1 1 40%;
+    justify-content: center;
+    padding-inline: 6px;
+  }
+  .hub-home #contact :is(input, textarea) {
+    font-size: 16px;
+  }
+}
+.hub-home :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}

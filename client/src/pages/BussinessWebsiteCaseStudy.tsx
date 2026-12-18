@@ -1,3 +1,4 @@
+import ProjectReview from "./ProjectReview";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -96,9 +97,9 @@ export default function BusinessWebsiteCaseStudy() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="pt-28 min-h-screen overflow-hidden bg-background text-foreground">
       {/* Hero */}
-      <section className="relative px-5 pb-16 pt-24 md:px-8 md:pb-24 md:pt-32">
+      <section className="relative px-5 pb-16 pt-8 md:px-8 md:pb-24 md:pt-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-primary/10 blur-[120px]"
@@ -397,12 +398,16 @@ export default function BusinessWebsiteCaseStudy() {
                 if (fallback instanceof HTMLElement) {
                   fallback.style.display = "flex";
                 }
-                console.error("Digital storefront image failed to load:", image.src);
+                console.error(
+                  "Digital storefront image failed to load:",
+                  image.src,
+                );
               }}
               onLoad={(event) => {
-                const fallback = event.currentTarget.parentElement?.querySelector(
-                  "[data-image-fallback]",
-                );
+                const fallback =
+                  event.currentTarget.parentElement?.querySelector(
+                    "[data-image-fallback]",
+                  );
                 if (fallback instanceof HTMLElement) {
                   fallback.style.display = "none";
                 }
@@ -517,6 +522,7 @@ export default function BusinessWebsiteCaseStudy() {
       </section>
 
       {/* CTA */}
+      <ProjectReview slug="business-website-digital-store" />
       <section className="px-5 py-20 md:px-8 md:py-28">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-primary/20 bg-surface p-8 md:p-14 lg:p-16">
           <div
@@ -534,7 +540,7 @@ export default function BusinessWebsiteCaseStudy() {
               build a solution around the way your business works.
             </p>
             <Link
-              href="/#contact"
+              href="/start-project?topic=Website"
               className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Get in touch

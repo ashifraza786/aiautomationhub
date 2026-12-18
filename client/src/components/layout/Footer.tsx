@@ -22,7 +22,7 @@ const WHATSAPP_URL =
 const INSTAGRAM_URL = "https://www.instagram.com/aiautomationhub_03";
 
 const linkClass =
-  "group inline-flex items-center gap-2 text-[13px] text-slate-400 transition-colors duration-200 hover:text-white";
+  "group inline-flex items-center gap-2 text-[13px] text-[#D4CAC1] transition-colors duration-200 hover:text-white";
 
 const headingClass =
   "text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200";
@@ -34,7 +34,7 @@ export default function Footer() {
     <footer
       id="site-footer"
       role="contentinfo"
-      className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#0B0E14] text-white"
+      className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#242524] text-white"
     >
       {/* Ambient background */}
       <div
@@ -42,7 +42,7 @@ export default function Footer() {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute left-[8%] top-[-220px] h-[420px] w-[520px] rounded-full bg-primary/[0.09] blur-[130px]" />
-        <div className="absolute right-[-140px] top-[100px] h-[350px] w-[350px] rounded-full bg-violet/[0.055] blur-[120px]" />
+        <div className="absolute right-[-140px] top-[100px] h-[350px] w-[350px] rounded-full bg-primary/[0.055] blur-[120px]" />
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
@@ -58,20 +58,23 @@ export default function Footer() {
         {/* Contact CTA */}
         <div className="relative -mt-px border-x border-b border-white/[0.08] bg-white/[0.025] px-5 py-7 sm:px-8 md:flex md:items-center md:justify-between md:gap-8 md:px-10 md:py-9">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/[0.09] text-primary">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/[0.09] text-[#FFAF88]">
               <Sparkles className="h-5 w-5" strokeWidth={1.6} />
             </div>
 
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFAF88]">
                 Have a project in mind?
               </p>
 
-              <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl">
-                Let’s build something meaningful.
+              <h2
+                style={{ fontFamily: "DM Serif Display, serif" }}
+                className="mt-2 text-3xl font-normal tracking-[-0.03em] text-white sm:text-4xl"
+              >
+                What would you like to improve?
               </h2>
 
-              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+              <p className="mt-2 max-w-xl text-sm leading-6 text-[#D4CAC1]">
                 Tell us what your business needs. We’ll explore the right
                 digital solution together.
               </p>
@@ -80,7 +83,7 @@ export default function Footer() {
 
           <Link
             href="/start-project"
-            className="group mt-6 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_6px_24px_rgba(79,124,255,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(79,124,255,0.27)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E14] md:mt-0"
+            className="group mt-6 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_6px_24px_rgba(184,62,24,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(184,62,24,0.27)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#242524] md:mt-0"
           >
             Start Your Project
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -97,7 +100,7 @@ export default function Footer() {
               className="group inline-flex items-center gap-4"
             >
               {/* Official logo image */}
-              <div className="relative flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.10] bg-[#171B24] p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)] sm:h-[68px] sm:w-[68px]">
+              <div className="relative flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.10] bg-[#363532] p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)] sm:h-[68px] sm:w-[68px]">
                 <img
                   src={brandLogo}
                   alt="AI AutomationHub official logo"
@@ -108,20 +111,18 @@ export default function Footer() {
               {/* Brand name */}
               <span className="whitespace-nowrap text-[19px] font-semibold tracking-[-0.045em] text-white sm:text-[21px]">
                 AI Automation
-                <span className="bg-gradient-to-r from-[#7891FF] to-[#A1AEFF] bg-clip-text text-transparent">
-                  Hub
-                </span>
+                <span className="text-[#FFAF88]">Hub</span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-[330px] text-[13px] leading-7 text-slate-400">
+            <p className="mt-5 max-w-[330px] text-[13px] leading-7 text-[#D4CAC1]">
               Business-focused digital solutions, custom software and
               intelligent automation — designed around the way you work.
             </p>
 
             <div className="mt-6 flex items-center gap-2.5">
               <span className="h-px w-8 bg-primary/70" />
-              <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-slate-500">
+              <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#C4B9B1]">
                 Business technology
               </span>
             </div>
@@ -212,11 +213,11 @@ export default function Footer() {
                 className="group flex items-start gap-3"
                 aria-label={`Call ${PHONE}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-slate-400 transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-primary/30 group-hover:text-[#FFAF88]">
                   <Phone className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
                     Call us
                   </span>
                   <span className="mt-1 block break-words text-[12px] text-slate-300 transition-colors group-hover:text-white">
@@ -230,11 +231,11 @@ export default function Footer() {
                 className="group flex items-start gap-3"
                 aria-label={`Email ${EMAIL}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-slate-400 transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-primary/30 group-hover:text-[#FFAF88]">
                   <Mail className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
                     Email us
                   </span>
                   <span className="mt-1 block break-all text-[12px] leading-5 text-slate-300 transition-colors group-hover:text-white">
@@ -250,11 +251,11 @@ export default function Footer() {
                 className="group flex items-start gap-3"
                 aria-label="Chat with AI AutomationHub on WhatsApp"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-slate-400 transition-colors group-hover:border-mint/30 group-hover:text-mint">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-mint/30 group-hover:text-mint">
                   <MessageCircle className="h-4 w-4" />
                 </span>
                 <span className="pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
                     Quick conversation
                   </span>
                   <span className="mt-1 block text-[12px] text-slate-300 transition-colors group-hover:text-white">
@@ -264,11 +265,11 @@ export default function Footer() {
               </a>
 
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-slate-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1]">
                   <MapPin className="h-4 w-4" />
                 </span>
                 <span className="pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
                     Based in
                   </span>
                   <span className="mt-1 block text-[12px] text-slate-300">
@@ -287,21 +288,39 @@ export default function Footer() {
             >
               <Instagram className="h-4 w-4" />
               @aiautomationhub_03
-              <ArrowUpRight className="h-3 w-3 text-slate-500" />
+              <ArrowUpRight className="h-3 w-3 text-[#C4B9B1]" />
             </a>
           </div>
         </div>
 
         {/* Copyright bar */}
-        <div className="flex flex-col gap-4 border-t border-white/[0.09] py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-slate-500">
+        <div className="flex flex-col gap-4 border-t border-white/[0.09] py-6 lg:flex-row lg:items-center lg:justify-between">
+          <p className="text-[11px] text-[#C4B9B1]">
             © {new Date().getFullYear()} AI AutomationHub. All rights reserved.
           </p>
-          <p className="flex items-center gap-2 text-[11px] text-slate-500 sm:text-right">
-            Built around your business.
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            Designed for what’s next.
-          </p>
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          >
+            <Link className={linkClass} href="/privacy-policy">
+              Privacy Policy
+            </Link>
+            <Link className={linkClass} href="/terms-and-conditions">
+              Terms &amp; Conditions
+            </Link>
+            <button
+              type="button"
+              className={linkClass}
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: reduceMotion ? "instant" : "smooth",
+                })
+              }
+            >
+              Back to top ↑
+            </button>
+          </nav>
         </div>
       </div>
 
@@ -309,7 +328,7 @@ export default function Footer() {
       <div className="relative mb-8 overflow-hidden border-t border-white/[0.07] py-10 sm:mb-10 sm:py-14 lg:py-16">
         <motion.div
           aria-hidden="true"
-          animate={{ opacity: [0.12, 0.3, 0.12] }}
+          animate={reduceMotion ? undefined : { opacity: [0.12, 0.3, 0.12] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[90px]"
         />
@@ -322,7 +341,7 @@ export default function Footer() {
               repeat: reduceMotion ? 0 : Infinity,
               ease: "easeInOut",
             }}
-            className="relative h-14 w-14 shrink-0 overflow-visible rounded-2xl border border-white/10 bg-[#171B24] p-1.5 sm:h-[76px] sm:w-[76px] sm:p-2"
+            className="relative h-14 w-14 shrink-0 overflow-visible rounded-2xl border border-white/10 bg-[#363532] p-1.5 sm:h-[76px] sm:w-[76px] sm:p-2"
           >
             <img
               src={brandLogo}
@@ -335,14 +354,12 @@ export default function Footer() {
           <div className="min-w-0">
             <div className="whitespace-nowrap text-[clamp(20px,5vw,64px)] font-semibold leading-tight tracking-[-0.065em] text-white">
               AI Automation
-              <span className="bg-gradient-to-r from-[#7891FF] to-[#A1AEFF] bg-clip-text text-transparent">
-                Hub
-              </span>
+              <span className="text-[#FFAF88]">Hub</span>
             </div>
 
             <div className="mt-2 flex items-center gap-2">
               <span className="h-px w-5 bg-primary/70 sm:w-8" />
-              <span className="text-[7px] uppercase tracking-[0.18em] text-slate-500 sm:text-[9px] sm:tracking-[0.25em]">
+              <span className="text-[7px] uppercase tracking-[0.18em] text-[#C4B9B1] sm:text-[9px] sm:tracking-[0.25em]">
                 Business Technology
               </span>
               <span className="h-px w-5 bg-primary/30 sm:w-8" />
@@ -361,7 +378,7 @@ export default function Footer() {
               repeat: reduceMotion ? 0 : Infinity,
               ease: "easeInOut",
             }}
-            className="whitespace-nowrap bg-gradient-to-r from-[#303B25] via-[#4A5C2B] to-[#29334B] bg-clip-text text-[14vw] font-bold leading-[0.85] tracking-[-0.085em] text-transparent"
+            className="whitespace-nowrap bg-gradient-to-r from-[#B86B49] via-[#F3CBB0] to-[#B86B49] bg-clip-text text-[14vw] font-bold leading-[0.85] tracking-[-0.085em] text-transparent"
           >
             AutomationHub
           </motion.div>

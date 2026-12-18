@@ -1,3 +1,5 @@
+import { MotionConfig } from "framer-motion";
+import "./Home.css";
 import { ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -5,6 +7,8 @@ import { Link } from "wouter";
 import TechStackMarquee from "@/components/TechStackMarquee";
 import Hero from "@/components/home/Hero";
 import ProblemSolution from "@/components/home/ProblemSolution";
+import FlagshipSolutions from "@/components/home/FlagshipSolutions";
+import Industries from "@/components/home/Industries";
 import WhatWeBuild from "@/components/home/WhatWeBuild";
 import HowWeWork from "@/components/home/HowWeWork";
 import WhyAIHub from "@/components/home/WhyAIHub";
@@ -48,10 +52,16 @@ export default function Home() {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowFloatingWA(window.scrollY > 240);
+      const contact = document.getElementById("contact");
+      setShowFloatingWA(
+        window.scrollY > 240 &&
+          !!contact &&
+          contact.getBoundingClientRect().top > window.innerHeight,
+      );
     };
 
     onScroll();
+    window.addEventListener("resize", onScroll);
 
     window.addEventListener("scroll", onScroll, {
       passive: true,
@@ -59,124 +69,145 @@ export default function Home() {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <main>
-        {/* 01 — HERO */}
-        <Hero />
+      <MotionConfig reducedMotion="user">
+        <main className="hub-home">
+          {/* 01 — HERO */}
+          <Hero />
+          <AboutSection />
 
-        {/* 02 — PROBLEM → SOLUTION */}
-        <ProblemSolution />
+          {/* 02 — CORE SERVICES */}
+          <WhatWeBuild />
 
-        {/* 03 — WHAT WE BUILD */}
-        <WhatWeBuild />
+          {/* 03 — PROBLEM → SOLUTION */}
+          <ProblemSolution />
+          <FlagshipSolutions />
+          <Industries />
 
-        {/* 04 — HOW WE WORK */}
-        <HowWeWork />
+          {/* 04 — HOW WE WORK */}
+          <HowWeWork />
 
-        {/* 05 — WHY AI AUTOMATIONHUB */}
-        <WhyAIHub />
+          {/* 05 — WHY AI AUTOMATIONHUB */}
+          <WhyAIHub />
 
-        <TechStackMarquee />
+          <TechStackMarquee />
 
-        {/* 06 — SELECTED PROJECTS */}
-        <section
-          id="selected-work"
-          className="container mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24"
-        >
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Selected Work
-            </p>
+          {/* 06 — SELECTED PROJECTS */}
+          <section
+            id="selected-work"
+            aria-labelledby="portfolio-title"
+            style={{ scrollMarginTop: 116 }}
+            className="container mx-auto max-w-[1280px] scroll-mt-24 px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24"
+          >
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                Selected Work
+              </p>
 
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Ideas turned into{" "}
-              <span className="text-primary">digital solutions.</span>
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-              A small preview of our work across business systems and
-              intelligent automation. Explore the complete portfolio to see all
-              projects and their details.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            {homepageProjects.map((project, index) => (
-              <Link
-                key={project.slug}
-                href={project.href || "/work"}
-                className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] sm:min-h-[245px] sm:p-7"
+              <h2
+                id="portfolio-title"
+                style={{
+                  fontFamily: "DM Serif Display, serif",
+                  fontWeight: 400,
+                }}
+                className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-xs font-medium tracking-[0.16em] text-muted-foreground">
-                    PROJECT {String(index + 1).padStart(2, "0")}
-                  </span>
+                Explore our{" "}
+                <span className="text-primary">project concepts.</span>
+              </h2>
 
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+                Two prototypes show how a team could manage orders and route
+                incoming enquiries.
+              </p>
+            </div>
 
-                <div className="mt-7">
-                  <p className="text-xs font-medium text-primary">
-                    {project.category}
-                  </p>
+            <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+              {homepageProjects.map((project, index) => (
+                <Link
+                  key={project.slug}
+                  href={project.href || "/work"}
+                  className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] sm:min-h-[245px] sm:p-7"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-xs font-medium tracking-[0.16em] text-muted-foreground">
+                      PROJECT {String(index + 1).padStart(2, "0")}
+                    </span>
 
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
-                    {project.title}
-                  </h3>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
 
-                  <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
-                    {project.description}
-                  </p>
-                </div>
+                  <div className="mt-7">
+                    <p className="text-xs font-medium text-primary">
+                      {project.category} · {project.status}
+                    </p>
 
-                <div className="mt-auto pt-5">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary">
-                    View Case Study
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
+                    <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto pt-5">
+                    <div className="mb-5 flex flex-wrap gap-2">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-[#f6e9de] px-2 py-1 text-xs text-[#853012]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary">
+                      View Case Study
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* One main CTA for the complete portfolio */}
+            <div className="mt-9 flex justify-center">
+              <Link
+                href="/work"
+                onClick={() =>
+                  track("explore_all_projects_click", {
+                    location: "homepage_selected_work",
+                  })
+                }
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Explore All Projects
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
-            ))}
-          </div>
+            </div>
+          </section>
 
-          {/* One main CTA for the complete portfolio */}
-          <div className="mt-9 flex justify-center">
-            <Link
-              href="/work"
-              onClick={() =>
-                track("explore_all_projects_click", {
-                  location: "homepage_selected_work",
-                })
-              }
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Explore All Projects
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </section>
+          {/* 07 — BUSINESS GROWTH */}
+          <BusinessGrowth />
 
-        {/* 07 — BUSINESS GROWTH */}
-        <BusinessGrowth />
+          {/* 08 — FUTURE VISION */}
+          <FutureVision />
 
-        {/* 08 — FUTURE VISION */}
-        <FutureVision />
+          {/* 09 — FINAL CONVERSION */}
+          <FinalCTA />
 
-        {/* 09 — FINAL CONVERSION */}
-        <FinalCTA />
-
-        {/* 10 — ABOUT, DIRECTLY ABOVE CONTACT */}
-        <AboutSection />
-
-        {/* 11 — CONTACT */}
-        <ContactSection />
-      </main>
+          {/* 11 — CONTACT */}
+          <ContactSection />
+        </main>
+      </MotionConfig>
 
       {/* Floating WhatsApp */}
       {showFloatingWA && (

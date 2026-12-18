@@ -1,0 +1,252 @@
+.reason-editorial {
+  scroll-margin-top: 116px;
+  background: #fffdf9;
+  color: #242524;
+  font:
+    16px/1.65 Manrope,
+    sans-serif;
+}
+.reason-container {
+  width: min(90%, 1320px);
+  margin: auto;
+  padding: clamp(44px, 5vw, 78px) 0;
+}
+.reason-meta,
+.reason-lime-eyebrow,
+.reason-story-kicker,
+.reason-service-label,
+.reason-outcome small {
+  color: #a63512;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+}
+.reason-hero-copy,
+.reason-intro-aside,
+.reason-journey-item,
+.reason-story-top,
+.reason-outcome,
+.reason-editorial a,
+.reason-service-pills,
+.reason-service-pill,
+.reason-service-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.reason-hero-copy,
+.reason-story-top {
+  justify-content: space-between;
+}
+.reason-editorial h2,
+.reason-editorial h3 {
+  display: block !important;
+  color: inherit;
+  font:
+    400 clamp(36px, 4vw, 62px)/1.06 "DM Serif Display",
+    serif;
+  letter-spacing: -0.035em;
+  margin: 14px 0;
+}
+.reason-editorial h2 span {
+  color: #b83e18;
+}
+.reason-editorial h3,
+.reason-lime h2 {
+  font-size: clamp(28px, 2.6vw, 40px);
+}
+.reason-intro-aside {
+  max-width: 390px;
+  color: #54534f;
+  align-items: flex-start;
+}
+.reason-editorial svg {
+  flex: none;
+}
+.reason-journey {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 4%;
+  margin-top: 30px;
+}
+.reason-journey-list {
+  display: grid;
+  align-content: center;
+}
+.reason-editorial button {
+  cursor: pointer;
+}
+.reason-journey-item {
+  padding: 21px 14px;
+  text-align: left;
+  border-bottom: 1px solid #ddd6ca;
+}
+.reason-journey-item.is-active {
+  border-radius: 14px;
+  background: #f6e9de;
+  border-color: transparent;
+}
+.reason-journey-item:hover,
+.reason-journey-item.is-active,
+.reason-journey-icon,
+.reason-intro-aside svg {
+  color: #ac3916;
+}
+.reason-journey-title > span,
+.reason-journey-number,
+.reason-story-top {
+  font-size: 12px;
+  font-weight: 700;
+}
+.reason-journey-title strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.reason-journey-arrow {
+  margin-left: auto;
+}
+.reason-story-panel {
+  background: #242524;
+  color: #faf6ef;
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 42px);
+  min-width: 0;
+}
+.reason-story-top {
+  border-bottom: 1px solid #ffffff35;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.reason-story-kicker,
+.reason-outcome small,
+.reason-check {
+  color: #ffad88;
+}
+.reason-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+.reason-flow > div > div {
+  color: #242524;
+  justify-content: center;
+}
+.reason-flow > div > div span {
+  color: #242524;
+}
+.reason-outcome strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.reason-editorial a {
+  color: #a63512;
+  font-weight: 700;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 14px;
+}
+.reason-editorial a:hover {
+  text-decoration: underline;
+}
+.reason-lime {
+  background: #f6e9de;
+}
+.reason-lime .reason-container {
+  padding-block: 42px;
+}
+.reason-service-pills {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+.reason-service-pill {
+  border: 1px solid #cdbbaa;
+  padding: 10px 15px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  gap: 6px;
+}
+.reason-service-pill:hover {
+  border-color: #b83e18;
+}
+.reason-service-pill.is-active {
+  background: #b83e18;
+  color: white;
+  border-color: #b83e18;
+}
+.reason-service-panel {
+  gap: 5%;
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 40px);
+}
+.reason-service-copy,
+.reason-service-visual {
+  flex: 1;
+  min-width: 0;
+}
+.reason-service-icon {
+  float: left;
+  margin-right: 10px;
+  color: #b83e18;
+}
+.reason-service-copy h3 {
+  font-size: 30px;
+}
+.reason-editorial :focus-visible {
+  outline: 3px solid #b83e18;
+  outline-offset: 3px;
+}
+@media (max-width: 1020px) {
+  .reason-journey,
+  .reason-journey-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .reason-journey {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .reason-service-panel,
+  .reason-hero-copy {
+    display: block;
+  }
+  .reason-intro-aside {
+    max-width: 600px;
+  }
+  .reason-journey-item {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .reason-journey-list,
+  .reason-flow {
+    grid-template-columns: 1fr;
+  }
+  .reason-journey-title strong {
+    font-size: 15px;
+  }
+  .reason-flow > div > div {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 8px;
+  }
+  .reason-service-pill {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .reason-journey-number {
+    display: none;
+  }
+  .reason-flow svg {
+    display: none;
+  }
+}
