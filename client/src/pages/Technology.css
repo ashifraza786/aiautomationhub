@@ -1,0 +1,61 @@
+
+/* ========================================
+   TECHNOLOGY PAGE
+   AI AUTOMATION HUB — LIGHT BRAND THEME
+======================================== */
+
+.technology-page {
+  --tech-background: #F8F5EC;
+  --tech-surface: #F5F0E7;
+  --tech-card: #FFFDF9;
+  --tech-primary: #00452F;
+  --tech-heading: #242420;
+  --tech-text: #625F56;
+  --tech-border: #E2DBD0;
+  --tech-accent: #B96A43;
+
+  background-color: var(--tech-background);
+  color: var(--tech-heading);
+}
+
+/* Heading consistency */
+
+.technology-page h1,
+.technology-page h2,
+.technology-page h3,
+.technology-page h4 {
+  color: var(--tech-heading) !important;
+}
+
+/* Primary buttons */
+
+.technology-page a[class~="bg-[#00452F]"] {
+  background-color: var(--tech-primary);
+  color: #FFFFFF !important;
+}
+
+.technology-page a[class~="bg-[#00452F]"]:hover {
+  background-color: #006044;
+  color: #FFFFFF !important;
+}
+
+/* Brand icon containers */
+
+.technology-page span[class~="bg-white"] {
+  background-color: #F3EAE1;
+}
+
+/* Keyboard accessibility */
+
+.technology-page a:focus-visible,
+.technology-page button:focus-visible {
+  outline: 2px solid var(--tech-primary);
+  outline-offset: 4px;
+}
+
+/* Text selection */
+
+.technology-page ::selection {
+  background: #00452F;
+  color: #FFFFFF;
+}

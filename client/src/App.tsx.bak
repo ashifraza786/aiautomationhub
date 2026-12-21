@@ -14,7 +14,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import Home from "./pages/Home";
-const LeadsDashboard = lazy(() => import("./pages/LeadsDashboard"));
+const AdminWorkspace = lazy(
+  () => import("./pages/admin/AdminWorkspace"),
+);
 const StartProject = lazy(() => import("./pages/StartProject"));
 const Solutions = lazy(() => import("./pages/Solutions"));
 const AIAutomation = lazy(() => import("./pages/solutions/AIAutomation"));

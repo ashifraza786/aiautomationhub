@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Bot,
+  ChartColumnIncreasing,
   Check,
   Code2,
   Database,
@@ -13,17 +14,29 @@ import {
   Network,
   Settings2,
   Sparkles,
+  Target,
   Workflow,
   Zap,
 } from "lucide-react";
+import "./Technology.css";
 import { Link } from "wouter";
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import type { LucideProps } from "lucide-react";
+import TechnologyStack from "@/components/technology/TechnologyStack";
+const CAPABILITY_ASSETS = {
+  digital: "/images/icons/digital-experience.svg",
+  software: "/images/icons/business-software.svg",
+  systems: "/images/icons/business-systems.svg",
+  automation: "/images/icons/automation.svg",
+  ai: "/images/icons/artificial-intelligence.svg",
+  analytics: "/images/icons/analytics.svg",
+};
 
 const capabilityLayers = [
   {
     number: "01",
     icon: Globe,
+    asset: CAPABILITY_ASSETS.digital,
     title: "Digital Experiences",
     description:
       "Websites, landing pages, e-commerce experiences and web applications designed around the people using them.",
@@ -37,6 +50,7 @@ const capabilityLayers = [
   {
     number: "02",
     icon: Code2,
+    asset: CAPABILITY_ASSETS.software,
     title: "Business Software",
     description:
       "Custom software and internal tools designed around the workflows and information your business needs.",
@@ -50,6 +64,7 @@ const capabilityLayers = [
   {
     number: "03",
     icon: Layers3,
+    asset: CAPABILITY_ASSETS.systems,
     title: "Business Systems",
     description:
       "ERP and connected business systems that bring important operational areas into a more structured environment.",
@@ -63,6 +78,7 @@ const capabilityLayers = [
   {
     number: "04",
     icon: Workflow,
+    asset: CAPABILITY_ASSETS.automation,
     title: "Automation",
     description:
       "Automation can be introduced where repetitive processes create unnecessary manual work and delays.",
@@ -76,6 +92,7 @@ const capabilityLayers = [
   {
     number: "05",
     icon: Sparkles,
+    asset: CAPABILITY_ASSETS.ai,
     title: "AI Capabilities",
     description:
       "AI can be applied where it has a clear business purpose — as part of a solution rather than as decoration.",
@@ -89,6 +106,7 @@ const capabilityLayers = [
   {
     number: "06",
     icon: BarChartIcon,
+    asset: CAPABILITY_ASSETS.analytics,
     title: "Business Intelligence",
     description:
       "Structured business information can become easier to understand through dashboards, reporting and decision-support experiences.",
@@ -151,42 +169,84 @@ const technologyJourney = [
   },
 ];
 
-function BarChartIcon(props: React.ComponentProps<typeof Database>) {
-  return <Database {...props} />;
+function BarChartIcon(
+  props: React.ComponentProps<typeof ChartColumnIncreasing>,
+) {
+  return <ChartColumnIncreasing {...props} />;
+}
+function TargetIcon(props: React.ComponentProps<typeof Target>) {
+  return <Target {...props} />;
 }
 
-function TargetIcon(props: React.ComponentProps<typeof Network>) {
-  return <Network {...props} />;
+function CapabilityIcon({
+  asset,
+  icon: Icon,
+  size = 28,
+}: {
+  asset?: string;
+  icon: ComponentType<LucideProps>;
+  size?: number;
+}) {
+  const [failedAsset, setFailedAsset] = useState<string | null>(null);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="
+        inline-flex h-11 w-11 shrink-0
+        items-center justify-center
+        overflow-hidden rounded-xl
+        border border-[#E2DBD0]
+        bg-white p-1.5
+      "
+    >
+      {asset && failedAsset !== asset ? (
+        <img
+          src={asset}
+          alt=""
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          onError={() => setFailedAsset(asset)}
+          style={{
+            width: size,
+            height: size,
+            objectFit: "contain",
+          }}
+        />
+      ) : (
+        <Icon size={size} strokeWidth={1.7} className="text-[#E2DBD0]" />
+      )}
+    </span>
+  );
 }
 
 function CapabilityNode({
   icon: Icon,
   label,
+  asset,
   active = false,
 }: {
   icon: ComponentType<LucideProps>;
   label: string;
+  asset?: string;
   active?: boolean;
 }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-xl border px-4 py-3 ${
+      className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-3 ${
         active
-          ? "border-[#4F7CFF]/30 bg-[#4F7CFF]/[0.08]"
-          : "border-[#202936] bg-[#0D1118]"
+          ? "border-[#00452F]/30 bg-[#00452F]/[0.08]"
+          : "border-[#E2DBD0] bg-[#FFFDF9]"
       }`}
     >
-      <div
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-          active
-            ? "bg-[#4F7CFF]/10 text-[#4F7CFF]"
-            : "bg-[#121821] text-[#A7B0BF]"
-        }`}
-      >
-        <Icon size={17} strokeWidth={1.8} />
-      </div>
+      <CapabilityIcon icon={Icon} asset={asset} size={26} />
 
-      <span className="text-sm font-medium text-[#DCE3ED]">{label}</span>
+      <span className="min-w-0 text-sm font-medium leading-5 text-[#242420]">
+        {label}
+      </span>
     </div>
   );
 }
@@ -207,18 +267,18 @@ export default function Technology() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080A0F] text-[#F4F7FB]">
+    <main className="technology-page min-h-screen overflow-hidden">
       {/* Hero */}
-      <section className="relative border-b border-[#171E28]">
+      <section className="relative border-b border-[#E2DBD0]">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[7%] top-[-12%] h-[430px] w-[430px] rounded-full bg-[#4F7CFF]/[0.07] blur-[125px]" />
-          <div className="absolute right-[5%] top-[18%] h-[340px] w-[340px] rounded-full bg-[#6D5CFF]/[0.05] blur-[115px]" />
+          <div className="absolute left-[7%] top-[-12%] h-[430px] w-[430px] rounded-full bg-[#00452F]/[0.07] blur-[125px]" />
+          <div className="absolute right-[5%] top-[18%] h-[340px] w-[340px] rounded-full bg-[#00452F]/[0.05] blur-[115px]" />
 
           <div
             className="absolute inset-0 opacity-[0.025]"
             style={{
               backgroundImage:
-                "linear-gradient(#A7B0BF 1px, transparent 1px), linear-gradient(90deg, #A7B0BF 1px, transparent 1px)",
+                "linear-gradient(#625F56 1px, transparent 1px), linear-gradient(90deg, #625F56 1px, transparent 1px)",
               backgroundSize: "64px 64px",
             }}
           />
@@ -231,16 +291,16 @@ export default function Technology() {
             variants={reveal}
             className="max-w-[650px]"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#202936] bg-[#0D1118]/80 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6F7A8A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4F7CFF]" />
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-[#FFFDF9]/80 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#716B60]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00452F]" />
               Technology & Capabilities
             </div>
 
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-[#F4F7FB] sm:text-5xl lg:text-[64px]">
+            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-[#242420] sm:text-5xl lg:text-[64px]">
               Technology should serve the business.
             </h1>
 
-            <p className="mt-6 max-w-[650px] text-base leading-[1.65] text-[#A7B0BF] sm:text-lg">
+            <p className="mt-6 max-w-[650px] text-base leading-[1.65] text-[#625F56] sm:text-lg">
               We combine digital experiences, custom software, business systems,
               automation and emerging AI capabilities to build technology around
               the problem that needs to be solved.
@@ -249,7 +309,7 @@ export default function Technology() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/start-project"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#4F7CFF] px-5 text-sm font-semibold text-white transition hover:brightness-110 hover:shadow-[0_0_28px_rgba(79,124,255,0.18)]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#00452F] px-5 text-sm font-semibold !text-white transition hover:brightness-110 hover:shadow-[0_0_28px_rgba(0,69,47,0.18)]"
               >
                 Discuss Your Requirement
                 <ArrowRight size={16} />
@@ -257,7 +317,7 @@ export default function Technology() {
 
               <a
                 href="#capabilities"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#202936] bg-[#0D1118] px-5 text-sm font-semibold text-[#DCE3ED] transition hover:border-[#4F7CFF]/40 hover:bg-[#121821]"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-[#E2DBD0] bg-[#FFFDF9] px-5 text-sm font-semibold text-[#242420] transition hover:border-[#00452F]/40 hover:bg-[#F3EAE1]"
               >
                 Explore Capabilities
               </a>
@@ -274,50 +334,50 @@ export default function Technology() {
             }}
             className="relative"
           >
-            <div className="relative rounded-2xl border border-[#202936] bg-[#0D1118] p-4 shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:p-6">
-              <div className="mb-5 flex items-center justify-between border-b border-[#202936] pb-4">
+            <div className="relative rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-4 shadow-[0_24px_80px_rgba(36,36,32,0.06)] sm:p-6">
+              <div className="mb-5 flex items-center justify-between border-b border-[#E2DBD0] pb-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6F7A8A]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#716B60]">
                     Technology Layer
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#E8EDF5]">
+                  <p className="mt-1 text-sm font-semibold text-[#242420]">
                     Business Technology System
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 rounded-full border border-[#202936] bg-[#121821] px-3 py-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38D9C5]" />
+                <div className="flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-[#F3EAE1] px-3 py-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00452F]" />
 
-                  <span className="text-[10px] font-medium text-[#A7B0BF]">
+                  <span className="text-[10px] font-medium text-[#625F56]">
                     Capability Map
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#202936] bg-[#080A0F] p-4 sm:p-5">
+              <div className="rounded-xl border border-[#E2DBD0] bg-[#F8F5EC] p-4 sm:p-5">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4F7CFF]/10 text-[#4F7CFF]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00452F]/10 text-[#00452F]">
                     <Layers3 size={19} />
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-[#DCE3ED]">
+                    <p className="text-xs font-semibold text-[#242420]">
                       Business Requirement
                     </p>
 
-                    <p className="mt-1 text-[10px] text-[#6F7A8A]">
+                    <p className="mt-1 text-[10px] text-[#716B60]">
                       Technology follows the requirement
                     </p>
                   </div>
                 </div>
 
                 <div className="my-4 flex justify-center">
-                  <div className="h-7 w-px bg-gradient-to-b from-[#4F7CFF]/50 to-[#202936]" />
+                  <div className="h-7 w-px bg-gradient-to-b from-[#00452F]/50 to-[#E2DBD0]" />
                 </div>
 
-                <div className="rounded-xl border border-[#4F7CFF]/20 bg-[#4F7CFF]/[0.05] p-4">
-                  <div className="flex items-center justify-center gap-2 text-[#4F7CFF]">
+                <div className="rounded-xl border border-[#00452F]/20 bg-[#00452F]/[0.05] p-4">
+                  <div className="flex items-center justify-center gap-2 text-[#00452F]">
                     <Settings2 size={17} />
                     <span className="text-xs font-semibold">
                       Solution Architecture
@@ -326,29 +386,45 @@ export default function Technology() {
                 </div>
 
                 <div className="my-4 flex justify-center">
-                  <div className="h-7 w-px bg-gradient-to-b from-[#202936] to-[#4F7CFF]/50" />
+                  <div className="h-7 w-px bg-gradient-to-b from-[#E2DBD0] to-[#00452F]/50" />
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <CapabilityNode icon={Globe} label="Digital Experience" />
+                  <CapabilityNode
+                    icon={Globe}
+                    label="Digital Experience"
+                    asset={CAPABILITY_ASSETS.digital}
+                  />
 
                   <CapabilityNode
                     icon={Code2}
                     label="Business Software"
+                    asset={CAPABILITY_ASSETS.software}
                     active
                   />
 
-                  <CapabilityNode icon={Layers3} label="Business Systems" />
+                  <CapabilityNode
+                    icon={Layers3}
+                    label="Business Systems"
+                    asset={CAPABILITY_ASSETS.systems}
+                  />
 
-                  <CapabilityNode icon={Workflow} label="Automation" />
-                </div>
+                  <CapabilityNode
+                    icon={Workflow}
+                    label="Automation"
+                    asset={CAPABILITY_ASSETS.automation}
+                  />
 
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <CapabilityNode icon={Bot} label="AI Capabilities" />
+                  <CapabilityNode
+                    icon={Bot}
+                    label="AI Capabilities"
+                    asset={CAPABILITY_ASSETS.ai}
+                  />
 
                   <CapabilityNode
                     icon={BarChartIcon}
                     label="Business Intelligence"
+                    asset={CAPABILITY_ASSETS.analytics}
                   />
                 </div>
               </div>
@@ -358,7 +434,7 @@ export default function Technology() {
       </section>
 
       {/* Technology Philosophy */}
-      <section className="border-b border-[#171E28] bg-[#0A0D13]">
+      <section className="border-b border-[#E2DBD0] bg-[#F5F0E7]">
         <div className="mx-auto max-w-[1280px] px-5 py-[72px] sm:px-7 sm:py-24 lg:px-8 lg:py-[120px]">
           <motion.div
             initial="hidden"
@@ -368,36 +444,36 @@ export default function Technology() {
             className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"
           >
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
                 OUR TECHNOLOGY PHILOSOPHY
               </p>
 
-              <h2 className="mt-4 max-w-[520px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+              <h2 className="mt-4 max-w-[520px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
                 We don't start with technology. We start with the problem.
               </h2>
             </div>
 
             <div className="max-w-[700px]">
-              <p className="text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+              <p className="text-base leading-[1.7] text-[#625F56] sm:text-lg">
                 A business does not need technology simply because a technology
                 exists. It needs technology when that technology can make
                 something clearer, faster, easier, more connected or more
                 useful.
               </p>
 
-              <p className="mt-5 text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+              <p className="mt-5 text-base leading-[1.7] text-[#625F56] sm:text-lg">
                 That is why our technology approach stays flexible. The solution
                 is shaped around the requirement, the workflow and the stage of
                 the business.
               </p>
 
-              <div className="mt-8 flex items-start gap-3 border-l border-[#4F7CFF]/50 pl-5">
+              <div className="mt-8 flex items-start gap-3 border-l border-[#00452F]/50 pl-5">
                 <Sparkles
                   size={18}
-                  className="mt-0.5 shrink-0 text-[#4F7CFF]"
+                  className="mt-0.5 shrink-0 text-[#00452F]"
                 />
 
-                <p className="text-sm font-medium leading-6 text-[#DCE3ED]">
+                <p className="text-sm font-medium leading-6 text-[#242420]">
                   Technology should reduce complexity — not become another
                   source of it.
                 </p>
@@ -417,15 +493,15 @@ export default function Technology() {
             variants={reveal}
             className="max-w-[700px]"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
               CAPABILITY AREAS
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
               The building blocks behind our solutions.
             </h2>
 
-            <p className="mt-5 text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+            <p className="mt-5 text-base leading-[1.7] text-[#625F56] sm:text-lg">
               These are capability areas we can bring together depending on what
               the business actually needs.
             </p>
@@ -448,33 +524,31 @@ export default function Technology() {
                     duration: shouldReduceMotion ? 0 : 0.45,
                     delay: shouldReduceMotion ? 0 : index * 0.04,
                   }}
-                  className="group rounded-2xl border border-[#202936] bg-[#0D1118] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#4F7CFF]/30 hover:bg-[#10151E]"
+                  className="group rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#00452F]/30 hover:bg-[#F8F5EC]"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#202936] bg-[#121821] text-[#4F7CFF] transition group-hover:border-[#4F7CFF]/30 group-hover:bg-[#4F7CFF]/10">
-                      <Icon size={19} strokeWidth={1.8} />
-                    </div>
+                    <CapabilityIcon asset={layer.asset} icon={Icon} size={28} />
 
-                    <span className="text-[10px] font-semibold tracking-[0.12em] text-[#6F7A8A]">
+                    <span className="text-[10px] font-semibold tracking-[0.12em] text-[#716B60]">
                       {layer.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em] text-[#E8EDF5]">
+                  <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em] text-[#242420]">
                     {layer.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-6 text-[#A7B0BF]">
+                  <p className="mt-3 text-sm leading-6 text-[#625F56]">
                     {layer.description}
                   </p>
 
-                  <div className="mt-6 space-y-2.5 border-t border-[#202936] pt-5">
+                  <div className="mt-6 space-y-2.5 border-t border-[#E2DBD0] pt-5">
                     {layer.items.map((item) => (
                       <div
                         key={item}
-                        className="flex items-center gap-2.5 text-xs text-[#A7B0BF]"
+                        className="flex items-center gap-2.5 text-xs text-[#625F56]"
                       >
-                        <Check size={14} className="shrink-0 text-[#38D9C5]" />
+                        <Check size={14} className="shrink-0 text-[#00452F]" />
 
                         {item}
                       </div>
@@ -486,9 +560,11 @@ export default function Technology() {
           </div>
         </div>
       </section>
-
+      {/* Authentic Technology Stack */}
+      <TechnologyStack />
       {/* Technology Journey */}
-      <section className="border-y border-[#171E28] bg-[#0A0D13]">
+      {/* Technology Journey */}
+      <section className="border-y border-[#E2DBD0] bg-[#F5F0E7]">
         <div className="mx-auto max-w-[1280px] px-5 py-[72px] sm:px-7 sm:py-24 lg:px-8 lg:py-[120px]">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <motion.div
@@ -497,15 +573,15 @@ export default function Technology() {
               viewport={{ once: true, amount: 0.2 }}
               variants={reveal}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
                 FROM REQUIREMENT TO SYSTEM
               </p>
 
-              <h2 className="mt-4 max-w-[540px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+              <h2 className="mt-4 max-w-[540px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
                 The technology follows the business journey.
               </h2>
 
-              <p className="mt-5 max-w-[600px] text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+              <p className="mt-5 max-w-[600px] text-base leading-[1.7] text-[#625F56] sm:text-lg">
                 We translate a business requirement into a system that people
                 can actually use. The technology layer exists to support that
                 journey.
@@ -519,32 +595,32 @@ export default function Technology() {
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.6,
               }}
-              className="rounded-2xl border border-[#202936] bg-[#0D1118] p-5 sm:p-7"
+              className="rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-5 sm:p-7"
             >
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6F7A8A]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#716B60]">
                     Solution journey
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold text-[#E8EDF5]">
+                  <p className="mt-1 text-sm font-semibold text-[#242420]">
                     Business → Technology → Solution
                   </p>
                 </div>
 
-                <GitBranch size={17} className="text-[#6F7A8A]" />
+                <GitBranch size={17} className="text-[#716B60]" />
               </div>
 
               <div className="space-y-3">
                 {technologyJourney.map((step, index) => (
                   <div key={step.number}>
-                    <div className="rounded-xl border border-[#202936] bg-[#121821] p-4">
+                    <div className="rounded-xl border border-[#E2DBD0] bg-[#F3EAE1] p-4">
                       <div className="flex items-center gap-4">
                         <div
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                             index === 0
-                              ? "bg-[#4F7CFF]/10 text-[#4F7CFF]"
-                              : "bg-[#0D1118] text-[#6F7A8A]"
+                              ? "bg-[#00452F]/10 text-[#00452F]"
+                              : "bg-[#FFFDF9] text-[#716B60]"
                           }`}
                         >
                           <span className="text-xs font-semibold">
@@ -553,11 +629,11 @@ export default function Technology() {
                         </div>
 
                         <div>
-                          <p className="text-sm font-semibold text-[#DCE3ED]">
+                          <p className="text-sm font-semibold text-[#242420]">
                             {step.title}
                           </p>
 
-                          <p className="mt-1 text-xs leading-5 text-[#6F7A8A]">
+                          <p className="mt-1 text-xs leading-5 text-[#716B60]">
                             {step.description}
                           </p>
                         </div>
@@ -565,7 +641,7 @@ export default function Technology() {
                     </div>
 
                     {index < technologyJourney.length - 1 && (
-                      <div className="ml-8 h-4 w-px bg-[#202936]" />
+                      <div className="ml-8 h-4 w-px bg-[#E2DBD0]" />
                     )}
                   </div>
                 ))}
@@ -585,15 +661,15 @@ export default function Technology() {
             variants={reveal}
             className="max-w-[700px]"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
               HOW WE THINK ABOUT TECHNOLOGY
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
               Capable technology is useful technology.
             </h2>
 
-            <p className="mt-5 text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+            <p className="mt-5 text-base leading-[1.7] text-[#625F56] sm:text-lg">
               The most advanced technology is not automatically the right
               technology. The right solution is the one that meaningfully
               supports the business.
@@ -617,17 +693,17 @@ export default function Technology() {
                     duration: shouldReduceMotion ? 0 : 0.45,
                     delay: shouldReduceMotion ? 0 : index * 0.05,
                   }}
-                  className="rounded-2xl border border-[#202936] bg-[#0D1118] p-6 sm:p-7"
+                  className="rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-6 sm:p-7"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4F7CFF]/10 text-[#4F7CFF]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00452F]/10 text-[#00452F]">
                     <Icon size={20} strokeWidth={1.8} />
                   </div>
 
-                  <h3 className="mt-6 text-xl font-semibold text-[#E8EDF5]">
+                  <h3 className="mt-6 text-xl font-semibold text-[#242420]">
                     {principle.title}
                   </h3>
 
-                  <p className="mt-3 max-w-[560px] text-sm leading-6 text-[#A7B0BF]">
+                  <p className="mt-3 max-w-[560px] text-sm leading-6 text-[#625F56]">
                     {principle.description}
                   </p>
                 </motion.article>
@@ -638,30 +714,30 @@ export default function Technology() {
       </section>
 
       {/* Important Reality */}
-      <section className="border-y border-[#171E28] bg-[#0A0D13]">
+      <section className="border-y border-[#E2DBD0] bg-[#F5F0E7]">
         <div className="mx-auto max-w-[1000px] px-5 py-[72px] sm:px-7 sm:py-24 lg:px-8 lg:py-[120px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             variants={reveal}
-            className="rounded-2xl border border-[#202936] bg-[#0D1118] p-7 sm:p-10"
+            className="rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-7 sm:p-10"
           >
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#202936] bg-[#121821] text-[#4F7CFF]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E2DBD0] bg-[#F3EAE1] text-[#00452F]">
                 <Settings2 size={19} />
               </div>
 
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6F7A8A]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#716B60]">
                   THE RIGHT APPROACH
                 </p>
 
-                <h2 className="mt-3 text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-[#F4F7FB] sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-[#242420] sm:text-3xl">
                   Not every business needs every technology.
                 </h2>
 
-                <p className="mt-4 max-w-[720px] text-base leading-[1.7] text-[#A7B0BF]">
+                <p className="mt-4 max-w-[720px] text-base leading-[1.7] text-[#625F56]">
                   We keep the technology conversation focused on the actual
                   requirement. If a simpler solution is enough, the system
                   should stay simple. If the business needs more sophisticated
@@ -678,7 +754,7 @@ export default function Technology() {
                   ].map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-[#202936] bg-[#121821] px-3 py-1.5 text-[11px] font-medium text-[#A7B0BF]"
+                      className="rounded-full border border-[#E2DBD0] bg-[#F3EAE1] px-3 py-1.5 text-[11px] font-medium text-[#625F56]"
                     >
                       {item}
                     </span>
@@ -700,15 +776,15 @@ export default function Technology() {
               viewport={{ once: true, amount: 0.2 }}
               variants={reveal}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
                 WHERE TECHNOLOGY CAN GO
               </p>
 
-              <h2 className="mt-4 max-w-[560px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+              <h2 className="mt-4 max-w-[560px] text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
                 Start with a solution. Build toward an intelligent system.
               </h2>
 
-              <p className="mt-5 max-w-[620px] text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+              <p className="mt-5 max-w-[620px] text-base leading-[1.7] text-[#625F56] sm:text-lg">
                 Over time, connected digital experiences, business software,
                 ERP, automation and AI can evolve into a more unified business
                 technology ecosystem.
@@ -717,7 +793,7 @@ export default function Technology() {
               <div className="mt-8">
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#DCE3ED] transition hover:text-white"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#242420] transition hover:text-[#00452F]"
                 >
                   Explore What We Build
                   <ArrowRight size={15} />
@@ -732,7 +808,7 @@ export default function Technology() {
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.6,
               }}
-              className="rounded-2xl border border-[#202936] bg-[#0D1118] p-5 sm:p-7"
+              className="rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] p-5 sm:p-7"
             >
               <div className="space-y-3">
                 {[
@@ -760,26 +836,26 @@ export default function Technology() {
                       <div
                         className={`flex items-center gap-4 rounded-xl border p-4 ${
                           index === items.length - 1
-                            ? "border-[#4F7CFF]/25 bg-[#4F7CFF]/[0.06]"
-                            : "border-[#202936] bg-[#121821]"
+                            ? "border-[#00452F]/25 bg-[#00452F]/[0.06]"
+                            : "border-[#E2DBD0] bg-[#F3EAE1]"
                         }`}
                       >
                         <div
                           className={`flex h-10 w-10 items-center justify-center rounded-lg ${
                             index === items.length - 1
-                              ? "bg-[#4F7CFF]/10 text-[#4F7CFF]"
-                              : "bg-[#0D1118] text-[#A7B0BF]"
+                              ? "bg-[#00452F]/10 text-[#00452F]"
+                              : "bg-[#FFFDF9] text-[#625F56]"
                           }`}
                         >
                           <Icon size={18} />
                         </div>
 
                         <div className="flex-1">
-                          <p className="text-sm font-semibold text-[#DCE3ED]">
+                          <p className="text-sm font-semibold text-[#242420]">
                             {item.label}
                           </p>
 
-                          <p className="mt-1 text-[10px] text-[#6F7A8A]">
+                          <p className="mt-1 text-[10px] text-[#716B60]">
                             {index === items.length - 1
                               ? "Future direction"
                               : "Capability layer"}
@@ -787,12 +863,12 @@ export default function Technology() {
                         </div>
 
                         {index === items.length - 1 && (
-                          <Sparkles size={15} className="text-[#4F7CFF]" />
+                          <Sparkles size={15} className="text-[#00452F]" />
                         )}
                       </div>
 
                       {index < items.length - 1 && (
-                        <div className="ml-5 h-4 w-px bg-[#202936]" />
+                        <div className="ml-5 h-4 w-px bg-[#E2DBD0]" />
                       )}
                     </div>
                   );
@@ -804,27 +880,27 @@ export default function Technology() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-[#171E28]">
+      <section className="border-t border-[#E2DBD0]">
         <div className="mx-auto max-w-[1280px] px-5 py-[72px] sm:px-7 sm:py-24 lg:px-8 lg:py-[120px]">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={reveal}
-            className="relative overflow-hidden rounded-2xl border border-[#202936] bg-[#0D1118] px-6 py-12 sm:px-10 sm:py-16 lg:px-16"
+            className="relative overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#FFFDF9] px-6 py-12 sm:px-10 sm:py-16 lg:px-16"
           >
-            <div className="pointer-events-none absolute right-[-100px] top-[-120px] h-[300px] w-[300px] rounded-full bg-[#4F7CFF]/[0.08] blur-[90px]" />
+            <div className="pointer-events-none absolute right-[-100px] top-[-120px] h-[300px] w-[300px] rounded-full bg-[#00452F]/[0.08] blur-[90px]" />
 
             <div className="relative max-w-[780px]">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F7CFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00452F]">
                 BUILD WITH PURPOSE
               </p>
 
-              <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#F4F7FB] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#242420] sm:text-4xl">
                 Have a business requirement that needs the right technology?
               </h2>
 
-              <p className="mt-5 max-w-[700px] text-base leading-[1.7] text-[#A7B0BF] sm:text-lg">
+              <p className="mt-5 max-w-[700px] text-base leading-[1.7] text-[#625F56] sm:text-lg">
                 Tell us what you're trying to build, improve or automate. We'll
                 help identify the technology and solution structure that makes
                 sense for the requirement.
@@ -833,7 +909,7 @@ export default function Technology() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/start-project"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#4F7CFF] px-5 text-sm font-semibold text-white transition hover:brightness-110 hover:shadow-[0_0_28px_rgba(79,124,255,0.18)]"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#00452F] px-5 text-sm font-semibold !text-white transition hover:brightness-110 hover:shadow-[0_0_28px_rgba(0,69,47,0.18)]"
                 >
                   Discuss Your Requirement
                   <ArrowRight size={16} />
@@ -841,7 +917,7 @@ export default function Technology() {
 
                 <Link
                   href="/solutions"
-                  className="inline-flex h-11 items-center justify-center rounded-lg border border-[#202936] bg-transparent px-5 text-sm font-semibold text-[#DCE3ED] transition hover:border-[#4F7CFF]/40 hover:bg-[#121821]"
+                  className="inline-flex h-11 items-center justify-center rounded-lg border border-[#E2DBD0] bg-transparent px-5 text-sm font-semibold text-[#242420] transition hover:border-[#00452F]/40 hover:bg-[#F3EAE1]"
                 >
                   Explore All Solutions
                 </Link>

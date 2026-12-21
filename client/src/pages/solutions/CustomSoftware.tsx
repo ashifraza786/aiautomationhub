@@ -18,13 +18,51 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "wouter";
+const SOFTWARE_ICONS = {
+  dashboard: "/images/icons/dashboard.svg",
+  crm: "/images/icons/crm.svg",
+  inventory: "/images/icons/inventory.svg",
+  billing: "/images/icons/billing.svg",
+  workflow: "/images/icons/workflow.svg",
+  database: "/images/icons/database.svg",
+  software: "/images/icons/software.svg",
+  analytics: "/images/icons/analytics.svg",
+};
 
+function SoftwareIcon({
+  icon: Icon,
+  src,
+  size = 26,
+}: {
+  icon: typeof LayoutDashboard;
+  src?: string;
+  size?: number;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return <Icon size={size} strokeWidth={1.7} aria-hidden="true" />;
+  }
+
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      decoding="async"
+      className="shrink-0 object-contain"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 const GREEN = "#B83E18";
-
 const softwareAreas = [
   {
     number: "01",
     icon: LayoutDashboard,
+    image: SOFTWARE_ICONS.dashboard,
     title: "Business Dashboards",
     description:
       "Bring key business information into one clear workspace, making it easier to review performance and monitor daily operations.",
@@ -37,6 +75,7 @@ const softwareAreas = [
   {
     number: "02",
     icon: Users,
+    image: SOFTWARE_ICONS.crm,
     title: "Customer & CRM Systems",
     description:
       "Organize customer records, manage enquiries and track sales opportunities around the way your team works.",
@@ -45,6 +84,7 @@ const softwareAreas = [
   {
     number: "03",
     icon: Package,
+    image: SOFTWARE_ICONS.inventory,
     title: "Inventory & Operations",
     description:
       "Manage stock, orders and operational tasks through workflows designed for your business processes.",
@@ -53,6 +93,7 @@ const softwareAreas = [
   {
     number: "04",
     icon: FileText,
+    image: SOFTWARE_ICONS.billing,
     title: "Billing & Business Tools",
     description:
       "Simplify recurring administrative work with tools for billing, documentation and business reporting.",
@@ -61,6 +102,7 @@ const softwareAreas = [
   {
     number: "05",
     icon: Workflow,
+    image: SOFTWARE_ICONS.workflow,
     title: "Custom Workflows",
     description:
       "Structure tasks, approvals and process steps around your requirements instead of adapting to a generic workflow.",
@@ -69,6 +111,7 @@ const softwareAreas = [
   {
     number: "06",
     icon: Database,
+    image: SOFTWARE_ICONS.database,
     title: "Connected Business Data",
     description:
       "Organize business information so teams can access relevant records and work with a clearer view of shared data.",
@@ -310,12 +353,12 @@ function SystemNode({
           />
         ) : (
           <span className="flex h-full w-full items-center justify-center">
-            <Icon size={20} strokeWidth={1.7} />
+            <SoftwareIcon icon={Icon} size={28} />
           </span>
         )}
 
         <span className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-tl-lg bg-primary text-white">
-          <Icon size={14} strokeWidth={2} aria-hidden="true" />
+          <SoftwareIcon icon={Icon} size={14} />
         </span>
       </span>
       <span className="min-w-0">
@@ -686,7 +729,21 @@ export default function CustomSoftware() {
                   <article className="h-full rounded-2xl border border-[#DDD6CA] bg-white p-5 transition-colors hover:border-[#E9BAA5] sm:p-6">
                     <div className="flex items-center justify-between">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DDD6CA] bg-[#F6E9DE] text-primary">
-                        <Icon size={20} strokeWidth={1.7} />
+                        <SoftwareIcon
+                          icon={Icon}
+                          src={
+                            Icon === Users
+                              ? SOFTWARE_ICONS.crm
+                              : Icon === LayoutDashboard
+                                ? SOFTWARE_ICONS.dashboard
+                                : Icon === Package
+                                  ? SOFTWARE_ICONS.inventory
+                                  : Icon === FileText
+                                    ? SOFTWARE_ICONS.billing
+                                    : undefined
+                          }
+                          size={32}
+                        />
                       </span>
                       <span className="text-xs font-medium text-muted-foreground">
                         {area.number}
