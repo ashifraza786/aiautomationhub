@@ -31,7 +31,7 @@ const CONTACT_ICONS = {
   phone: "/images/brands/phone-call.svg",
   whatsapp: "/images/brands/whatsapp-icon.svg",
   instagram: "/images/brands/instagram-2016-5.svg",
-  linkedin: "/images/brands/linkedin.svg",
+  linkedin: "/images/brands/linkedin-icon.svg",
 } as const;
 
 const PROJECT_TOPICS = [
