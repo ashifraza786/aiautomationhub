@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { ServiceFAQ, serviceCopy } from "./ServiceFAQ";
 import { ArrowUpRight, Radio, ChartColumn, Compass } from "lucide-react";
 import { cases } from "../components/home/FlagshipSolutions";
 import "./Offering.css";
@@ -122,13 +122,7 @@ export default function Offering({
     sample,
     icon: Icon,
   } = item;
-  useEffect(() => {
-    const old = document.title;
-    document.title = name + " | AI Automation Hub";
-    return () => {
-      document.title = old;
-    };
-  }, [name]);
+  const copy = serviceCopy[item.id];
   return (
     <main className="offering">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-10 lg:py-24">
@@ -141,15 +135,16 @@ export default function Offering({
               <Icon className="shrink-0" />
               {name}
             </div>
-            <h1 className="my-6">{goal}</h1>
+            <h1 className="my-6">{copy?.title ?? goal}</h1>
             <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              {description}
+              {copy?.desc ?? description}
             </p>
             <a
               className="mt-8 inline-flex items-center gap-3 bg-primary px-5 py-4 text-sm font-bold text-white"
               href={"/start-project?topic=" + encodeURIComponent(name)}
             >
-              Request a free consultation <ArrowUpRight size={17} />
+              {copy?.cta ?? "Request a free consultation"}{" "}
+              <ArrowUpRight size={17} />
             </a>
           </div>
           <section className="rounded-3xl border bg-[#F6E9DE] p-5 sm:p-8">
@@ -183,7 +178,16 @@ export default function Offering({
             </div>
           ))}
         </dl>
+        {copy?.pilot && (
+          <section className="mt-10 rounded-2xl border border-border bg-white p-6 sm:p-9">
+            <h2 className="text-3xl">How to measure the pilot</h2>
+            <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+              {copy.pilot}
+            </p>
+          </section>
+        )}
       </div>
+      {copy && <ServiceFAQ service={item.id} />}
     </main>
   );
 }

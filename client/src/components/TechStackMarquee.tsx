@@ -10,27 +10,27 @@ const palette = {
 const tools = [
   {
     name: "Make",
-    logo: "https://cdn.simpleicons.org/make/7B5CE1",
+    logo: "/images/brands/make.svg",
   },
   {
     name: "Zapier",
-    logo: "https://cdn.simpleicons.org/zapier/FF4A00",
+    logo: "/images/brands/zapier.svg",
   },
   {
     name: "Shopify",
-    logo: "https://cdn.simpleicons.org/shopify/95BF47",
+    logo: "/images/brands/shopify.svg",
   },
   {
     name: "Analytics",
-    logo: "https://cdn.simpleicons.org/googleanalytics/E37400",
+    logo: "/images/brands/google-analytics.svg",
   },
   {
     name: "WhatsApp",
-    logo: "https://cdn.simpleicons.org/whatsapp/25D366",
+    logo: "/images/brands/whatsapp-icon.svg",
   },
   {
     name: "Slack",
-    logo: "https://cdn.simpleicons.org/slack/36C5F0",
+    logo: "/images/brands/slack-new-logo.svg",
   },
   {
     name: "Telegram",
@@ -38,19 +38,19 @@ const tools = [
   },
   {
     name: "HubSpot",
-    logo: "https://cdn.simpleicons.org/hubspot/FF7A59",
+    logo: "/images/brands/hubspot-1.svg",
   },
   {
     name: "Notion",
-    logo: "https://cdn.simpleicons.org/notion/F4F0E8",
+    logo: "/images/brands/notion-2.svg",
   },
   {
     name: "Airtable",
-    logo: "https://cdn.simpleicons.org/airtable/2D9BF0",
+    logo: "/images/brands/airtable-2.svg",
   },
   {
     name: "Google Sheets",
-    logo: "https://cdn.simpleicons.org/googlesheets/34A853",
+    logo: "/images/brands/google-sheets-logo-icon.svg",
   },
 ];
 

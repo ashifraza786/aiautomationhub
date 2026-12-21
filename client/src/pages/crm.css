@@ -1,0 +1,453 @@
+/* ===================================
+   AI AUTOMATION HUB
+   PROFESSIONAL CRM DASHBOARD
+=================================== */
+
+.hubCRM,
+.hubLogin {
+  --pine: #00462c;
+  --line: #e3ded4;
+
+  color: #232521;
+
+  font: 500 14px/1.5 Manrope, system-ui, sans-serif;
+
+  width: min(1240px, 94%);
+  margin: auto;
+  padding: 155px 0 90px;
+
+  overflow-wrap: anywhere;
+}
+
+/* Admin Login */
+
+.hubLogin {
+  width: min(390px, 90%);
+  padding: 36px;
+  margin: 180px auto 100px;
+
+  background: white;
+
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  display: grid;
+  gap: 18px;
+
+  color: var(--pine);
+}
+
+.hubLogin input {
+  display: block;
+  border: 1px solid #aaa;
+  width: 100%;
+}
+
+/* Common Layout */
+
+.hcTop,
+.hcActions,
+.hcTools,
+.hcClient,
+.hubCRM a,
+.hcBottom,
+.hubCRM button,
+.hcTools label,
+.hubCRM summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hcTop,
+.hcTools,
+.hcBottom {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Typography */
+
+.hubCRM small,
+.hcHead {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--pine);
+  font-weight: 800;
+}
+
+.hubCRM h1,
+.hubCRM h2,
+.hubLogin h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(36px, 4vw, 54px);
+
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+
+  margin: 5px 0;
+  color: #232521;
+}
+
+.hubCRM h2,
+.hubLogin h1 {
+  font-size: 29px;
+  margin-right: auto;
+}
+
+/* Buttons and Filters */
+
+.hubCRM button,
+.hubCRM select,
+.hcTools label {
+  font: inherit;
+  font-weight: 650;
+  font-size: 13px;
+
+  background: white;
+  color: var(--pine);
+
+  border: 1px solid var(--line);
+  border-radius: 11px;
+
+  padding: 10px 13px;
+  cursor: pointer;
+  min-height: 42px;
+
+  transition: all 0.2s ease;
+}
+
+.hubCRM button:hover,
+.hcActions button:last-child {
+  background: var(--pine);
+  color: white;
+}
+
+.hubCRM :disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Statistics Cards */
+
+.hcMetrics {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 14px;
+
+  margin: 25px 0 8px;
+}
+
+.hcMetrics div,
+.hcBoard {
+  border-radius: 18px;
+
+  background: white;
+
+  border: 1px solid var(--line);
+
+  box-shadow: 0 4px 15px #34281205;
+}
+
+.hcMetrics div {
+  padding: 21px;
+  color: #52635b;
+  font-weight: 650;
+}
+
+.hcMetrics svg {
+  float: right;
+
+  color: var(--pine);
+  background: #e6f1eb;
+
+  padding: 10px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 14px;
+}
+
+.hcMetrics strong {
+  display: block;
+
+  font-size: 34px;
+  line-height: 1.15;
+
+  margin-top: 8px;
+
+  color: #22251f;
+}
+
+/* Highlight Total Leads */
+
+.hcMetrics div:first-child {
+  background: linear-gradient(
+    115deg,
+    #003f28,
+    #07583b
+  );
+
+  color: #dfede2;
+  border-color: transparent;
+}
+
+.hcMetrics div:first-child strong {
+  color: white;
+}
+
+/* Supporting Text */
+
+.hcHint,
+.hcBottom,
+.hcGrid p {
+  color: #626760;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.hcHint {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+/* Lead Management Container */
+
+.hcTools,
+.hcBottom,
+.hcBoard > p,
+.hcBoard > [role]:not(:empty) {
+  padding: 18px 24px;
+}
+
+.hcTools input {
+  background: none;
+  width: 165px;
+  color: #242620;
+}
+
+/* Lead Count and Avatar */
+
+.hcTools span,
+.hcClient i {
+  background: #e8f1eb;
+  color: var(--pine);
+
+  border-radius: 50px;
+
+  font: 700 13px Manrope, sans-serif;
+
+  padding: 5px 10px;
+
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+
+/* CRM Table */
+
+.hcGrid {
+  display: grid;
+
+  grid-template-columns:
+    1.1fr
+    1.4fr
+    1fr
+    132px
+    70px;
+
+  gap: 16px;
+  align-items: center;
+
+  padding: 19px 24px;
+
+  border-top: 1px solid var(--line);
+
+  font-size: 13px;
+}
+
+.hcHead {
+  background: #faf9f5;
+  font-size: 11px;
+}
+
+/* Client Avatar */
+
+.hcClient i {
+  flex: none;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+}
+
+.hcClient b {
+  font-size: 15px;
+}
+
+/* Contact Links */
+
+.hubCRM a,
+.hubCRM summary {
+  color: var(--pine);
+
+  cursor: pointer;
+  gap: 7px;
+
+  margin: 4px 0;
+}
+
+.hubCRM a:hover,
+.hubCRM summary:hover {
+  text-decoration: underline;
+}
+
+.hubCRM svg {
+  flex-shrink: 0;
+}
+
+/* Status Dropdown */
+
+.hubCRM [data-stage] {
+  border: 0;
+  background: #eef0ef;
+
+  color: #48514b;
+
+  border-radius: 24px;
+}
+
+/* New Lead */
+
+.hubCRM [data-stage="new"] {
+  background: #fff1d9;
+  color: #834510;
+}
+
+/* Contacted Lead */
+
+.hubCRM [data-stage="contacted"] {
+  background: #ddf3e6;
+  color: #005736;
+}
+
+/* Closed Lead */
+
+.hubCRM [data-stage="closed"] {
+  background: #eef0ef;
+  color: #48514b;
+}
+
+/* Requirements */
+
+.hubCRM details[open] {
+  grid-column: 1 / -1;
+}
+
+.hubCRM details[open] svg {
+  transform: rotate(180deg);
+}
+
+.hubCRM details div {
+  background: #f7f6f1;
+
+  padding: 16px;
+
+  border-radius: 12px;
+}
+
+.hubCRM details p {
+  white-space: pre-wrap;
+
+  font-size: 14px;
+
+  color: #353930;
+}
+
+/* Pagination */
+
+.hcBottom {
+  border-top: 1px solid var(--line);
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 980px) {
+  .hcHead {
+    display: none;
+  }
+
+  .hubCRM article {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hcMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hcTools h2 {
+    width: 100%;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 620px) {
+  .hubCRM {
+    padding-top: 136px;
+  }
+
+  .hcMetrics {
+    gap: 8px;
+  }
+
+  .hcMetrics div {
+    padding: 14px;
+    font-size: 12px;
+  }
+
+  .hcMetrics svg {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+
+  .hubCRM article {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .hcTools,
+  .hubCRM article,
+  .hcBottom {
+    padding: 16px;
+  }
+
+  .hcTools label,
+  .hcTools input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hcTools select {
+    flex: auto;
+    min-width: 0;
+    padding: 8px;
+  }
+
+  .hubCRM [data-stage] {
+    width: 145px;
+  }
+
+  .hcTools {
+    gap: 6px;
+  }
+}

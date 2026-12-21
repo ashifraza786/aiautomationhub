@@ -1,206 +1,461 @@
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
-import { Users, Mail, Phone, Calendar, TrendingUp, RefreshCw, MessageSquare } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Users,
+  Calendar,
+  TrendingUp,
+  CalendarDays,
+  Search,
+  RefreshCw,
+  LogOut,
+  Mail,
+  Phone,
+  ChevronDown,
+  LockKeyhole,
+} from "lucide-react";
 
-function StatCard({ label, value, icon: Icon, color }: {
-  label: string;
-  value: number;
-  icon: React.ComponentType<{ className?: string }>;
-  color: string;
-}) {
-  return (
-    <div className={`p-6 rounded-xl border border-border bg-card flex items-start gap-4`}>
-      <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${color}`}>
-        <Icon className="w-6 h-6" aria-hidden="true" />
-      </div>
-      <div>
-        <p className="text-2xl font-bold">{value.toLocaleString()}</p>
-        <p className="text-sm text-muted-foreground">{label}</p>
-      </div>
-    </div>
-  );
-}
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/_core/hooks/useAuth";
+import "./crm.css";
 
 export default function LeadsDashboard() {
+  const { user, loading, logout, logoutFailed } = useAuth();
+
+  const utils = trpc.useUtils();
+
+  const login = trpc.auth.login.useMutation({
+    onSuccess: async (result) => {
+      if (result.success) {
+        utils.contact.getLeads.reset();
+        utils.contact.getStats.reset();
+        await utils.auth.me.invalidate();
+      }
+    },
+  });
+
+  if (loading) {
+    return <p className="p-10">Checking access…</p>;
+  }
+
+  if (user?.role !== "admin") {
+    return (
+      <form
+        className="hubLogin"
+        onSubmit={(e) => {
+          e.preventDefault();
+
+          login.mutate(String(new FormData(e.currentTarget).get("key")));
+
+          e.currentTarget.reset();
+        }}
+      >
+        <LockKeyhole size={28} />
+
+        <h1>Lead dashboard</h1>
+
+        <label>
+          Admin access key
+          <input
+            className="mt-2 w-full rounded border p-3"
+            name="key"
+            autoComplete="current-password"
+            type="password"
+            required
+          />
+        </label>
+
+        <Button disabled={login.isPending}>
+          {login.isPending ? "Signing in..." : "Sign in"}
+        </Button>
+
+        {(login.isError || login.data?.success === false) && (
+          <p role="alert">Sign-in failed. Check your access key.</p>
+        )}
+      </form>
+    );
+  }
+
+  return <LeadData logout={logout} logoutFailed={logoutFailed} />;
+}
+
+type Stage = "new" | "contacted" | "closed";
+
+type Source = "contact" | "consultation" | "legacy";
+
+const stages: Stage[] = ["new", "contacted", "closed"];
+
+const sources: Record<Source, string> = {
+  contact: "Contact form",
+  consultation: "Consultation",
+  legacy: "Earlier enquiry",
+};
+
+function LeadData({
+  logout,
+  logoutFailed,
+}: {
+  logout: () => void;
+  logoutFailed: boolean;
+}) {
+  const [term, setTerm] = useState("");
+
   const [page, setPage] = useState(1);
-  const LIMIT = 20;
 
-  const statsQuery = trpc.contact.getStats.useQuery(undefined, { refetchInterval: 30_000 });
-  const leadsQuery = trpc.contact.getLeads.useQuery({ page, limit: LIMIT, status: "all" }, {
-    keepPreviousData: true,
-  } as any);
+  const [status, setStatus] = useState<Stage | "all">("all");
 
-  const stats = statsQuery.data ?? { total: 0, today: 0, thisWeek: 0, thisMonth: 0 };
-  const leads = leadsQuery.data?.data ?? [];
-  const totalLeads = leadsQuery.data?.total ?? 0;
-  const totalPages = Math.ceil(totalLeads / LIMIT);
+  const [source, setSource] = useState<Source | "all">("all");
+
+  const [notice, setNotice] = useState("");
+
+  const limit = 50;
+
+  const utils = trpc.useUtils();
+
+  // Dashboard statistics
+  const stats = trpc.contact.getStats.useQuery(undefined, {
+    retry: false,
+    refetchInterval: 30000,
+  });
+
+  // Lead data
+  const list = trpc.contact.getLeads.useQuery(
+    {
+      page,
+      limit,
+      status,
+      source,
+    },
+    {
+      retry: false,
+      refetchInterval: 30000,
+    },
+  );
+
+  // Update lead status
+  const change = trpc.contact.setStatus.useMutation({
+    retry: false,
+
+    onMutate: () => {
+      setNotice("Saving...");
+    },
+
+    onSuccess: async (row) => {
+      if (status !== "all" && list.data?.data.length === 1 && page > 1) {
+        setPage(page - 1);
+      }
+
+      await utils.contact.getLeads.invalidate();
+
+      setNotice("Lead #" + row.id + " marked " + row.status + ".");
+    },
+
+    onError: async () => {
+      setNotice("Could not confirm the change. Please refresh.");
+
+      await utils.contact.getLeads.invalidate();
+    },
+  });
+
+  const total = list.data?.total ?? 0;
+
+  const pages = Math.max(1, Math.ceil(total / limit));
+
+  // Refresh dashboard
+  const refresh = () => {
+    stats.refetch();
+    list.refetch();
+  };
+
+  // Search current page
+  const rows = (list.data?.data ?? []).filter((lead) =>
+    [
+      lead.fullName,
+      lead.company,
+      lead.phone,
+      lead.email,
+      lead.requirements,
+      "#" + lead.id,
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(term.trim().toLowerCase()),
+  );
+
+  const busy = list.isFetching || stats.isFetching;
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-6 md:p-8" aria-label="Leads Dashboard">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+    <main className="hubCRM">
+      {/* Dashboard Header */}
+
+      <div className="hcTop">
         <div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: "Poppins" }}>Lead Dashboard</h1>
-          <p className="text-muted-foreground text-sm mt-1">AIAutomationHub — Contact Submissions</p>
+          <small>Private workspace</small>
+
+          <h1>Lead dashboard</h1>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          className="gap-2"
-          onClick={() => { statsQuery.refetch(); leadsQuery.refetch(); }}
-          aria-label="Refresh dashboard data"
-        >
-          <RefreshCw className={`w-4 h-4 ${leadsQuery.isFetching ? "animate-spin" : ""}`} aria-hidden="true" />
-          Refresh
-        </Button>
+
+        <div className="hcActions">
+          <button disabled={busy} onClick={refresh}>
+            <RefreshCw size={15} />
+
+            {busy ? "Updating..." : "Refresh"}
+          </button>
+
+          <button onClick={logout}>
+            <LogOut size={15} />
+            Sign out
+          </button>
+        </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatCard label="Total Leads" value={stats.total} icon={Users} color="bg-primary/10 text-primary" />
-        <StatCard label="New Today" value={stats.today} icon={TrendingUp} color="bg-green-500/10 text-green-600" />
-        <StatCard label="This Week" value={stats.thisWeek} icon={Calendar} color="bg-blue-500/10 text-blue-600" />
-        <StatCard label="This Month" value={stats.thisMonth} icon={MessageSquare} color="bg-purple-500/10 text-purple-600" />
-      </div>
+      {logoutFailed && <p role="alert">Sign-out failed. Please retry.</p>}
 
-      {/* Leads Table */}
-      <div className="rounded-xl border border-border overflow-hidden bg-card">
-        <div className="p-4 border-b border-border flex items-center justify-between">
-          <h2 className="font-semibold" style={{ fontFamily: "Poppins" }}>
-            All Inquiries
-            {totalLeads > 0 && (
-              <span className="ml-2 text-xs text-muted-foreground font-normal">({totalLeads} total)</span>
-            )}
+      {/* Statistics Cards */}
+
+      <section className="hcMetrics" aria-label="All enquiries">
+        {(
+          [
+            ["All enquiries", stats.data?.total, Users],
+            ["Today", stats.data?.today, Calendar],
+            ["This week", stats.data?.thisWeek, TrendingUp],
+            ["This month", stats.data?.thisMonth, CalendarDays],
+          ] as const
+        ).map(([label, value, Icon]) => (
+          <div key={label}>
+            <Icon size={20} />
+
+            {label}
+
+            <strong>{value?.toLocaleString() ?? "—"}</strong>
+          </div>
+        ))}
+      </section>
+
+      <p className="hcHint">
+        {stats.isError
+          ? "Statistics unavailable. Try refresh."
+          : "Calendar totals use server time."}
+      </p>
+
+      {/* CRM Lead Management */}
+
+      <section className="hcBoard">
+        <div className="hcTools">
+          <h2>
+            Enquiries{" "}
+            {list.data && <span>{term.trim() ? rows.length : total}</span>}
           </h2>
+
+          {/* Search */}
+
+          <label>
+            <Search size={16} />
+
+            <input
+              type="search"
+              aria-label="Search this page"
+              placeholder="Search this page"
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+            />
+          </label>
+
+          {/* Status Filter */}
+
+          <select
+            aria-label="Filter by status"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value as typeof status);
+
+              setPage(1);
+            }}
+          >
+            <option value="all">All statuses</option>
+
+            {stages.map((s) => (
+              <option key={s} value={s}>
+                {s[0].toUpperCase() + s.slice(1)}
+              </option>
+            ))}
+          </select>
+
+          {/* Source Filter */}
+
+          <select
+            aria-label="Filter by source"
+            value={source}
+            onChange={(e) => {
+              setSource(e.target.value as typeof source);
+
+              setPage(1);
+            }}
+          >
+            <option value="all">All sources</option>
+
+            {Object.entries(sources).map(([s, label]) => (
+              <option key={s} value={s}>
+                {label}
+              </option>
+            ))}
+          </select>
+
+          {/* Reset Filters */}
+
+          {(term || status !== "all" || source !== "all") && (
+            <button
+              onClick={() => {
+                setTerm("");
+                setSource("all");
+                setStatus("all");
+                setPage(1);
+              }}
+            >
+              Reset
+            </button>
+          )}
         </div>
 
-        {leadsQuery.isLoading ? (
-          <div className="p-12 text-center text-muted-foreground">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2" aria-hidden="true" />
-            Loading leads...
-          </div>
-        ) : leads.length === 0 ? (
-          <div className="p-12 text-center text-muted-foreground">
-            <Users className="w-10 h-10 mx-auto mb-3 opacity-30" aria-hidden="true" />
-            <p className="font-medium">No leads yet</p>
-            <p className="text-sm mt-1">Contact form submissions will appear here.</p>
-          </div>
+        <div role="status">{notice}</div>
+
+        {/* Table Heading */}
+
+        <div className="hcGrid hcHead">
+          <span>Client</span>
+          <span>Contact</span>
+          <span>Source / Received</span>
+          <span>Status</span>
+          <span>Brief</span>
+        </div>
+
+        {/* Lead Listing */}
+
+        {list.isError ? (
+          <p role="alert">
+            Unable to load enquiries. Refresh or sign in again.
+          </p>
+        ) : list.isLoading ? (
+          <p>Loading enquiries...</p>
+        ) : !rows.length ? (
+          <p>No matches on this page.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm" role="table" aria-label="Contact leads">
-              <thead>
-                <tr className="border-b border-border bg-secondary/30 text-left">
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">#</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Name</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Email</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Phone</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Company</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Requirements</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Date</th>
-                  <th className="px-4 py-3 font-semibold text-muted-foreground">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {leads.map((lead, idx) => {
-                  const rowNum = (page - 1) * LIMIT + idx + 1;
-                  const dateStr = new Date(lead.createdAt).toLocaleDateString("en-IN", {
-                    day: "2-digit", month: "short", year: "numeric",
-                  });
-                  const timeStr = new Date(lead.createdAt).toLocaleTimeString("en-IN", {
-                    hour: "2-digit", minute: "2-digit",
-                  });
-                  return (
-                    <tr key={lead.id} className="border-b border-border hover:bg-secondary/20 transition-colors">
-                      <td className="px-4 py-3 text-muted-foreground">{rowNum}</td>
-                      <td className="px-4 py-3 font-medium">{lead.fullName}</td>
-                      <td className="px-4 py-3">
-                        <a
-                          href={`mailto:${lead.email}?subject=Re: Your inquiry to AIAutomationHub`}
-                          className="text-primary hover:underline flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-                          aria-label={`Email ${lead.fullName}`}
-                        >
-                          <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                          {lead.email}
-                        </a>
-                      </td>
-                      <td className="px-4 py-3">
-                        <a
-                          href={`tel:${lead.phone.replace(/\s+/g, "")}`}
-                          className="hover:text-primary flex items-center gap-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-                          aria-label={`Call ${lead.fullName}`}
-                        >
-                          <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                          {lead.phone}
-                        </a>
-                      </td>
-                      <td className="px-4 py-3 text-muted-foreground">{lead.company ?? "—"}</td>
-                      <td className="px-4 py-3 max-w-xs">
-                        <p className="truncate text-muted-foreground" title={lead.requirements}>
-                          {lead.requirements}
-                        </p>
-                      </td>
-                      <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">
-                        <div>{dateStr}</div>
-                        <div className="text-xs">{timeStr}</div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}?text=Hello%20${encodeURIComponent(lead.fullName)}%2C%20this%20is%20AIAutomationHub.%20Following%20up%20on%20your%20inquiry!`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-1.5 rounded hover:bg-green-500/10 text-green-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
-                            aria-label={`WhatsApp ${lead.fullName}`}
-                            title="WhatsApp"
-                          >
-                            <MessageSquare className="w-4 h-4" aria-hidden="true" />
-                          </a>
-                          <a
-                            href={`mailto:${lead.email}?subject=Re: Your inquiry to AIAutomationHub`}
-                            className="p-1.5 rounded hover:bg-primary/10 text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                            aria-label={`Email ${lead.fullName}`}
-                            title="Email"
-                          >
-                            <Mail className="w-4 h-4" aria-hidden="true" />
-                          </a>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          rows.map((lead) => (
+            <article key={lead.id} className="hcGrid">
+              {/* Client Information */}
+
+              <div className="hcClient">
+                <i>
+                  {lead.fullName
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((word) => word[0])
+                    .join("")
+                    .toUpperCase()}
+                </i>
+
+                <div>
+                  <b>{lead.fullName}</b>
+
+                  <p>
+                    #{lead.id} · {lead.company || "Individual"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Contact Information */}
+
+              <div>
+                <a
+                  href={
+                    "mailto:" +
+                    encodeURIComponent(lead.email).replace("%40", "@") +
+                    "?subject=Re%3A%20Your%20enquiry"
+                  }
+                >
+                  <Mail size={14} />
+                  {lead.email}
+                </a>
+
+                <a href={"tel:" + lead.phone.replace(/[^+0-9]/g, "")}>
+                  <Phone size={14} />
+                  {lead.phone}
+                </a>
+              </div>
+
+              {/* Lead Source */}
+
+              <div>
+                {sources[lead.source]}
+
+                <p>
+                  {new Date(lead.createdAt).toLocaleString("en-IN", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}
+                </p>
+              </div>
+
+              {/* Lead Status */}
+
+              <select
+                aria-label={"Status for lead " + lead.id}
+                data-stage={lead.status}
+                value={lead.status}
+                disabled={change.isPending}
+                onChange={(e) =>
+                  change.mutate({
+                    id: lead.id,
+                    previous: lead.status,
+                    status: e.target.value as Stage,
+                  })
+                }
+              >
+                {stages.map((s) => (
+                  <option key={s} value={s}>
+                    {s[0].toUpperCase() + s.slice(1)}
+                  </option>
+                ))}
+              </select>
+
+              {/* Requirements */}
+
+              <details>
+                <summary aria-label={"Requirements for " + lead.fullName}>
+                  View
+                  <ChevronDown size={14} />
+                </summary>
+
+                <div>
+                  <b>Requirements</b>
+
+                  <p>{lead.requirements}</p>
+                </div>
+              </details>
+            </article>
+          ))
         )}
 
         {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="p-4 border-t border-border flex items-center justify-between text-sm">
-            <p className="text-muted-foreground">
-              Showing {(page - 1) * LIMIT + 1}–{Math.min(page * LIMIT, totalLeads)} of {totalLeads}
-            </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline" size="sm"
-                onClick={() => setPage(p => Math.max(1, p - 1))}
-                disabled={page === 1}
-                aria-label="Previous page"
-              >
+
+        <div className="hcBottom">
+          Page {page} of {pages} · {total} filtered enquiries
+          {(pages > 1 || page > 1) && (
+            <>
+              <button disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 Previous
-              </Button>
-              <Button
-                variant="outline" size="sm"
-                onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-                aria-label="Next page"
+              </button>
+
+              <button
+                disabled={page >= pages}
+                onClick={() => setPage(page + 1)}
               >
                 Next
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+              </button>
+            </>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }

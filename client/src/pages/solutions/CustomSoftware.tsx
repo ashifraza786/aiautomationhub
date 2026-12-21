@@ -1,3 +1,4 @@
+import { ServiceFAQ } from "../ServiceFAQ";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -380,7 +381,7 @@ function SystemVisual() {
             <SystemNode
               icon={FileText}
               title="Billing & Records"
-              image="/images/apps/billing-records.jpg"
+              image="/images/apps/billing-records.webp"
             />
           </div>
         </div>
@@ -591,18 +592,17 @@ export default function CustomSoftware() {
             </div>
 
             <h1 className="hero-editorial-heading max-w-[620px] text-[44px] font-normal leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] lg:text-[68px]">
-              Software Built Around Your Business.
+              Custom software development for business teams
             </h1>
             <p className="mt-6 max-w-[580px] text-[16px] leading-7 text-muted-foreground sm:text-[17px] sm:leading-[1.85]">
-              Every business has its own workflows, priorities and operational
-              needs. We build tailored software around the way your team works
-              and the systems your business depends on.
+              When approvals get lost in spreadsheets and email, we build a
+              shared workspace where staff can submit requests, managers can
+              review them and everyone can see the next step.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <PrimaryButton href="/start-project?topic=Custom%20Software">
-                Discuss Your Project
-                <ArrowRight size={16} />
+                Plan a custom application <ArrowRight size={16} />
               </PrimaryButton>
               <SecondaryButton href="#software-areas">
                 Explore What We Build
@@ -891,6 +891,7 @@ export default function CustomSoftware() {
       </section>
 
       {/* 08 — FINAL CTA */}
+      <ServiceFAQ service="CustomSoftware" />
       <section className="bg-[#FAF6EF] px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24">
         <Reveal className="mx-auto max-w-[1180px]">
           <div className="rounded-2xl border border-[#DDD6CA] bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">

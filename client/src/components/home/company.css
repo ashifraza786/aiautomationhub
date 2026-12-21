@@ -1,139 +1,203 @@
-.hub-intro {
-  background: #242524;
-  color: #faf6ef;
-  scroll-margin-top: 112px;
-  font-family: Manrope, sans-serif;
+.ahPage {
+  padding-top: var(--ah-nav, 100px);
+  background: #f6f5ed;
 }
-.intro-grid {
-  width: min(90%, 1320px);
-  margin: auto;
-  padding: clamp(52px, 7vw, 112px) 0;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 8%;
-  align-items: start;
-}
-.intro-label {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  color: #ffad88;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
-  font-weight: 750;
-}
-.intro-label:before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: currentColor;
-}
-.hub-intro h2,
-.hub-intro h3 {
+.ahNote,
+.ahTeam {
+  background: #f6f5ed;
+  color: #171e19;
+  scroll-margin-top: 110px;
+  padding: clamp(56px, 6vw, 105px) 6%;
   font:
-    400 clamp(40px, 4.4vw, 66px)/1.06 "DM Serif Display",
-    serif;
-  letter-spacing: -0.035em;
-  margin: 22px 0;
-  color: inherit;
+    500 clamp(16px, 1.26vw, 20px)/1.68 Manrope,
+    sans-serif;
 }
-.hub-intro h2 em {
-  display: block;
-  font-style: normal;
-  color: #ffad88;
-}
-.hub-intro p {
-  font-size: clamp(16px, 1.16vw, 18px);
-  line-height: 1.7;
-  color: #e2ded8;
-  margin-top: 14px;
-}
-.intro-links,
-.intro-links a {
-  display: flex;
-  gap: 24px;
+.ahGrid {
+  display: grid;
+  grid-template-columns: 0.83fr 1fr;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 8%;
+  max-width: 1170px;
+  margin: auto;
 }
-.intro-links {
-  margin-top: 24px;
+.ahPrint {
+  margin: 0 18px 18px 0;
+  aspect-ratio: 4/5;
+  box-shadow: clamp(12px, 1.35vw, 22px) clamp(12px, 1.35vw, 22px) #c6f64a;
+  background: #e1e2d9;
 }
-.intro-links a {
-  color: inherit;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  border-bottom: 1px solid #ffad88;
-  min-height: 44px;
-}
-.intro-links a:hover {
-  color: #ffad88;
-}
-.intro-example {
-  padding: clamp(22px, 3vw, 48px);
-  border-radius: 24px;
-  background: #faf6ef;
-  color: #242524;
-}
-.intro-example .intro-label,
-.intro-stage svg,
-.intro-stage span {
-  color: #b83e18;
-}
-.hub-intro h3 {
-  font-size: clamp(28px, 2.6vw, 40px);
-  margin: 14px 0 28px;
-}
-.intro-stage {
-  border-top: 1px solid #ddd6ca;
-}
-.intro-stage button {
+.ahPrint img,
+.ahPrint svg {
   width: 100%;
-  padding: 18px 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 750;
-  text-align: left;
-  cursor: pointer;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: grayscale(1);
 }
-.intro-stage button:hover {
-  color: #b83e18;
+.ahNote small,
+.ahTeam small {
+  display: block;
+  font: 600 12px/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #00462c;
 }
-.intro-stage span {
-  margin-left: auto;
-  font-size: 22px;
+.ahNote #ahTitle,
+.ahTeam h2,
+.ahTeam h3 {
+  font:
+    400 clamp(42px, 4.4vw, 72px)/1.02 "DM Serif Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.036em;
+  color: #161c18;
+  margin: 20px 0 28px;
 }
-.intro-stage p {
-  color: #54534f;
+.ahNote #ahTitle em {
+  color: #00462c;
+  font-style: normal;
+}
+.ahNote .ahWords p,
+.ahTeam p {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 1.1em;
+}
+.ahSign {
+  font:
+    italic 400 clamp(29px, 2.2vw, 40px)/1.3 "DM Serif Display",
+    Georgia,
+    serif;
+  color: #00462c;
+  margin-top: 28px;
+}
+.ahRole,
+.ahTeam li div {
   font-size: 15px;
-  margin: 0 0 22px 32px;
-  line-height: 1.6;
+  color: #555e56;
 }
-@media (max-width: 920px) {
-  .intro-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    max-width: 610px;
-  }
+.ahLinks,
+.ahSocial:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 26px;
 }
-@media (max-width: 420px) {
-  .intro-links {
-    gap: 14px;
-  }
-  .intro-stage button,
-  .intro-links a {
-    font-size: 14px;
-  }
-  .intro-stage p {
-    margin-left: 0;
-  }
-  .hub-intro h2 {
-    font-size: 36px;
-  }
+.ahLinks a,
+.ahSocial a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #00462c;
+  border-bottom: 1px solid #749080;
+  padding: 6px 0;
 }
-.hub-intro #intro-title {
-  display: block !important;
+.ahSocial a {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 32px;
+  padding: 9px 15px;
+  font-size: 14px;
+}
+.ahLinks a:hover,
+.ahSocial a:hover {
+  color: #835122;
+}
+.ahNote details,
+.ahTeam details {
+  border-top: 1px solid #ced4c9;
+  font-size: 16px;
+}
+.ahNote details {
+  margin-top: 25px;
+}
+.ahNote summary,
+.ahTeam summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 15px 0;
+}
+.ahTeam {
+  background: white;
+}
+.ahTeam > div {
+  max-width: 880px;
+  margin: auto;
+}
+.ahTeam h2 {
+  font-size: clamp(36px, 3.5vw, 56px);
+  max-width: 23ch;
+}
+.ahTeam ul {
+  padding: 0;
+  margin-top: 38px;
+  border-bottom: 1px solid #dedfd8;
+}
+.ahTeam li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+  border-top: 1px solid #dedfd8;
+  padding: 22px 0;
+}
+.ahTeam li span {
+  background: #c6f64a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ahTeam li b,
+.ahTeam h3 {
+  font:
+    400 24px/1.2 "DM Serif Display",
+    Georgia,
+    serif;
+}
+.ahPurpose {
+  background: #f6f5ed;
+}
+.ahPurpose small + p {
+  padding-top: 12px;
+}
+.ahPurpose h3 {
+  margin-top: 40px;
+}
+@media (max-width: 800px) {
+  .ahGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    align-items: start;
+  }
+  .ahPrint {
+    width: min(92%, 390px);
+    align-self: center;
+  }
+  .ahTeam li {
+    grid-template-columns: auto 1fr;
+    gap: 4px 15px;
+  }
+  .ahTeam li span {
+    grid-row: span 2;
+  }
+  .ahTeam li div {
+    grid-column: 2;
+  }
+  .ahNote #ahTitle {
+    font-size: clamp(34px, 8vw, 48px);
+  }
+  .ahPage {
+    padding-top: 86px;
+  }
+  .ahWords {
+    width: 100%;
+  }
 }

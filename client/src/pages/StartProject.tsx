@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { measure } from "@/lib/seo";
 import { offerings } from "./Offering";
 import { FormEvent, useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -99,6 +101,7 @@ const totalSteps = 5;
 import { trpc } from "@/lib/trpc";
 export default function StartProject() {
   const submit = trpc.contact.submitForm.useMutation({ retry: false });
+  const [slot, setSlot] = useState("");
   const [step, setStep] = useState(1);
   const requirementOptions = useMemo(() => {
     const selected = new URLSearchParams(window.location.search).getAll(
@@ -149,12 +152,17 @@ export default function StartProject() {
   };
 
   const isValidEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    return z.string().email().safeParse(email.trim()).success;
   };
 
   const isValidPhone = (phone: string) => {
     const digits = phone.replace(/\D/g, "");
-    return digits.length >= 10 && phone.trim().length <= 20;
+    return (
+      digits.length >= 7 &&
+      digits.length <= 15 &&
+      /^\+?[0-9 ()-]+$/.test(phone.trim()) &&
+      phone.trim().length <= 20
+    );
   };
 
   const canContinue = () => {
@@ -178,7 +186,10 @@ export default function StartProject() {
       return (
         form.name.trim().length > 0 &&
         isValidEmail(form.email) &&
-        isValidPhone(form.phone)
+        isValidPhone(form.phone) &&
+        (!form.website.trim() ||
+          z.url({ protocol: /^https?$/ }).safeParse(form.website.trim())
+            .success)
       );
     }
 
@@ -219,6 +230,7 @@ export default function StartProject() {
     if (submit.isPending) return;
     try {
       const result = await submit.mutateAsync({
+        source: "consultation",
         fullName: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
@@ -226,6 +238,7 @@ export default function StartProject() {
         requirements: [
           form.requirements.join(", "),
           form.description.trim(),
+          "Preferred call time: " + (slot.trim() || "Flexible"),
           "Industry: " + form.industry,
           "Current system: " + form.currentSystem,
           "Website: " + (form.website || "Unspecified"),
@@ -237,6 +250,7 @@ export default function StartProject() {
       return;
     }
     setSubmitted(true);
+    measure("consultation_saved");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -259,16 +273,16 @@ export default function StartProject() {
             </div>
 
             <span className="mt-7 block text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-              Requirement Received
+              Request received
             </span>
 
             <h1 className="mt-4 text-3xl font-bold tracking-[-0.025em] md:text-4xl">
-              Got it. We've received your requirement.
+              Thank you for requesting a consultation.
             </h1>
 
             <p className="mx-auto mt-5 max-w-[600px] text-base leading-7 text-muted-foreground">
-              We'll review what you're trying to build or improve and use the
-              information you shared to understand the right direction.
+              We’ll review your project and contact you to agree on a meeting
+              time.
             </p>
 
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
@@ -376,319 +390,379 @@ export default function StartProject() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-[760px]">
+          <form
+            noValidate
+            onSubmit={handleSubmit}
+            className="mx-auto mt-8 max-w-[760px]"
+          >
             <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.18)]">
-              <AnimatePresence mode="wait">
-                {/* Step 1 */}
-                {step === 1 && (
-                  <motion.div
-                    key="step-1"
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 md:p-9"
-                  >
-                    {showValidation && form.requirements.length === 0 && (
-                      <p className="mt-4 text-sm text-[#FF667A]">
-                        Please select at least one requirement to continue.
-                      </p>
-                    )}
+              <fieldset disabled={submit.isPending} className="min-w-0">
+                <AnimatePresence mode="wait">
+                  {/* Step 1 */}
+                  {step === 1 && (
+                    <motion.div
+                      key="step-1"
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.25 }}
+                      className="p-6 md:p-9"
+                    >
+                      {showValidation && form.requirements.length === 0 && (
+                        <p className="mt-4 text-sm text-red-800">
+                          Please select at least one requirement to continue.
+                        </p>
+                      )}
 
-                    <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                      {requirementOptions.map((option) => {
-                        const selected = form.requirements.includes(option);
+                      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                        {requirementOptions.map((option) => {
+                          const selected = form.requirements.includes(option);
 
-                        return (
-                          <ChoiceButton
-                            key={option}
-                            selected={selected}
-                            onClick={() => toggleRequirement(option)}
-                          >
-                            {option}
-                          </ChoiceButton>
-                        );
-                      })}
-                    </div>
+                          return (
+                            <ChoiceButton
+                              key={option}
+                              selected={selected}
+                              onClick={() => toggleRequirement(option)}
+                            >
+                              {option}
+                            </ChoiceButton>
+                          );
+                        })}
+                      </div>
 
-                    <SelectionHint
-                      count={form.requirements.length}
-                      label="requirement"
-                    />
-                  </motion.div>
-                )}
-
-                {/* Step 2 */}
-                {step === 2 && (
-                  <motion.div
-                    key="step-2"
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 md:p-9"
-                  >
-                    <StepHeading
-                      eyebrow="02 / YOUR REQUIREMENT"
-                      title="Tell us what you're trying to build."
-                      description="Don't worry about technical details. Explain the problem in your own words."
-                    />
-
-                    <div className="mt-8">
-                      <label
-                        htmlFor="description"
-                        className="text-sm font-semibold text-foreground"
-                      >
-                        What are you trying to build, improve or automate?
-                      </label>
-
-                      <textarea
-                        id="description"
-                        value={form.description}
-                        onChange={(event) =>
-                          updateField("description", event.target.value)
-                        }
-                        placeholder="For example: We currently manage leads manually through WhatsApp and Excel. We want a system that captures leads, follows up automatically and gives our team a clear dashboard."
-                        rows={9}
-                        className="mt-3 w-full resize-y rounded-xl border border-border bg-background px-4 py-3.5 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
+                      <SelectionHint
+                        count={form.requirements.length}
+                        label="requirement"
                       />
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        A simple business explanation is enough.
-                      </p>
+                    </motion.div>
+                  )}
 
-                      {showValidation &&
-                        form.description.trim().length < 10 && (
-                          <p className="mt-2 text-sm text-[#FF667A]">
-                            Please describe your requirement in at least 10
-                            characters.
-                          </p>
-                        )}
-                    </div>
-                  </motion.div>
-                )}
+                  {/* Step 2 */}
+                  {step === 2 && (
+                    <motion.div
+                      key="step-2"
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.25 }}
+                      className="p-6 md:p-9"
+                    >
+                      <StepHeading
+                        eyebrow="02 / YOUR REQUIREMENT"
+                        title="Tell us what you're trying to build."
+                        description="Don't worry about technical details. Explain the problem in your own words."
+                      />
 
-                {/* Step 3 */}
-                {step === 3 && (
-                  <motion.div
-                    key="step-3"
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 md:p-9"
-                  >
-                    <StepHeading
-                      eyebrow="03 / YOUR BUSINESS"
-                      title="Help us understand your current setup."
-                      description="This helps us understand where the solution needs to fit."
-                    />
-
-                    <div className="mt-8 space-y-6">
-                      <Field
-                        label="Business / Organisation"
-                        htmlFor="businessName"
-                      >
-                        {showValidation &&
-                          (form.businessName.trim().length === 0 ||
-                            form.industry.trim().length === 0 ||
-                            form.currentSystem === "") && (
-                            <p className="text-sm text-[#FF667A]">
-                              Please complete your business name, industry and
-                              current setup.
-                            </p>
-                          )}
-                        <input
-                          id="businessName"
-                          type="text"
-                          value={form.businessName}
-                          onChange={(event) =>
-                            updateField("businessName", event.target.value)
-                          }
-                          placeholder="Your business or organisation name"
-                          className="form-input"
-                        />
-                      </Field>
-
-                      <Field label="Industry" htmlFor="industry">
-                        <input
-                          id="industry"
-                          type="text"
-                          value={form.industry}
-                          onChange={(event) =>
-                            updateField("industry", event.target.value)
-                          }
-                          placeholder="e.g. Education, Retail, Healthcare, Services"
-                          className="form-input"
-                        />
-                      </Field>
-
-                      <div>
-                        <label className="text-sm font-semibold text-foreground">
-                          How does your business currently manage this?
+                      <div className="mt-8">
+                        <label
+                          htmlFor="description"
+                          className="text-sm font-semibold text-foreground"
+                        >
+                          What are you trying to build, improve or automate?
                         </label>
 
-                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                          {systemOptions.map((option) => {
-                            const selected = form.currentSystem === option;
+                        <textarea
+                          id="description"
+                          maxLength={5000}
+                          value={form.description}
+                          onChange={(event) =>
+                            updateField("description", event.target.value)
+                          }
+                          placeholder="For example: We currently manage leads manually through WhatsApp and Excel. We want a system that captures leads, follows up automatically and gives our team a clear dashboard."
+                          rows={9}
+                          className="mt-3 w-full resize-y rounded-xl border border-border bg-background px-4 py-3.5 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
+                        />
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          A simple business explanation is enough.
+                        </p>
 
-                            return (
-                              <ChoiceButton
-                                key={option}
-                                selected={selected}
-                                onClick={() =>
-                                  updateField("currentSystem", option)
-                                }
-                              >
-                                {option}
-                              </ChoiceButton>
-                            );
-                          })}
-                        </div>
+                        {showValidation &&
+                          form.description.trim().length < 10 && (
+                            <p className="mt-2 text-sm text-red-800">
+                              Please describe your requirement in at least 10
+                              characters.
+                            </p>
+                          )}
                       </div>
-                    </div>
-                  </motion.div>
-                )}
-                {showValidation &&
-                  (form.name.trim().length === 0 ||
-                    !isValidEmail(form.email) ||
-                    !isValidPhone(form.phone)) && (
-                    <p className="mt-6 text-sm text-[#FF667A]">
-                      Please enter your name, a valid email address and a valid
-                      phone number.
-                    </p>
+                    </motion.div>
                   )}
-                {/* Step 4 */}
-                {step === 4 && (
-                  <motion.div
-                    key="step-4"
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 md:p-9"
-                  >
-                    <StepHeading
-                      eyebrow="04 / CONTACT DETAILS"
-                      title="Where should we reach you?"
-                      description="We'll use these details only to follow up about your requirement."
-                    />
 
-                    <div className="mt-8 grid gap-6 md:grid-cols-2">
-                      <Field label="Name" htmlFor="name">
-                        <input
-                          id="name"
-                          type="text"
-                          autoComplete="name"
-                          value={form.name}
-                          onChange={(event) =>
-                            updateField("name", event.target.value)
-                          }
-                          placeholder="Your name"
-                          className="form-input"
-                        />
-                      </Field>
+                  {/* Step 3 */}
+                  {step === 3 && (
+                    <motion.div
+                      key="step-3"
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.25 }}
+                      className="p-6 md:p-9"
+                    >
+                      <StepHeading
+                        eyebrow="03 / YOUR BUSINESS"
+                        title="Help us understand your current setup."
+                        description="This helps us understand where the solution needs to fit."
+                      />
 
-                      <Field label="Email" htmlFor="email">
-                        <input
-                          id="email"
-                          type="email"
-                          autoComplete="email"
-                          value={form.email}
-                          onChange={(event) =>
-                            updateField("email", event.target.value)
-                          }
-                          placeholder="you@company.com"
-                          className="form-input"
-                        />
-                      </Field>
+                      <div className="mt-8 space-y-6">
+                        <Field
+                          label="Business / Organisation"
+                          htmlFor="businessName"
+                        >
+                          {showValidation &&
+                            (form.businessName.trim().length === 0 ||
+                              form.industry.trim().length === 0 ||
+                              form.currentSystem === "") && (
+                              <p className="text-sm text-red-800">
+                                Please complete your business name, industry and
+                                current setup.
+                              </p>
+                            )}
+                          <input
+                            id="businessName"
+                            maxLength={255}
+                            type="text"
+                            value={form.businessName}
+                            onChange={(event) =>
+                              updateField("businessName", event.target.value)
+                            }
+                            placeholder="Your business or organisation name"
+                            className="form-input"
+                          />
+                        </Field>
 
-                      <Field label="Phone / WhatsApp" htmlFor="phone">
-                        <input
-                          id="phone"
-                          type="tel"
-                          autoComplete="tel"
-                          value={form.phone}
-                          onChange={(event) =>
-                            updateField("phone", event.target.value)
-                          }
-                          placeholder="+91 XXXXX XXXXX"
-                          className="form-input"
-                        />
-                      </Field>
-
-                      <Field label="Website" htmlFor="website" optional>
-                        <input
-                          id="website"
-                          type="url"
-                          autoComplete="url"
-                          value={form.website}
-                          onChange={(event) =>
-                            updateField("website", event.target.value)
-                          }
-                          placeholder="https://yourwebsite.com"
-                          className="form-input"
-                        />
-                      </Field>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* Step 5 */}
-                {step === 5 && (
-                  <motion.div
-                    key="step-5"
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 md:p-9"
-                  >
-                    <StepHeading
-                      eyebrow="05 / PROJECT RANGE"
-                      title="Do you have a budget range in mind?"
-                      description="This is optional. If you're not sure yet, that's completely fine."
-                    />
-
-                    <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                      {budgetOptions.map((option) => {
-                        const selected = form.budget === option;
-
-                        return (
-                          <ChoiceButton
-                            key={option}
-                            selected={selected}
-                            onClick={() => updateField("budget", option)}
-                          >
-                            {option}
-                          </ChoiceButton>
-                        );
-                      })}
-                    </div>
-
-                    <div className="mt-8 rounded-xl border border-border bg-background p-5">
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2
-                          className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                          strokeWidth={1.7}
-                          aria-hidden="true"
-                        />
+                        <Field label="Industry" htmlFor="industry">
+                          <input
+                            id="industry"
+                            maxLength={150}
+                            type="text"
+                            value={form.industry}
+                            onChange={(event) =>
+                              updateField("industry", event.target.value)
+                            }
+                            placeholder="e.g. Education, Retail, Healthcare, Services"
+                            className="form-input"
+                          />
+                        </Field>
 
                         <div>
-                          <p className="text-sm font-semibold text-foreground">
-                            Ready to start the conversation?
-                          </p>
+                          <label className="text-sm font-semibold text-foreground">
+                            How does your business currently manage this?
+                          </label>
 
-                          <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                            We'll review the information you've shared and
-                            understand the requirement before discussing the
-                            right direction.
-                          </p>
+                          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                            {systemOptions.map((option) => {
+                              const selected = form.currentSystem === option;
+
+                              return (
+                                <ChoiceButton
+                                  key={option}
+                                  selected={selected}
+                                  onClick={() =>
+                                    updateField("currentSystem", option)
+                                  }
+                                >
+                                  {option}
+                                </ChoiceButton>
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    </motion.div>
+                  )}
+                  {/* Step 4 */}
+                  {step === 4 && (
+                    <motion.div
+                      key="step-4"
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.25 }}
+                      className="p-6 md:p-9"
+                    >
+                      <StepHeading
+                        eyebrow="04 / CONTACT DETAILS"
+                        title="Where should we reach you?"
+                        description="We'll use these details only to follow up about your requirement."
+                      />
+
+                      <div className="mt-8 grid gap-6 md:grid-cols-2">
+                        <Field label="Name" htmlFor="name">
+                          <input
+                            id="name"
+                            maxLength={255}
+                            type="text"
+                            autoComplete="name"
+                            value={form.name}
+                            onChange={(event) =>
+                              updateField("name", event.target.value)
+                            }
+                            placeholder="Your name"
+                            className="form-input"
+                          />
+                        </Field>
+
+                        <Field label="Email" htmlFor="email">
+                          <input
+                            id="email"
+                            maxLength={254}
+                            type="email"
+                            autoComplete="email"
+                            value={form.email}
+                            onChange={(event) =>
+                              updateField("email", event.target.value)
+                            }
+                            placeholder="you@company.com"
+                            className="form-input"
+                          />
+                        </Field>
+
+                        <Field label="Phone / WhatsApp" htmlFor="phone">
+                          <input
+                            id="phone"
+                            maxLength={20}
+                            type="tel"
+                            autoComplete="tel"
+                            value={form.phone}
+                            onChange={(event) =>
+                              updateField("phone", event.target.value)
+                            }
+                            placeholder="+91 XXXXX XXXXX"
+                            className="form-input"
+                          />
+                        </Field>
+
+                        <Field label="Website" htmlFor="website" optional>
+                          <input
+                            id="website"
+                            maxLength={500}
+                            type="url"
+                            autoComplete="url"
+                            value={form.website}
+                            onChange={(event) =>
+                              updateField("website", event.target.value)
+                            }
+                            placeholder="https://yourwebsite.com"
+                            className="form-input"
+                          />
+                        </Field>
+                      </div>
+                      {showValidation && !canContinue() && (
+                        <p role="alert" className="mt-4 text-sm text-red-800">
+                          {!form.name.trim()
+                            ? "Enter your name."
+                            : !isValidEmail(form.email)
+                              ? "Enter a valid email address."
+                              : !isValidPhone(form.phone)
+                                ? "Enter a phone number with 7 to 15 digits."
+                                : "Use a website address starting with https:// or http://, or leave it blank."}
+                        </p>
+                      )}
+                    </motion.div>
+                  )}
+
+                  {/* Step 5 */}
+                  {step === 5 && (
+                    <motion.div
+                      key="step-5"
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -18 }}
+                      transition={{ duration: 0.25 }}
+                      className="p-6 md:p-9"
+                    >
+                      <StepHeading
+                        eyebrow="05 / REVIEW"
+                        title="Do you have a budget range in mind?"
+                        description="This is optional. If you're not sure yet, that's completely fine."
+                      />
+
+                      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                        {budgetOptions.map((option) => {
+                          const selected = form.budget === option;
+
+                          return (
+                            <ChoiceButton
+                              key={option}
+                              selected={selected}
+                              onClick={() => updateField("budget", option)}
+                            >
+                              {option}
+                            </ChoiceButton>
+                          );
+                        })}
+                      </div>
+
+                      <label className="mt-7 block text-sm font-semibold">
+                        Preferred call time (optional)
+                        <input
+                          className="form-input mt-2 w-full"
+                          maxLength={100}
+                          placeholder="e.g. Tuesday after 3 pm IST"
+                          value={slot}
+                          onChange={(e) => setSlot(e.target.value)}
+                        />
+                      </label>
+                      <section className="mt-7 rounded-2xl border bg-background p-5">
+                        <h3 className="text-xl font-semibold">
+                          Review your request
+                        </h3>
+                        {[
+                          ["Services", form.requirements.join(", ")],
+                          ["Project", form.description],
+                          [
+                            "Business",
+                            [
+                              form.businessName,
+                              form.industry,
+                              form.currentSystem,
+                            ].join(" · "),
+                          ],
+                          [
+                            "Contact",
+                            [form.name, form.email, form.phone, form.website]
+                              .filter(Boolean)
+                              .join(" · "),
+                          ],
+                        ].map(([label, value], i) => (
+                          <div className="mt-4 border-t pt-3" key={label}>
+                            <div className="flex items-center justify-between">
+                              <strong>{label}</strong>
+                              <button
+                                type="button"
+                                aria-label={"Edit " + label}
+                                className="p-2 text-sm font-semibold text-primary underline"
+                                onClick={() => {
+                                  setStep(i + 1);
+                                  setShowValidation(false);
+                                  window.scrollTo(0, 0);
+                                }}
+                              >
+                                Edit
+                              </button>
+                            </div>
+                            <p className="whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">
+                              {value}
+                            </p>
+                          </div>
+                        ))}
+                        <p className="mt-5 text-sm leading-6">
+                          We’ll contact you to agree on a time. Your appointment
+                          is confirmed only after we reply.{" "}
+                          <a
+                            href="/privacy-policy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline"
+                          >
+                            Privacy policy
+                          </a>
+                        </p>
+                      </section>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </fieldset>
 
               {/* Navigation */}
               <div className="flex flex-col-reverse gap-3 border-t border-border bg-background/40 p-5 sm:flex-row sm:items-center sm:justify-between md:px-9 md:py-6">
@@ -718,7 +792,6 @@ export default function StartProject() {
                   <button
                     type="button"
                     onClick={nextStep}
-                    disabled={!canContinue()}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                   >
                     Continue
@@ -735,7 +808,9 @@ export default function StartProject() {
                     disabled={submit.isPending || !canContinue()}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(184,62,24,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                   >
-                    {submit.isPending ? "Sending…" : "Start the Conversation"}
+                    {submit.isPending
+                      ? "Sending…"
+                      : "Request free consultation"}
                     <Send
                       className="h-4 w-4"
                       strokeWidth={1.8}

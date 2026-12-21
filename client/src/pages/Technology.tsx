@@ -17,6 +17,8 @@ import {
   Zap,
 } from "lucide-react";
 import { Link } from "wouter";
+import type { ComponentType } from "react";
+import type { LucideProps } from "lucide-react";
 
 const capabilityLayers = [
   {
@@ -162,7 +164,7 @@ function CapabilityNode({
   label,
   active = false,
 }: {
-  icon: typeof Globe;
+  icon: ComponentType<LucideProps>;
   label: string;
   active?: boolean;
 }) {

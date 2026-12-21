@@ -1,10 +1,11 @@
+import { seoBuild } from "./seo-build";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 
-plugins: [react()]
+plugins: [react()];
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
 // Writes browser logs directly to files, trimmed when exceeding size limit
@@ -149,7 +150,12 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), vitePluginManusDebugCollector()];
+const plugins = [
+  seoBuild(PROJECT_ROOT),
+  react(),
+  tailwindcss(),
+  vitePluginManusDebugCollector(),
+];
 
 export default defineConfig({
   plugins,
@@ -168,6 +174,7 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
+    proxy: { "/api": "http://127.0.0.1:3000" },
     host: true,
     allowedHosts: [
       ".manuspre.computer",

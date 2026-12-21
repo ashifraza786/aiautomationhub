@@ -1,16 +1,13 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Instagram,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
+
 import brandLogo from "../../assets/logo-aiautomationhub.webp";
+
+/* ========================================
+   CONTACT CONFIGURATION
+======================================== */
 
 const PHONE = "+91 9262838454";
 const PHONE_CLEAN = "+919262838454";
@@ -21,11 +18,77 @@ const WHATSAPP_URL =
 
 const INSTAGRAM_URL = "https://www.instagram.com/aiautomationhub_03";
 
+/* ========================================
+   LOCAL BRAND ASSETS
+======================================== */
+
+const FOOTER_ICONS = {
+  phone: "/images/brands/phone-call.svg",
+  email: "/images/brands/gmail.svg",
+  whatsapp: "/images/brands/whatsapp-icon.svg",
+  location: "/images/brands/location.svg",
+  instagram: "/images/brands/instagram-2016-5.svg",
+} as const;
+
+/* ========================================
+   SHARED STYLES
+======================================== */
+
 const linkClass =
   "group inline-flex items-center gap-2 text-[13px] text-[#D4CAC1] transition-colors duration-200 hover:text-white";
-
 const headingClass =
-  "text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200";
+  "text-[11px] font-semibold uppercase tracking-[0.18em] !text-[#F4F0E8]";
+
+const contactLabelClass =
+  "block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]";
+
+const contactValueClass =
+  "mt-1 block text-[12px] text-slate-300 transition-colors group-hover:text-white";
+
+/* ========================================
+   REUSABLE FOOTER ICON
+======================================== */
+
+interface FooterIconProps {
+  src: string;
+  compact?: boolean;
+}
+
+function FooterIcon({ src, compact = false }: FooterIconProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`
+        flex shrink-0
+        items-center justify-center
+        overflow-hidden rounded-lg
+        border border-white/10
+        bg-white
+        transition-transform duration-300
+        motion-safe:group-hover:scale-105
+        ${compact ? "h-8 w-8" : "h-10 w-10"}
+      `}
+    >
+      <img
+        src={src}
+        alt=""
+        width={compact ? 22 : 26}
+        height={compact ? 22 : 26}
+        className={`
+          block object-contain object-center
+          ${compact ? "h-[22px] w-[22px]" : "h-[26px] w-[26px]"}
+        `}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
+    </span>
+  );
+}
+
+/* ========================================
+   MAIN FOOTER COMPONENT
+======================================== */
 
 export default function Footer() {
   const reduceMotion = useReducedMotion();
@@ -36,13 +99,18 @@ export default function Footer() {
       role="contentinfo"
       className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#242524] text-white"
     >
-      {/* Ambient background */}
+      {/* ========================================
+          AMBIENT BACKGROUND
+      ======================================== */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute left-[8%] top-[-220px] h-[420px] w-[520px] rounded-full bg-primary/[0.09] blur-[130px]" />
+
         <div className="absolute right-[-140px] top-[100px] h-[350px] w-[350px] rounded-full bg-primary/[0.055] blur-[120px]" />
+
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
@@ -55,21 +123,35 @@ export default function Footer() {
       </div>
 
       <div className="container relative">
-        {/* Contact CTA */}
+        {/* ========================================
+            CONTACT CTA
+        ======================================== */}
+
         <div className="relative -mt-px border-x border-b border-white/[0.08] bg-white/[0.025] px-5 py-7 sm:px-8 md:flex md:items-center md:justify-between md:gap-8 md:px-10 md:py-9">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/[0.09] text-[#FFAF88]">
-              <Sparkles className="h-5 w-5" strokeWidth={1.6} />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-1.5 shadow-md">
+              <img
+                src={brandLogo}
+                alt="AI Automation Hub"
+                width={44}
+                height={44}
+                className="block h-full w-full object-contain"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
             </div>
 
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFAF88]">
                 Have a project in mind?
               </p>
-
               <h2
-                style={{ fontFamily: "DM Serif Display, serif" }}
-                className="mt-2 text-3xl font-normal tracking-[-0.03em] text-white sm:text-4xl"
+                style={{
+                  fontFamily: "DM Serif Display, serif",
+                  color: "#F4F0E8",
+                }}
+                className="mt-2 text-3xl font-normal tracking-[-0.03em] sm:text-4xl"
               >
                 What would you like to improve?
               </h2>
@@ -90,16 +172,21 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Main footer columns */}
+        {/* ========================================
+            MAIN FOOTER COLUMNS
+        ======================================== */}
+
         <div className="grid gap-12 py-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1fr] lg:gap-12 lg:py-16">
-          {/* Brand */}
+          {/* BRAND */}
+
           <div className="max-w-sm">
             <Link
               href="/"
               aria-label="AI AutomationHub home"
               className="group inline-flex items-center gap-4"
             >
-              {/* Official logo image */}
+              {/* Official company logo */}
+
               <div className="relative flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.10] bg-[#363532] p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)] sm:h-[68px] sm:w-[68px]">
                 <img
                   src={brandLogo}
@@ -109,6 +196,7 @@ export default function Footer() {
               </div>
 
               {/* Brand name */}
+
               <span className="whitespace-nowrap text-[19px] font-semibold tracking-[-0.045em] text-white sm:text-[21px]">
                 AI Automation
                 <span className="text-[#FFAF88]">Hub</span>
@@ -122,15 +210,20 @@ export default function Footer() {
 
             <div className="mt-6 flex items-center gap-2.5">
               <span className="h-px w-8 bg-primary/70" />
+
               <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#C4B9B1]">
                 Business technology
               </span>
             </div>
           </div>
 
-          {/* Solutions */}
+          {/* ========================================
+              SOLUTIONS
+          ======================================== */}
+
           <nav aria-label="Footer solutions">
             <h3 className={headingClass}>Solutions</h3>
+
             <ul className="mt-6 space-y-4">
               <li>
                 <Link className={linkClass} href="/solutions/ai-automation">
@@ -138,12 +231,14 @@ export default function Footer() {
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/solutions/custom-software">
                   Custom Software
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
                 </Link>
               </li>
+
               <li>
                 <Link
                   className={linkClass}
@@ -153,6 +248,7 @@ export default function Footer() {
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
                 </Link>
               </li>
+
               <li>
                 <Link
                   className={linkClass}
@@ -162,6 +258,7 @@ export default function Footer() {
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/solutions/business-growth">
                   Business Growth
@@ -171,30 +268,38 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Explore */}
+          {/* ========================================
+              EXPLORE
+          ======================================== */}
+
           <nav aria-label="Footer company links">
             <h3 className={headingClass}>Explore</h3>
+
             <ul className="mt-6 space-y-4">
               <li>
                 <Link className={linkClass} href="/technology">
                   Technology
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/work">
                   Selected Work
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/process">
                   Our Process
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/about">
                   About Us
                 </Link>
               </li>
+
               <li>
                 <Link className={linkClass} href="/start-project">
                   Start a Project
@@ -203,46 +308,51 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Contact */}
-          <div>
+          {/* ========================================
+              CONTACT — LOCAL SVG ASSETS
+          ======================================== */}
+
+          <div className="min-w-0">
             <h3 className={headingClass}>Get in touch</h3>
 
             <div className="mt-6 space-y-5">
+              {/* PHONE */}
+
               <a
                 href={`tel:${PHONE_CLEAN}`}
                 className="group flex items-start gap-3"
                 aria-label={`Call ${PHONE}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-primary/30 group-hover:text-[#FFAF88]">
-                  <Phone className="h-4 w-4" />
-                </span>
+                <FooterIcon src={FOOTER_ICONS.phone} />
+
                 <span className="min-w-0 pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
-                    Call us
-                  </span>
-                  <span className="mt-1 block break-words text-[12px] text-slate-300 transition-colors group-hover:text-white">
+                  <span className={contactLabelClass}>Call us</span>
+
+                  <span className={`${contactValueClass} break-words`}>
                     {PHONE}
                   </span>
                 </span>
               </a>
+
+              {/* EMAIL */}
 
               <a
                 href={`mailto:${EMAIL}?subject=Project%20Inquiry`}
                 className="group flex items-start gap-3"
                 aria-label={`Email ${EMAIL}`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-primary/30 group-hover:text-[#FFAF88]">
-                  <Mail className="h-4 w-4" />
-                </span>
+                <FooterIcon src={FOOTER_ICONS.email} />
+
                 <span className="min-w-0 pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
-                    Email us
-                  </span>
-                  <span className="mt-1 block break-all text-[12px] leading-5 text-slate-300 transition-colors group-hover:text-white">
+                  <span className={contactLabelClass}>Email us</span>
+
+                  <span className={`${contactValueClass} break-all leading-5`}>
                     {EMAIL}
                   </span>
                 </span>
               </a>
+
+              {/* WHATSAPP */}
 
               <a
                 href={WHATSAPP_URL}
@@ -251,53 +361,69 @@ export default function Footer() {
                 className="group flex items-start gap-3"
                 aria-label="Chat with AI AutomationHub on WhatsApp"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1] transition-colors group-hover:border-mint/30 group-hover:text-mint">
-                  <MessageCircle className="h-4 w-4" />
-                </span>
-                <span className="pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
-                    Quick conversation
-                  </span>
-                  <span className="mt-1 block text-[12px] text-slate-300 transition-colors group-hover:text-white">
-                    Chat on WhatsApp
-                  </span>
+                <FooterIcon src={FOOTER_ICONS.whatsapp} />
+
+                <span className="min-w-0 pt-1">
+                  <span className={contactLabelClass}>Quick conversation</span>
+
+                  <span className={contactValueClass}>Chat on WhatsApp</span>
                 </span>
               </a>
 
+              {/* LOCATION */}
+
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#D4CAC1]">
-                  <MapPin className="h-4 w-4" />
-                </span>
-                <span className="pt-1">
-                  <span className="block text-[10px] uppercase tracking-[0.12em] text-[#C4B9B1]">
-                    Based in
-                  </span>
-                  <span className="mt-1 block text-[12px] text-slate-300">
-                    India
-                  </span>
+                <FooterIcon src={FOOTER_ICONS.location} />
+
+                <span className="min-w-0 pt-1">
+                  <span className={contactLabelClass}>Based in</span>
+
+                  <span className={contactValueClass}>India</span>
                 </span>
               </div>
             </div>
+
+            {/* ========================================
+                INSTAGRAM
+            ======================================== */}
 
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow AI AutomationHub on Instagram"
-              className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg border border-white/[0.09] bg-white/[0.025] px-3.5 text-xs text-slate-300 transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.06] hover:text-white"
+              className="
+                group mt-6 inline-flex min-h-11
+                max-w-full items-center gap-2.5
+                rounded-lg
+                border border-white/[0.09]
+                bg-white/[0.025]
+                px-3 py-1.5
+                text-xs text-slate-300
+                transition-all duration-300
+                hover:border-[#E1306C]/40
+                hover:bg-white/[0.06]
+                hover:text-white
+              "
             >
-              <Instagram className="h-4 w-4" />
-              @aiautomationhub_03
-              <ArrowUpRight className="h-3 w-3 text-[#C4B9B1]" />
+              <FooterIcon src={FOOTER_ICONS.instagram} compact />
+
+              <span className="min-w-0 break-all">@aiautomationhub_03</span>
+
+              <ArrowUpRight className="h-3 w-3 shrink-0 text-[#C4B9B1] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
 
-        {/* Copyright bar */}
+        {/* ========================================
+            COPYRIGHT & LEGAL
+        ======================================== */}
+
         <div className="flex flex-col gap-4 border-t border-white/[0.09] py-6 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-[11px] text-[#C4B9B1]">
             © {new Date().getFullYear()} AI AutomationHub. All rights reserved.
           </p>
+
           <nav
             aria-label="Legal"
             className="flex flex-wrap items-center gap-x-6 gap-y-2"
@@ -305,9 +431,11 @@ export default function Footer() {
             <Link className={linkClass} href="/privacy-policy">
               Privacy Policy
             </Link>
+
             <Link className={linkClass} href="/terms-and-conditions">
               Terms &amp; Conditions
             </Link>
+
             <button
               type="button"
               className={linkClass}
@@ -324,12 +452,19 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Animated brand signature — directly above copyright */}
+      {/* ========================================
+          ANIMATED BRAND SIGNATURE
+      ======================================== */}
+
       <div className="relative mb-8 overflow-hidden border-t border-white/[0.07] py-10 sm:mb-10 sm:py-14 lg:py-16">
         <motion.div
           aria-hidden="true"
           animate={reduceMotion ? undefined : { opacity: [0.12, 0.3, 0.12] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          transition={{
+            duration: 7,
+            repeat: reduceMotion ? 0 : Infinity,
+            ease: "easeInOut",
+          }}
           className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[90px]"
         />
 
@@ -348,6 +483,7 @@ export default function Footer() {
               alt="AI AutomationHub logo"
               className="h-full w-full rounded-xl object-contain"
             />
+
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-primary shadow-[0_0_16px_rgba(99,123,255,.75)]" />
           </motion.div>
 
@@ -359,13 +495,17 @@ export default function Footer() {
 
             <div className="mt-2 flex items-center gap-2">
               <span className="h-px w-5 bg-primary/70 sm:w-8" />
+
               <span className="text-[7px] uppercase tracking-[0.18em] text-[#C4B9B1] sm:text-[9px] sm:tracking-[0.25em]">
                 Business Technology
               </span>
+
               <span className="h-px w-5 bg-primary/30 sm:w-8" />
             </div>
           </div>
         </div>
+
+        {/* LARGE ANIMATED BRAND TEXT */}
 
         <div
           aria-hidden="true"

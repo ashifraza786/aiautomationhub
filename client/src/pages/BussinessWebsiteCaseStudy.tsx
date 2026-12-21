@@ -385,10 +385,13 @@ export default function BusinessWebsiteCaseStudy() {
 
           <figure className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
             <img
-              src="/images/bussiness-system.png"
+              width={1672}
+              height={941}
+              decoding="async"
+              src="/images/bussiness-system.webp"
               alt="Business website and digital storefront interface"
               className="block h-auto min-h-48 w-full object-contain"
-              loading="eager"
+              loading="lazy"
               onError={(event) => {
                 const image = event.currentTarget;
                 image.style.display = "none";
@@ -426,7 +429,7 @@ export default function BusinessWebsiteCaseStudy() {
               <p className="max-w-lg text-sm leading-6 text-muted-foreground">
                 Add the website screenshot at
                 <code className="mx-1 rounded bg-surface px-1.5 py-0.5">
-                  public/images/bussiness-system.png
+                  public/images/bussiness-system.webp
                 </code>
                 to display it here.
               </p>

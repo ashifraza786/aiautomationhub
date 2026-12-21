@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
-import { usePortfolioTitle } from "./ProjectReview";
+import { briefs, usePortfolioTitle } from "./ProjectReview";
 import { projectData } from "@/data/projectData";
 
 const previews: Record<string, string[]> = {
@@ -95,6 +95,7 @@ export default function Work() {
         project.title,
         project.shortTitle,
         project.description,
+        ...(briefs[project.slug]?.slice(0, 3) ?? []),
         project.problem,
         project.system,
         project.category,
@@ -119,20 +120,20 @@ export default function Work() {
               style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
               className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-7xl"
             >
-              Prototypes &amp;{" "}
-              <span className="text-primary">academic work.</span>
+              Software projects{" "}
+              <span className="text-primary">&amp; research.</span>
             </h1>
           </div>
 
           <label className="relative block w-full shrink-0 lg:mb-1 lg:max-w-[355px]">
-            <span className="sr-only">Search projects</span>
+            <span className="sr-only">Search prototypes and research</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
               aria-controls="project-list"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search projects"
+              placeholder="Search prototypes and research"
               className="h-[58px] w-full rounded-xl border border-border bg-surface pl-12 pr-4 text-base text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </label>
@@ -140,6 +141,62 @@ export default function Work() {
       </section>
 
       {/* ALL PROJECTS AND FILTERS */}
+      {!searchQuery.trim() && activeCategory === "All Work" && (
+        <section
+          id="lead-dashboard"
+          className="container mx-auto mt-10 max-w-[1280px] px-5 md:px-7 lg:px-8"
+        >
+          <div className="grid gap-7 rounded-3xl bg-[#00462c] p-6 text-white sm:p-10 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#bdebd0]">
+                In-house build · Local testing
+              </p>
+              <h2
+                className="my-5 text-4xl text-white"
+                style={{
+                  fontFamily: "DM Serif Display, serif",
+                  color: "white",
+                }}
+              >
+                From enquiry to follow-up
+              </h2>
+              <p className="leading-7 text-white">
+                Our team needed one place to read website enquiries, check the
+                original request and see which leads still needed a reply.
+              </p>
+              <a
+                className="mt-6 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#00462c]"
+                href="/start-project?topic=Custom%20Software"
+              >
+                Discuss a lead dashboard ↗
+              </a>
+            </div>
+            <div className="rounded-2xl bg-[#faf6ef] p-6 text-[#242524]">
+              <h3 className="text-xl font-semibold">
+                Inside our lead dashboard
+              </h3>
+              <p className="mt-3 leading-7">
+                An admin can filter by source, open the full enquiry and choose
+                a status from New, Contacted or Closed.
+              </p>
+              <p className="my-4 text-sm font-semibold text-primary">
+                React · TypeScript · tRPC · Drizzle ORM · Neon PostgreSQL
+              </p>
+              <details className="border-t pt-4">
+                <summary className="cursor-pointer font-bold text-primary">
+                  What we verified
+                </summary>
+                <p className="mt-3 leading-7">
+                  During local testing, the total loaded while the list failed.
+                  After adding the source and status fields, we could open
+                  earlier enquiries and read their requirements. Production
+                  performance and conversion impact remain unmeasured.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+      )}
       <section
         id="project-list"
         className="container mx-auto mt-10 max-w-[1280px] scroll-mt-32 px-5 md:mt-12 md:px-7 lg:px-8"
@@ -154,12 +211,14 @@ export default function Work() {
               id="featured-case-studies"
               className="scroll-mt-32 mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              {searchQuery.trim() ? "Search results" : "All projects"}
+              {searchQuery.trim()
+                ? "Search results"
+                : "Prototypes and research"}
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Explore proposed workflows and research. No client performance
-              figures are claimed.
+              Choose a project to see the problem, the proposed design and how
+              we would test it.
             </p>
           </div>
 
@@ -262,7 +321,7 @@ export default function Work() {
                   </h3>
 
                   <p className="relative mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                    {study.description}
+                    {briefs[study.slug]?.[0] ?? study.description}
                   </p>
 
                   <div className="relative mt-6 flex flex-wrap gap-2">

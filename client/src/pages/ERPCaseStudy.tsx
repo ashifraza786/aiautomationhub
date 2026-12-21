@@ -297,7 +297,10 @@ export default function ERPCaseStudy() {
 
           <figure className="overflow-hidden rounded-xl border border-border bg-surface">
             <img
-              src="/images/erp-system.png"
+              width={1536}
+              height={1024}
+              decoding="async"
+              src="/images/erp-system.webp"
               alt="ERP dashboard interface showing connected business operations"
               className="block h-auto w-full object-contain"
               loading="lazy"

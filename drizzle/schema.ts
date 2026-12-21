@@ -4,7 +4,7 @@ import {
   pgTable,
   text,
   timestamp,
-  varchar
+  varchar,
 } from "drizzle-orm/pg-core";
 export const roleEnum = pgEnum("role", ["user", "admin"]);
 
@@ -31,6 +31,12 @@ export type InsertUser = typeof users.$inferInsert;
 /**
  * Contact form submissions table for AIAutomationHub
  */
+export const leadStatus = pgEnum("lead_status", ["new", "contacted", "closed"]);
+export const leadSource = pgEnum("lead_source", [
+  "legacy",
+  "contact",
+  "consultation",
+]);
 export const contactSubmissions = pgTable("contact_submissions", {
   id: integer("id").generatedAlwaysAsIdentity().primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
@@ -38,6 +44,8 @@ export const contactSubmissions = pgTable("contact_submissions", {
   phone: varchar("phone", { length: 20 }).notNull(),
   company: varchar("company", { length: 255 }),
   requirements: text("requirements").notNull(),
+  status: leadStatus("status").default("new").notNull(),
+  source: leadSource("source").default("legacy").notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

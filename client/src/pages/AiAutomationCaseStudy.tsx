@@ -711,7 +711,10 @@ export default function AIAutomationCaseStudy() {
 
             <figure className="overflow-hidden rounded-2xl border border-[#DDD6CA] bg-white shadow-[0_12px_40px_rgba(36,37,36,0.04)]">
               <img
-                src="/images/ai-automation.png"
+                width={1672}
+                height={941}
+                decoding="async"
+                src="/images/ai-automation.webp"
                 alt="Illustrative AI automation workflow connecting incoming requests, AI processing, business rules, and connected systems"
                 className="block h-auto w-full object-contain"
                 loading="lazy"

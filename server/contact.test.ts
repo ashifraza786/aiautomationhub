@@ -11,11 +11,13 @@ vi.mock("./_core/notification", () => ({
   notifyOwner: vi.fn().mockResolvedValue(true),
 }));
 
+let clientNumber = 0;
 function createPublicContext(): TrpcContext {
   return {
     user: null,
     req: {
       protocol: "https",
+      socket: { remoteAddress: "192.0.2." + ++clientNumber },
       headers: {},
     } as TrpcContext["req"],
     res: {} as TrpcContext["res"],
@@ -66,7 +68,7 @@ describe("contact.submitForm", () => {
         email: "invalid-email",
         phone: "+91 7484821896",
         requirements: "Test",
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -77,7 +79,7 @@ describe("contact.submitForm", () => {
         email: "john@example.com",
         phone: "+91 7484821896",
         requirements: "Test",
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -88,7 +90,7 @@ describe("contact.submitForm", () => {
         email: "john@example.com",
         phone: "",
         requirements: "Test",
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -99,7 +101,7 @@ describe("contact.submitForm", () => {
         email: "john@example.com",
         phone: "+91 7484821896",
         requirements: "",
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -115,5 +117,32 @@ describe("contact.submitForm", () => {
     });
 
     expect(result.success).toBe(true);
+  });
+});
+
+describe("lead permissions", () => {
+  for (const role of ["guest", "user"] as const) {
+    it("blocks " + role + " access to leads and statistics", async () => {
+      const ctx = createPublicContext();
+      if (role === "user") ctx.user = { role, name: "Test", email: null };
+      const caller = appRouter.createCaller(ctx);
+      const code = role === "guest" ? "UNAUTHORIZED" : "FORBIDDEN";
+      await expect(caller.contact.getLeads()).rejects.toMatchObject({ code });
+      await expect(caller.contact.getStats()).rejects.toMatchObject({ code });
+    });
+  }
+  it("does not confirm an unsaved enquiry", async () => {
+    const db = await import("./db");
+    vi.mocked(db.saveContactSubmission).mockRejectedValueOnce(
+      new Error("Unavailable"),
+    );
+    await expect(
+      appRouter.createCaller(createPublicContext()).contact.submitForm({
+        fullName: "Test",
+        phone: "1234567890",
+        email: "test@example.org",
+        requirements: "Test workflow",
+      }),
+    ).rejects.toThrow("Failed to submit");
   });
 });

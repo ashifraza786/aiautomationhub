@@ -257,7 +257,7 @@ export default function WebsitesShowcase() {
 
             <div className="grid grid-cols-4 gap-2">
               {journeySteps.map((step, index) => {
-                const Icon = step.icon ?? Globe2;
+                const Icon = Globe2;
                 const isActive = index === activeStep;
                 const isComplete = index < activeStep;
 

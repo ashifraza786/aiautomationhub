@@ -1,3 +1,4 @@
+import { ServiceFAQ } from "../ServiceFAQ";
 import { useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
@@ -781,19 +782,18 @@ export default function ERPBusinessSystems() {
             </div>
 
             <h1 className="text-[40px] font-semibold leading-[1.04] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[64px]">
-              One connected system for the way your business operates.
+              Custom ERP and CRM development
             </h1>
 
             <p className="mt-6 max-w-[610px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Bring important business operations into one structured system,
-              customized around your teams, processes, data and the way your
-              organization works.
+              Give sales, warehouse and finance teams a shared view of each
+              order. Connect customer records, stock movements and invoices so
+              staff can check delivery and payment status in one place.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <PrimaryButton href="/start-project?topic=ERP%20%2F%20Business%20System">
-                Discuss Your ERP
-                <ArrowRight size={16} />
+                Discuss your ERP needs <ArrowRight size={16} />
               </PrimaryButton>
               <SecondaryButton href="#erp-modules">
                 Explore the System
@@ -1025,6 +1025,7 @@ export default function ERPBusinessSystems() {
       </section>
 
       {/* 08 — FINAL CTA */}
+      <ServiceFAQ service="ERPBussinessSystem" />
       <section
         id="start-erp-project"
         className="scroll-mt-20 bg-[#FAF6EF] px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24"

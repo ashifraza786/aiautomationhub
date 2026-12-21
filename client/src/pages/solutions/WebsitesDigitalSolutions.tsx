@@ -1,3 +1,4 @@
+import { ServiceFAQ } from "../ServiceFAQ";
 import { useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
@@ -730,19 +731,18 @@ export default function WebsitesDigitalSolutions() {
             </div>
 
             <h1 className="text-[40px] font-semibold leading-[1.04] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[64px]">
-              Digital experiences built around your business.
+              Website and web app development
             </h1>
 
             <p className="mt-6 max-w-[590px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              From business websites and landing pages to online stores and web
-              applications, we build digital experiences around what your
-              customers need and what your business wants to achieve.
+              We build business websites, online stores and customer portals.
+              Start with the action your visitors need to take, from requesting
+              a quote to checking an order on their phone.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <PrimaryButton href="/start-project?topic=Website">
-                Start Your Project
-                <ArrowRight size={16} />
+                Plan your website <ArrowRight size={16} />
               </PrimaryButton>
               <SecondaryButton href="#digital-solutions">
                 Explore Digital Solutions
@@ -944,6 +944,7 @@ export default function WebsitesDigitalSolutions() {
       </section>
 
       {/* 07 — Final CTA */}
+      <ServiceFAQ service="WebsitesDigitalSolutions" />
       <section
         id="start-website-project"
         className="scroll-mt-20 bg-[#FAF6EF] px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24"

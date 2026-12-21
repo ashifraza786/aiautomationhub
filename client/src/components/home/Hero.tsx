@@ -104,18 +104,17 @@ export default function Hero() {
         <div className="wf-copy">
           <small>AI Automation Hub</small>
           <h1 id="wf-title">
-            Less busywork.
+            AI automation
             <br />
-            More time for <em>customers.</em>
+            for <em>busy teams.</em>
           </h1>
           <p>
-            We build AI agents and custom software that follow up on missed
-            calls, chase overdue payments and flag problems before they disrupt
-            your day.
+            We build AI agents and custom software to follow up on missed calls,
+            send payment reminders and flag stock issues before you run out.
           </p>
           <div className="wf-links">
             <a href="/start-project">
-              Start your project <ArrowRight size={18} />
+              Request a free consultation <ArrowRight size={18} />
             </a>
             <a href="/solutions">Explore solutions</a>
           </div>

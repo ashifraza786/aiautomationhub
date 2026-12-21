@@ -79,7 +79,6 @@ export default function Home() {
         <main className="hub-home">
           {/* 01 — HERO */}
           <Hero />
-          <AboutSection />
 
           {/* 02 — CORE SERVICES */}
           <WhatWeBuild />
@@ -204,6 +203,7 @@ export default function Home() {
           {/* 09 — FINAL CONVERSION */}
           <FinalCTA />
 
+          <AboutSection />
           {/* 11 — CONTACT */}
           <ContactSection />
         </main>
@@ -222,12 +222,34 @@ export default function Home() {
               location: "floating_button",
             })
           }
-          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_10px_36px_rgba(0,0,0,0.34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+          className="
+      fixed bottom-5 right-5 z-50
+      flex h-14 w-14
+      items-center justify-center
+      rounded-full
+      bg-white
+      shadow-[0_8px_30px_rgba(0,0,0,0.28)]
+      transition-all duration-300
+      hover:-translate-y-1
+      hover:scale-110
+      hover:shadow-[0_10px_36px_rgba(0,0,0,0.34)]
+      focus:outline-none
+      focus-visible:ring-2
+      focus-visible:ring-[#25D366]
+      focus-visible:ring-offset-2
+      focus-visible:ring-offset-background
+      sm:bottom-6 sm:right-6
+      sm:h-16 sm:w-16
+    "
         >
-          <MessageSquare
-            className="h-5 w-5 sm:h-6 sm:w-6"
-            strokeWidth={1.8}
+          <img
+            src="/images/brands/whatsapp-icon.svg"
+            alt=""
+            width={40}
+            height={40}
+            className="block h-10 w-10 object-contain"
             aria-hidden="true"
+            draggable={false}
           />
         </a>
       )}

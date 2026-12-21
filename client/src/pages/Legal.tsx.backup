@@ -1,0 +1,324 @@
+import { trpc } from "@/lib/trpc";
+import { useState } from "react";
+import {
+  Users,
+  Mail,
+  Phone,
+  Calendar,
+  TrendingUp,
+  RefreshCw,
+  MessageSquare,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+function StatCard({
+  label,
+  value,
+  icon: Icon,
+  color,
+}: {
+  label: string;
+  value: number;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+}) {
+  return (
+    <div
+      className={`p-6 rounded-xl border border-border bg-card flex items-start gap-4`}
+    >
+      <div
+        className={`w-12 h-12 rounded-lg flex items-center justify-center ${color}`}
+      >
+        <Icon className="w-6 h-6" aria-hidden="true" />
+      </div>
+      <div>
+        <p className="text-2xl font-bold">{value.toLocaleString()}</p>
+        <p className="text-sm text-muted-foreground">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+import { useAuth } from "@/_core/hooks/useAuth";
+
+export default function LeadsDashboard() {
+  const { user, loading, logout, logoutFailed, isLoggingOut } = useAuth();
+  const utils = trpc.useUtils();
+  const login = trpc.auth.login.useMutation({
+    onSuccess: async (result) => {
+      if (result.success) {
+        utils.contact.getLeads.reset();
+        utils.contact.getStats.reset();
+        await utils.auth.me.invalidate();
+      }
+    },
+  });
+  if (loading) return <p className="p-10">Checking access…</p>;
+  if (user?.role !== "admin")
+    return (
+      <form
+        className="mx-auto my-32 max-w-sm space-y-4 p-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          login.mutate(String(new FormData(e.currentTarget).get("key")));
+          e.currentTarget.reset();
+        }}
+      >
+        <h1 className="text-2xl font-bold">Lead dashboard</h1>
+        <label>
+          Admin access key
+          <input
+            className="mt-2 w-full rounded border p-3"
+            name="key"
+            autoComplete="current-password"
+            type="password"
+            required
+          />
+        </label>
+        <Button disabled={login.isPending}>Sign in</Button>
+        {(login.isError || login.data?.success === false) && (
+          <p role="alert">
+            Sign-in failed. Check your access or contact the administrator.
+          </p>
+        )}
+      </form>
+    );
+  return (
+    <>
+      <div className="px-5 pt-36">
+        <Button onClick={logout} disabled={isLoggingOut}>
+          {isLoggingOut ? "Signing out..." : "Sign out"}
+        </Button>
+        {logoutFailed && <p role="alert">Sign-out failed. Retry.</p>}
+      </div>
+      <LeadData />
+    </>
+  );
+}
+
+type Stage = "new" | "contacted" | "closed";
+type Source = "contact" | "consultation" | "legacy";
+const stages: Stage[] = ["new", "contacted", "closed"];
+const sources: Record<Source, string> = {
+  contact: "Contact form",
+  consultation: "Consultation",
+  legacy: "Earlier enquiry",
+};
+const inputStyle = "rounded-xl border bg-white px-3 py-3 text-sm font-semibold";
+function LeadData() {
+  const [page, setPage] = useState(1);
+  const [status, setStatus] = useState<Stage | "all">("all");
+  const [source, setSource] = useState<Source | "all">("all");
+  const [notice, setNotice] = useState("");
+  const limit = 20;
+  const utils = trpc.useUtils();
+  const stats = trpc.contact.getStats.useQuery(undefined, {
+    retry: false,
+    refetchInterval: 30000,
+  });
+  const list = trpc.contact.getLeads.useQuery(
+    { page, limit, status, source },
+    { retry: false, refetchInterval: 30000 },
+  );
+  const change = trpc.contact.setStatus.useMutation({
+    retry: false,
+    onMutate: () => setNotice("Saving…"),
+    onSuccess: async (row) => {
+      if (status !== "all" && list.data?.data.length === 1 && page > 1)
+        setPage(page - 1);
+      await utils.contact.getLeads.invalidate();
+      setNotice("Lead #" + row.id + " marked " + row.status + ".");
+    },
+    onError: async () => {
+      setNotice(
+        "Could not confirm the change. Check the latest status before retrying.",
+      );
+      await utils.contact.getLeads.invalidate();
+    },
+  });
+  const total = list.data?.total ?? 0;
+  const pages = Math.max(1, Math.ceil(total / limit));
+  const refresh = () => {
+    stats.refetch();
+    list.refetch();
+  };
+  return (
+    <main className="mx-auto max-w-6xl px-5 pb-24 pt-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-widest font-bold text-primary">
+            Private workspace
+          </p>
+          <h1 className="mt-2 text-4xl sm:text-5xl">Lead dashboard</h1>
+        </div>
+        <Button onClick={refresh} variant="outline">
+          <RefreshCw size={16} />
+          Refresh
+        </Button>
+      </div>
+      <p className="my-5 text-sm text-muted-foreground">
+        All enquiries · Calendar totals use server time
+      </p>
+      {stats.isError ? (
+        <p role="alert">Statistics unavailable. Refresh to retry.</p>
+      ) : stats.data ? (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            label="All time"
+            value={stats.data.total}
+            color="bg-primary/10 text-primary"
+            icon={Users}
+          />
+          <StatCard
+            label="Today"
+            value={stats.data.today}
+            color="bg-primary/10 text-primary"
+            icon={Calendar}
+          />
+          <StatCard
+            label="This week"
+            value={stats.data.thisWeek}
+            color="bg-primary/10 text-primary"
+            icon={TrendingUp}
+          />
+          <StatCard
+            label="This month"
+            value={stats.data.thisMonth}
+            color="bg-primary/10 text-primary"
+            icon={MessageSquare}
+          />
+        </div>
+      ) : (
+        <p>Loading statistics…</p>
+      )}
+      <div className="mt-10 flex flex-wrap items-center gap-3">
+        <h2 className="mr-auto text-2xl">
+          Enquiries {list.data && !list.isError ? "(" + total + ")" : ""}
+        </h2>
+        <select
+          className={inputStyle}
+          aria-label="Filter status"
+          value={status}
+          onChange={(e) => {
+            setStatus(e.target.value as typeof status);
+            setPage(1);
+            setNotice("");
+          }}
+        >
+          <option value="all">All statuses</option>
+          {stages.map((s) => (
+            <option value={s} key={s}>
+              {s[0].toUpperCase() + s.slice(1)}
+            </option>
+          ))}
+        </select>
+        <select
+          className={inputStyle}
+          aria-label="Filter source"
+          value={source}
+          onChange={(e) => {
+            setSource(e.target.value as typeof source);
+            setPage(1);
+            setNotice("");
+          }}
+        >
+          <option value="all">All sources</option>
+          {Object.entries(sources).map(([s, label]) => (
+            <option key={s} value={s}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p role="status" className="my-3 text-sm">
+        {notice}
+      </p>
+      {list.isError ? (
+        <p role="alert">
+          Could not load leads. Check your session and database connection.
+        </p>
+      ) : list.isLoading ? (
+        <p>Loading leads…</p>
+      ) : !list.data?.data.length ? (
+        <p>No enquiries in this view.</p>
+      ) : (
+        list.data.data.map((lead) => (
+          <article
+            key={lead.id}
+            className="mb-4 rounded-2xl border bg-white p-5 [overflow-wrap:anywhere]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-primary">
+                  #{lead.id} · {sources[lead.source]} ·{" "}
+                  {new Date(lead.createdAt).toLocaleString("en-IN")}
+                </p>
+                <h3 className="mt-2 text-2xl">{lead.fullName}</h3>
+                <p>{lead.company}</p>
+              </div>
+              <label className="text-sm">
+                Status{" "}
+                <select
+                  className={inputStyle}
+                  aria-label={"Status for lead " + lead.id}
+                  disabled={change.isPending}
+                  value={lead.status}
+                  onChange={(e) =>
+                    change.mutate({
+                      id: lead.id,
+                      previous: lead.status,
+                      status: e.target.value as Stage,
+                    })
+                  }
+                >
+                  {stages.map((s) => (
+                    <option key={s} value={s}>
+                      {s[0].toUpperCase() + s.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="my-4 flex flex-wrap gap-4 text-sm text-primary">
+              <a
+                className="flex min-w-0 items-center gap-2"
+                href={
+                  "mailto:" +
+                  encodeURIComponent(lead.email).replace("%40", "@") +
+                  "?subject=Re%3A%20Your%20enquiry"
+                }
+              >
+                <Mail className="shrink-0" size={16} />
+                {lead.email}
+              </a>
+              <a
+                className="flex items-center gap-2"
+                href={"tel:" + lead.phone.replace(/[^+0-9]/g, "")}
+              >
+                <Phone size={16} />
+                {lead.phone}
+              </a>
+            </div>
+            <details className="border-t pt-3">
+              <summary className="cursor-pointer font-semibold">
+                Requirements
+              </summary>
+              <p className="mt-3 whitespace-pre-wrap">{lead.requirements}</p>
+            </details>
+          </article>
+        ))
+      )}
+      {(pages > 1 || page > 1) && (
+        <div className="flex flex-wrap gap-4 items-center">
+          <Button disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            Previous
+          </Button>
+          Page {page} of {pages}
+          <Button disabled={page >= pages} onClick={() => setPage(page + 1)}>
+            Next
+          </Button>
+        </div>
+      )}
+    </main>
+  );
+}

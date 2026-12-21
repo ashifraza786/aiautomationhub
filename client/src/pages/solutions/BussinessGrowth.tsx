@@ -1,3 +1,5 @@
+import { ServiceFAQ } from "../ServiceFAQ";
+
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
@@ -484,20 +486,19 @@ export default function BusinessGrowth() {
           <Reveal>
             <Eyebrow>Build · Promote · Connect · Improve</Eyebrow>
             <h1 className="max-w-[600px] text-[40px] font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-[64px]">
-              Growth works better when the parts{" "}
-              <span className="text-primary">connect.</span>
+              Digital marketing and lead management
             </h1>
             <p className="mt-6 max-w-[580px] text-base leading-[1.75] text-muted-foreground sm:text-lg">
-              We help businesses connect digital presence, customer acquisition,
-              follow-up and useful technology around the way they operate.
+              See which campaigns bring in enquiries and what happens next. We
+              connect landing pages, lead forms and follow-up tasks so your
+              sales team can track each conversation.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/start-project?topic=Digital%20Marketing%20%2F%20Advertising"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#913012]"
               >
-                Start Your Project
-                <ArrowRight size={16} />
+                Review your lead process <ArrowRight size={16} />
               </Link>
               <a
                 href="#growth-workflow"
@@ -649,6 +650,7 @@ export default function BusinessGrowth() {
       </section>
 
       {/* 06 — Final CTA */}
+      <ServiceFAQ service="BussinessGrowth" />
       <section className="border-t border-[#DDD6CA]">
         <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-7 sm:py-20 lg:px-8 lg:py-24">
           <Reveal>
