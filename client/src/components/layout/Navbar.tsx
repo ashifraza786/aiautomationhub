@@ -6,12 +6,42 @@ import {
   ArrowRight,
   Menu,
   X,
+  type LucideIcon,
   Phone,
   Mail,
 } from "lucide-react";
 import logo from "../../assets/logo-aiautomationhub.webp";
 import { groups } from "./navigation";
 import "./navigation.css";
+
+interface NavigationIconProps {
+  icon: LucideIcon;
+  image?: string;
+}
+
+function NavigationIcon({ icon: Icon, image }: NavigationIconProps) {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+
+  if (!image || failedImage === image) {
+    return <Icon size={21} aria-hidden="true" />;
+  }
+
+  return (
+    <img
+      src={image}
+      alt=""
+      width={21}
+      height={21}
+      decoding="async"
+      draggable={false}
+      className="hub-item-image"
+      onError={() => {
+        setFailedImage(image);
+        console.warn("Navigation image unavailable:", image);
+      }}
+    />
+  );
+}
 
 export default function Navbar() {
   const [path] = useLocation();
@@ -173,10 +203,10 @@ export default function Navbar() {
                   )}
                 </div>
                 <div className="hub-items">
-                  {items.map(([Icon, label, desc, url]) => {
+                  {items.map(([Icon, label, desc, url, image]) => {
                     const content = (
                       <>
-                        <Icon size={21} />
+                        <NavigationIcon icon={Icon} image={image} />
                         <span>
                           <b>{label}</b>
                           <small>{desc}</small>

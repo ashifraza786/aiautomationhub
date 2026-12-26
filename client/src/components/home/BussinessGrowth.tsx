@@ -19,79 +19,115 @@ const stages = [
   {
     number: "01",
     label: "Build",
-    description: "Create a page for one offer.",
-    items: ["Landing page", "Mobile form", "CRM"],
+
+    description: "Build a digital presence designed to generate enquiries.",
+
+    items: ["Website", "Landing Pages", "CRM"],
+
     workflow: [
-      "Describe the repair service and the areas you cover.",
-      "Ask for a postcode and a preferred callback time.",
-      "Test the form on a phone and check that the enquiry reaches your team.",
+      "Identify your target customers and business offerings.",
+      "Build relevant landing pages with clear calls to action.",
+      "Connect enquiry forms to a centralized lead management system.",
     ],
-    metric: "Form completions per landing page visit",
+
+    metric: "Website visitor-to-enquiry conversion rate",
+
     icon: Wrench,
   },
+
   {
     number: "02",
     label: "Promote",
-    description: "Reach people looking for a repair.",
-    items: ["Search ads", "Local SEO", "Campaign tags"],
+
+    description: "Reach relevant customers through targeted marketing.",
+
+    items: ["SEO", "Campaigns", "Attribution"],
+
     workflow: [
-      "Choose local searches that match the repair service.",
-      "Send visitors to the matching service page.",
-      "Tag each campaign so the team can trace an enquiry back to its source.",
+      "Identify relevant customer segments and marketing channels.",
+      "Create targeted campaigns connected to relevant landing pages.",
+      "Track campaign sources and qualified customer enquiries.",
     ],
-    metric: "Cost per qualified enquiry by campaign",
+
+    metric: "Cost per qualified lead by marketing channel",
+
     icon: Megaphone,
   },
+
   {
     number: "03",
     label: "Capture",
-    description: "Give each enquiry an owner.",
-    items: ["Enquiries", "CRM", "Routing"],
+
+    description: "Turn incoming enquiries into organized sales opportunities.",
+
+    items: ["Lead Capture", "CRM", "Qualification"],
+
     workflow: [
-      "Record the service request and campaign source.",
-      "Check for an existing customer before adding a record.",
-      "Assign the request to the team covering that postcode.",
+      "Capture enquiries from connected websites and communication channels.",
+      "Check existing customer records to avoid duplicate entries.",
+      "Qualify leads and assign them to the responsible sales team.",
     ],
-    metric: "Enquiries still waiting for an owner",
+
+    metric: "Percentage of qualified leads assigned to a sales owner",
+
     icon: MousePointerClick,
   },
+
   {
     number: "04",
     label: "Automate",
-    description: "Follow up at the right time.",
-    items: ["Reminders", "Consent", "Handoffs"],
+
+    description: "Reduce manual follow-ups and improve response times.",
+
+    items: ["AI Agents", "Follow-ups", "Workflows"],
+
     workflow: [
-      "Check the customer\u2019s preferred contact method and permission.",
-      "Offer a callback slot and record the reply.",
-      "Stop reminders after a booking or opt-out. Pass unusual requests to staff.",
+      "Configure follow-up rules based on customer preferences and consent.",
+      "Automate relevant reminders, responses and sales tasks.",
+      "Stop follow-ups after conversion or opt-out and route exceptions to staff.",
     ],
-    metric: "Time to first response",
+
+    metric: "Average time from enquiry to first response",
+
     icon: Bot,
   },
+
   {
     number: "05",
     label: "Grow",
-    description: "Match demand to team capacity.",
-    items: ["Bookings", "Availability", "Budget"],
+
+    description: "Improve customer conversion and retention.",
+
+    items: ["Conversion", "Retention", "Sales"],
+
     workflow: [
-      "Compare available repair slots with incoming requests by area.",
-      "Flag areas where the team is already fully booked.",
-      "Let the manager review a budget shift toward areas with open slots.",
+      "Identify opportunities across the customer journey.",
+      "Track sales pipeline progress and customer requirements.",
+      "Review conversion bottlenecks and customer retention opportunities.",
     ],
-    metric: "Confirmed bookings by service area",
+
+    metric: "Qualified lead-to-customer conversion rate",
+
     icon: TrendingUp,
   },
+
   {
     number: "06",
     label: "Analyze",
-    description: "See which campaigns lead to jobs.",
-    items: ["Attribution", "Costs", "Reporting"],
+
+    description: "Measure performance and identify growth opportunities.",
+
+    items: ["Analytics", "Revenue", "ROI"],
+
     workflow: [
-      "Match completed jobs to the original enquiry source.",
-      "Compare campaign spend with completed jobs and flag missing source data.",
-      "Choose one change to test in the next campaign.",
+      "Connect campaign expenditure, sales records and customer data.",
+      "Compare acquisition costs and attributable business outcomes.",
+      "Identify improvement opportunities and test the next growth initiative.",
     ],
-    metric: "Campaign spend per completed job",
+
+    metric:
+      "Customer acquisition cost and marketing ROI where attribution is reliable",
+
     icon: BarChart3,
   },
 ] as const;
@@ -328,7 +364,7 @@ function GrowthVisualization({
             cx="50"
             cy="50"
             r="24"
-            stroke="currentColor"
+            stroke="#00452F" stroke-width="1.8"
             strokeOpacity="0.13"
             strokeDasharray="1.5 2.5"
           />
@@ -397,7 +433,7 @@ export default function BusinessGrowth() {
           className="section-intro-left"
         >
           <p className="section-eyebrow type-eyebrow">
-            BUSINESS GROWTH &amp; DIGITAL MARKETING
+            BUSINESS GROWTH &amp; INTELLIGENT MARKETING
           </p>
 
           <h2
@@ -409,17 +445,21 @@ export default function BusinessGrowth() {
             }}
             className="section-title type-section-title max-w-[800px]"
           >
-            Which campaigns bring in
-            <span className="block text-primary">booked jobs?</span>
+            Connect your marketing.
+            <span className="block text-primary">
+              Accelerate your business growth.
+            </span>
           </h2>
 
           <p className="section-description type-body-large max-w-[700px]">
-            Follow a local repair business from its first ad to a completed job.
-            Select a stage to see what the team does and what to measure.
+            Connect your digital presence, marketing campaigns, customer
+            enquiries and sales operations through intelligent technology.
+            Explore how each stage contributes to a more measurable and
+            connected customer acquisition process.
           </p>
         </motion.div>
 
-        <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-16">
+        <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-16">
           <div className="min-w-0">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
@@ -431,7 +471,7 @@ export default function BusinessGrowth() {
                 </h3>
               </div>
               <span className="shrink-0 rounded-full border border-border bg-surface/70 px-3 py-1.5 font-mono text-[10px] text-muted-foreground">
-                06 STAGES
+                {String(stages.length).padStart(2, "0")} STAGES
               </span>
             </div>
 
@@ -491,7 +531,8 @@ export default function BusinessGrowth() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
-                    STAGE {selectedStage.number} / 06
+                    STAGE {selectedStage.number} /{" "}
+                    {String(stages.length).padStart(2, "0")}
                   </p>
                   <h3 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
                     {selectedStage.label}
@@ -558,14 +599,15 @@ export default function BusinessGrowth() {
                 YOUR NEXT CAMPAIGN
               </p>
               <p className="mt-1.5 max-w-[700px] text-sm leading-6 text-muted-foreground">
-                Tell us which services you want to promote and how your team
-                handles enquiries today.
+                Tell us about your business goals, customer acquisition
+                challenges and existing systems. We can explore how digital
+                technology and automation could support your growth strategy.
               </p>
             </div>
           </div>
 
           <a
-            href="/start-project"
+            href="/start-project?topic=Business%20Growth"
             className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_rgba(184,62,24,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/95 hover:shadow-[0_0_34px_rgba(184,62,24,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Start Your Project

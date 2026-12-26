@@ -13,8 +13,12 @@ import {
 import { motion } from "framer-motion";
 
 import { briefs, usePortfolioTitle } from "./ProjectReview";
-import { projectData } from "@/data/projectData";
-
+import {
+  projectData,
+  projectCategories,
+  type ProjectFilter,
+} from "@/data/projectData";
+import OptimizedImage from "@/components/optimizedImage";
 const previews: Record<string, string[]> = {
   "ai-based-early-detection-of-medication-non-adherence": [
     "Research question",
@@ -42,6 +46,8 @@ const previews: Record<string, string[]> = {
   ],
 };
 function previewImage(project: (typeof projectData)[number]) {
+  if (project.image) return project.image;
+
   const data = previews[project.slug];
   if (!data) return project.image;
   const nodes = data
@@ -58,17 +64,8 @@ function previewImage(project: (typeof projectData)[number]) {
     )
   );
 }
-const categories = [
-  "All Work",
-  "Client Project",
-  "Academic Project",
-  "Prototype",
-
-  "Internal Build",
-  "Experimental",
-] as const;
-
-type Category = (typeof categories)[number];
+const categories = projectCategories;
+type Category = ProjectFilter;
 
 export default function Work() {
   usePortfolioTitle("Portfolio");
@@ -79,12 +76,9 @@ export default function Work() {
       return projectData;
     }
 
-    return projectData.filter(
-      (project) =>
-        project.category === activeCategory ||
-        project.status === activeCategory,
-    );
+    return projectData.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
+
   const filteredProjects = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
@@ -94,18 +88,24 @@ export default function Work() {
       [
         project.title,
         project.shortTitle,
+        project.clientName,
+        project.industry,
         project.description,
-        ...(briefs[project.slug]?.slice(0, 3) ?? []),
         project.problem,
         project.system,
+        project.technology,
         project.category,
         project.status,
+        ...(project.techStack ?? []),
+        ...(briefs[project.slug]?.slice(0, 3) ?? []),
         ...project.tags,
-      ]
-        .filter(Boolean)
-        .some((value) => value!.toLowerCase().includes(query)),
+      ].some(
+        (value) =>
+          typeof value === "string" && value.toLowerCase().includes(query),
+      ),
     );
   }, [projects, searchQuery]);
+
   return (
     <main className="min-h-screen bg-background pb-24 pt-36 text-foreground">
       {/* HERO */}
@@ -120,20 +120,19 @@ export default function Work() {
               style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
               className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-7xl"
             >
-              Software projects{" "}
-              <span className="text-primary">&amp; research.</span>
+              Our work <span className="text-primary">&amp; innovation.</span>
             </h1>
           </div>
 
           <label className="relative block w-full shrink-0 lg:mb-1 lg:max-w-[355px]">
-            <span className="sr-only">Search prototypes and research</span>
+            <span className="sr-only">Search projects and technologies</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
               aria-controls="project-list"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search prototypes and research"
+              placeholder="Search projects and technologies"
               className="h-[58px] w-full rounded-xl border border-border bg-surface pl-12 pr-4 text-base text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </label>
@@ -141,62 +140,65 @@ export default function Work() {
       </section>
 
       {/* ALL PROJECTS AND FILTERS */}
-      {!searchQuery.trim() && activeCategory === "All Work" && (
-        <section
-          id="lead-dashboard"
-          className="container mx-auto mt-10 max-w-[1280px] px-5 md:px-7 lg:px-8"
-        >
-          <div className="grid gap-7 rounded-3xl bg-[#00462c] p-6 text-white sm:p-10 lg:grid-cols-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#bdebd0]">
-                In-house build · Local testing
-              </p>
-              <h2
-                className="my-5 text-4xl text-white"
-                style={{
-                  fontFamily: "DM Serif Display, serif",
-                  color: "white",
-                }}
-              >
-                From enquiry to follow-up
-              </h2>
-              <p className="leading-7 text-white">
-                Our team needed one place to read website enquiries, check the
-                original request and see which leads still needed a reply.
-              </p>
-              <a
-                className="mt-6 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#00462c]"
-                href="/start-project?topic=Custom%20Software"
-              >
-                Discuss a lead dashboard ↗
-              </a>
-            </div>
-            <div className="rounded-2xl bg-[#faf6ef] p-6 text-[#242524]">
-              <h3 className="text-xl font-semibold">
-                Inside our lead dashboard
-              </h3>
-              <p className="mt-3 leading-7">
-                An admin can filter by source, open the full enquiry and choose
-                a status from New, Contacted or Closed.
-              </p>
-              <p className="my-4 text-sm font-semibold text-primary">
-                React · TypeScript · tRPC · Drizzle ORM · Neon PostgreSQL
-              </p>
-              <details className="border-t pt-4">
-                <summary className="cursor-pointer font-bold text-primary">
-                  What we verified
-                </summary>
-                <p className="mt-3 leading-7">
-                  During local testing, the total loaded while the list failed.
-                  After adding the source and status fields, we could open
-                  earlier enquiries and read their requirements. Production
-                  performance and conversion impact remain unmeasured.
+      {!searchQuery.trim() &&
+        (activeCategory === "All Work" ||
+          activeCategory === "In-house Development") && (
+          <section
+            id="lead-dashboard"
+            className="container mx-auto mt-10 max-w-[1280px] px-5 md:px-7 lg:px-8"
+          >
+            <div className="grid gap-7 rounded-3xl bg-[#00462c] p-6 text-white sm:p-10 lg:grid-cols-2">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#bdebd0]">
+                  In-house build · Local testing
                 </p>
-              </details>
+                <h2
+                  className="my-5 text-4xl text-white"
+                  style={{
+                    fontFamily: "DM Serif Display, serif",
+                    color: "white",
+                  }}
+                >
+                  From enquiry to follow-up
+                </h2>
+                <p className="leading-7 text-white">
+                  Our team needed one place to read website enquiries, check the
+                  original request and see which leads still needed a reply.
+                </p>
+                <a
+                  className="mt-6 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#00462c]"
+                  href="/start-project?topic=Custom%20Software"
+                >
+                  Discuss a lead dashboard ↗
+                </a>
+              </div>
+              <div className="rounded-2xl bg-[#faf6ef] p-6 text-[#242524]">
+                <h3 className="text-xl font-semibold">
+                  Inside our lead dashboard
+                </h3>
+                <p className="mt-3 leading-7">
+                  An admin can filter by source, open the full enquiry and
+                  choose a status from New, Contacted or Closed.
+                </p>
+                <p className="my-4 text-sm font-semibold text-primary">
+                  React · TypeScript · tRPC · Drizzle ORM · Neon PostgreSQL
+                </p>
+                <details className="border-t pt-4">
+                  <summary className="cursor-pointer font-bold text-primary">
+                    What we verified
+                  </summary>
+                  <p className="mt-3 leading-7">
+                    During local testing, the total loaded while the list
+                    failed. After adding the source and status fields, we could
+                    open earlier enquiries and read their requirements.
+                    Production performance and conversion impact remain
+                    unmeasured.
+                  </p>
+                </details>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
       <section
         id="project-list"
         className="container mx-auto mt-10 max-w-[1280px] scroll-mt-32 px-5 md:mt-12 md:px-7 lg:px-8"
@@ -213,12 +215,14 @@ export default function Work() {
             >
               {searchQuery.trim()
                 ? "Search results"
-                : "Prototypes and research"}
+                : activeCategory === "All Work"
+                  ? "Explore our projects"
+                  : activeCategory}
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Choose a project to see the problem, the proposed design and how
-              we would test it.
+              Explore our client projects, software prototypes, research
+              initiatives and in-house technology development.
             </p>
           </div>
 
@@ -234,32 +238,26 @@ export default function Work() {
           className="my-6 flex flex-wrap gap-2"
           aria-label="Filter projects by category"
         >
-          {categories
-            .filter(
-              (c) =>
-                c === "All Work" ||
-                projectData.some((p) => p.category === c || p.status === c),
-            )
-            .map((category) => {
-              const selected = activeCategory === category;
+          {categories.map((category) => {
+            const selected = activeCategory === category;
 
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setActiveCategory(category)}
-                  className={[
-                    "shrink-0 rounded-full border px-4 py-2.5 text-xs font-medium transition",
-                    selected
-                      ? "border-primary/40 bg-primary text-primary-foreground"
-                      : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
-                  ].join(" ")}
-                >
-                  {category}
-                </button>
-              );
-            })}
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setActiveCategory(category)}
+                className={[
+                  "shrink-0 rounded-full border px-4 py-2.5 text-xs font-medium transition",
+                  selected
+                    ? "border-primary/40 bg-primary text-primary-foreground"
+                    : "border-border bg-surface text-muted-foreground hover:border-primary/30 hover:text-foreground",
+                ].join(" ")}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
 
         {filteredProjects.length > 0 ? (
@@ -267,7 +265,7 @@ export default function Work() {
             {filteredProjects.map((study, index) => {
               return (
                 <motion.article
-                  key={study.href}
+                  key={study.slug}
                   initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -276,7 +274,7 @@ export default function Work() {
                     delay: index * 0.08,
                   }}
                   className={[
-                    "relative min-w-0 overflow-hidden",
+                    "group relative min-w-0 overflow-hidden",
                     "rounded-2xl border bg-white p-4 sm:p-6",
                   ].join(" ")}
                 >
@@ -297,11 +295,10 @@ export default function Work() {
                         className="absolute inset-0 opacity-30 [background-image:linear-gradient(hsl(var(--border)/0.45)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--border)/0.45)_1px,transparent_1px)] [background-size:32px_32px]"
                       />
 
-                      <img
+                      <OptimizedImage
                         src={previewImage(study)}
-                        alt={`${study.title} conceptual preview`}
-                        loading="lazy"
-                        className="absolute inset-0 block h-full w-full bg-[#242524] object-contain object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                        alt={`${study.title} project preview`}
+                        className="absolute inset-0 block h-full w-full bg-[#242524] object-contain object-center transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
                       />
 
                       <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 font-mono text-xs text-white backdrop-blur">
@@ -312,7 +309,7 @@ export default function Work() {
                   <div className="relative mt-7 flex flex-wrap items-center gap-2">
                     <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
                       {study.category}{" "}
-                      {study.status !== "Academic" && "· " + study.status}
+                      {study.status !== "Research" && "· " + study.status}
                     </span>
                   </div>
 
@@ -321,7 +318,7 @@ export default function Work() {
                   </h3>
 
                   <p className="relative mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                    {briefs[study.slug]?.[0] ?? study.description}
+                    {study.description}
                   </p>
 
                   <div className="relative mt-6 flex flex-wrap gap-2">
@@ -347,7 +344,7 @@ export default function Work() {
                       href={study.href || `/work/${study.slug}`}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:gap-3"
                     >
-                      {study.status === "Academic"
+                      {study.status === "Research"
                         ? "View research summary"
                         : "Explore case study"}
                       <ArrowUpRight className="h-4 w-4" />
@@ -398,7 +395,7 @@ export default function Work() {
               </p>
 
               <h2
-                id="featured-case-studies"
+                id="portfolio-contact-heading"
                 className="scroll-mt-32 mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
               >
                 Let&apos;s build something useful.

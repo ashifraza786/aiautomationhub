@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-
+import BrandLogo from "@/components/technology/BrandLogo";
+import {
+  technologyBrands as brands,
+  type TechnologyBrand,
+} from "@/data/technologyData";
 import {
   ArrowUpRight,
   Code2,
@@ -213,7 +217,7 @@ const technologyGroups = [
    TECHNOLOGY TYPE
 ======================================== */
 
-type TechnologyItem = (typeof technologyGroups)[number]["technologies"][number];
+type TechnologyItem = TechnologyBrand;
 
 /* ========================================
    REUSABLE TECHNOLOGY LOGO

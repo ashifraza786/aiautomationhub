@@ -35,113 +35,175 @@ const phases = [
     number: "01",
     id: "discover",
     title: "Discover",
-    label: "BUSINESS DISCOVERY",
-    status: "Find where work slows down.",
+    label: "BUSINESS & REQUIREMENT ANALYSIS",
+
+    status: "Understand the problem before building the solution.",
+
     description:
-      "Walk us through a recent order, enquiry or invoice. We trace each handoff with the people doing the work and agree on one problem to tackle first.",
-    outcome: "A workflow map, a priority list and a baseline measure.",
+      "We study your existing business processes, understand operational challenges and identify where technology could create meaningful value. Together, we define requirements, priorities and measurable success criteria.",
+
+    outcome:
+      "Documented requirements, business priorities and agreed success criteria.",
+
     icon: Search,
-    visualTitle: "Map the current workflow",
-    visualDescription: "Discovery workshop",
+
+    visualTitle: "Understand your business",
+    visualDescription: "Business discovery workshop",
+
     nodes: [
       {
         icon: ClipboardCheck,
-        title: "Current process",
-        subtitle: "How work happens",
+        title: "Business requirements",
+        subtitle: "Understand your needs",
       },
       {
         icon: GitBranch,
-        title: "Bottlenecks",
-        subtitle: "Where work slows down",
+        title: "Operational challenges",
+        subtitle: "Identify bottlenecks",
       },
       {
         icon: Sparkles,
-        title: "Opportunities",
-        subtitle: "What could improve",
+        title: "Business opportunities",
+        subtitle: "Prioritize improvements",
       },
     ],
+
     checklist: [
-      "Understand the existing workflow",
-      "Identify repetitive or disconnected tasks",
-      "Prioritize the business problem",
+      "Understand business goals and existing workflows",
+      "Assess operational challenges and potential impact",
+      "Define requirements and measurable success criteria",
     ],
   },
+
   {
     number: "02",
     id: "design",
     title: "Design",
-    label: "SOLUTION BLUEPRINT",
-    status: "Agree on how the system should work.",
+    label: "ARCHITECTURE & SOLUTION PLANNING",
+
+    status: "Design the right technology around your business.",
+
     description:
-      "We sketch the screens and connections your team needs. Together we decide which actions can run automatically and which need a person to approve them.",
+      "We define the system architecture, user experience, integrations and data requirements. Together, we agree on project scope, security considerations, approval controls and implementation milestones before development begins.",
+
     outcome:
-      "A system plan showing data sources, approval rules and project scope.",
+      "An approved solution blueprint, implementation scope and project roadmap.",
+
     icon: Route,
+
     visualTitle: "Design connected systems",
-    visualDescription: "Solution blueprint",
+    visualDescription: "Technical solution blueprint",
+
     nodes: [
       {
         icon: Database,
-        title: "Business data",
+        title: "Data architecture",
         subtitle: "Information structure",
       },
-      { icon: Workflow, title: "Workflow", subtitle: "Process logic" },
+      {
+        icon: Workflow,
+        title: "Business workflows",
+        subtitle: "Process and approval logic",
+      },
       {
         icon: Layers3,
-        title: "System design",
+        title: "System architecture",
         subtitle: "Connected components",
       },
     ],
+
     checklist: [
-      "Organize the core requirements",
-      "Define the system and workflow structure",
-      "Agree priorities and implementation scope",
+      "Define system architecture and user requirements",
+      "Plan integrations, permissions and data protection",
+      "Agree on project scope and implementation milestones",
     ],
   },
+
   {
     number: "03",
     id: "deploy",
     title: "Deploy",
-    label: "BUILD & IMPLEMENTATION",
-    status: "Test with your team before launch.",
+    label: "DEVELOPMENT, TESTING & DEPLOYMENT",
+
+    status: "Build carefully. Test thoroughly. Launch confidently.",
+
     description:
-      "We build the agreed workflow, connect your tools and test normal cases and exceptions. Your team reviews the results before we release it.",
-    outcome: "A tested workflow, launch checklist and handover notes.",
+      "We develop the agreed solution, connect relevant systems and validate functionality against the project requirements. Your team reviews the solution before launch, including normal workflows, exceptions and relevant security controls.",
+
+    outcome:
+      "A tested solution, agreed launch checklist and handover documentation.",
+
     icon: Code2,
-    visualTitle: "Build, connect and validate",
-    visualDescription: "Release checklist",
+
+    visualTitle: "Build, integrate and validate",
+    visualDescription: "Development and release lifecycle",
+
     nodes: [
-      { icon: Code2, title: "Implement", subtitle: "Build the solution" },
-      { icon: Plug, title: "Integrate", subtitle: "Connect components" },
-      { icon: ShieldCheck, title: "Validate", subtitle: "Test the experience" },
+      {
+        icon: Code2,
+        title: "Development",
+        subtitle: "Build the solution",
+      },
+      {
+        icon: Plug,
+        title: "Integration",
+        subtitle: "Connect business systems",
+      },
+      {
+        icon: ShieldCheck,
+        title: "Quality assurance",
+        subtitle: "Test before launch",
+      },
     ],
+
     checklist: [
-      "Build against the agreed requirements",
-      "Connect relevant tools and components",
-      "Test the solution before launch",
+      "Develop against approved project requirements",
+      "Validate functionality, integrations and relevant security controls",
+      "Complete client review, deployment and handover",
     ],
   },
+
   {
     number: "04",
     id: "optimize",
     title: "Optimize",
-    label: "CONTINUOUS IMPROVEMENT",
-    status: "Measure what changed.",
+    label: "MONITORING & CONTINUOUS IMPROVEMENT",
+
+    status: "Improve the system as your business evolves.",
+
     description:
-      "We compare the results with the starting point and ask staff where they still lose time. Together we decide which improvements are worth making next.",
-    outcome: "A review of results and a ranked list of next steps.",
+      "We review agreed performance measures and user feedback to identify improvement opportunities. Maintenance, monitoring and future enhancements are planned according to your business priorities and agreed support scope.",
+
+    outcome:
+      "A performance review and prioritized improvement roadmap within the agreed scope.",
+
     icon: Activity,
-    visualTitle: "Identify the next improvement",
-    visualDescription: "Feedback cycle",
+
+    visualTitle: "Measure and improve",
+    visualDescription: "Continuous improvement cycle",
+
     nodes: [
-      { icon: Gauge, title: "Review", subtitle: "Evaluate the process" },
-      { icon: Search, title: "Identify", subtitle: "Find opportunities" },
-      { icon: Route, title: "Refine", subtitle: "Prioritize changes" },
+      {
+        icon: Gauge,
+        title: "Performance review",
+        subtitle: "Evaluate results",
+      },
+      {
+        icon: Search,
+        title: "Identify improvements",
+        subtitle: "Review feedback",
+      },
+      {
+        icon: Route,
+        title: "Future roadmap",
+        subtitle: "Prioritize enhancements",
+      },
     ],
+
     checklist: [
-      "Review the current workflow",
-      "Identify new business requirements",
-      "Plan relevant improvements within scope",
+      "Review performance against agreed success criteria",
+      "Identify feedback and improvement opportunities",
+      "Plan maintenance and enhancements within agreed scope",
     ],
   },
 ] as const;
@@ -151,7 +213,9 @@ export default function HowWeWork() {
   const activePhase = phases[index];
   const reduceMotion = useReducedMotion();
   function move(step: number) {
-    setIndex((index + step + phases.length) % phases.length);
+    setIndex(
+      (previousIndex) => (previousIndex + step + phases.length) % phases.length,
+    );
     const el = document.getElementById("process-phase-content");
     if (el && el.getBoundingClientRect().top < 115)
       el.scrollIntoView({ block: "start" });
@@ -167,7 +231,8 @@ export default function HowWeWork() {
             </h2>
           </div>
           <a href="/start-project">
-            Tell us what you need <ArrowRight size={17} />
+            Discuss your project
+            <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
         <nav aria-label="How we work phases">
@@ -189,7 +254,9 @@ export default function HowWeWork() {
           <div className="journey-story">
             <div aria-live="polite" aria-atomic="true">
               <small>
-                {activePhase.number} / 04 · {activePhase.label}
+                {activePhase.number} / {String(phases.length).padStart(2, "0")}
+                {" · "}
+                {activePhase.label}
               </small>
               <h3>{activePhase.status}</h3>
               <p>{activePhase.description}</p>
@@ -207,7 +274,9 @@ export default function HowWeWork() {
                 <ArrowLeft size={18} />
               </button>
               <button type="button" onClick={() => move(1)}>
-                {index === 3 ? "Back to Discover" : "Next phase"}
+                {index === phases.length - 1
+                  ? "Back to Discover"
+                  : "Next phase"}
                 <ArrowRight size={18} />
               </button>
             </div>

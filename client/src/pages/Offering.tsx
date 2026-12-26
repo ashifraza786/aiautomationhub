@@ -1,20 +1,18 @@
 import { ServiceFAQ, serviceCopy } from "./ServiceFAQ";
 
 import { ArrowUpRight, Radio, ChartColumn, Compass } from "lucide-react";
-
 import { useState } from "react";
-import { cases } from "../components/home/FlagshipSolutions";
-
 import "./Offering.css";
+import { serviceAssets } from "@/data/iconAssets";
 
 /* ========================================
    LOCAL SERVICE ASSETS
 ======================================== */
 
 const SERVICE_ASSETS: Record<string, string> = {
-  "ai-iot": "/images/icons/iot.svg",
-  analytics: "/images/icons/analytics.svg",
-  consulting: "/images/icons/consulting.svg",
+  "ai-iot": serviceAssets.iot,
+  analytics: serviceAssets.analytics,
+  consulting: serviceAssets.consulting,
 };
 
 /* ========================================
@@ -108,16 +106,16 @@ const services = [
    COMBINED SERVICES & SOLUTIONS
 ======================================== */
 
-export const offerings = [...services, ...cases].map((item) => ({
-  ...item,
+/* ========================================
+   ADDITIONAL SERVICE ROUTES
+======================================== */
 
-  path:
-    (services.some((s) => s.id === item.id) ? "/services/" : "/solutions/") +
-    item.id,
+export const offerings = services.map((item) => ({
+  ...item,
+  path: `/services/${item.id}`,
 }));
 
 type OfferingItem = (typeof offerings)[number];
-
 /* ========================================
    REUSABLE LOCAL SERVICE ICON
 
@@ -135,7 +133,6 @@ function ServiceIcon({ item, size = "large" }: ServiceIconProps) {
 
   const Icon = item.icon;
   const asset = SERVICE_ASSETS[item.id];
-
   const isSmall = size === "small";
   const imageSize = isSmall ? 28 : 40;
 
@@ -181,73 +178,71 @@ function ServiceIcon({ item, size = "large" }: ServiceIconProps) {
    SERVICES & SOLUTIONS DIRECTORY
 ======================================== */
 
+/* ========================================
+   ADDITIONAL SERVICES DIRECTORY
+======================================== */
+
 export function Directory() {
   return (
     <div className="container py-12">
-      {["Solutions", "Services"].map((group, i) => (
-        <section className="mb-12" key={group}>
-          <p className="text-xs font-bold uppercase tracking-widest text-primary">
-            {group}
-          </p>
+      <section className="mb-12" aria-labelledby="service-directory-title">
+        <p className="text-xs font-bold uppercase tracking-widest text-primary">
+          Additional services
+        </p>
 
-          <h2 className="my-5 text-3xl sm:text-4xl">
-            {i
-              ? "Connect equipment, interpret data or plan a change"
-              : "Which problem do you want to solve?"}
-          </h2>
+        <h2 id="service-directory-title" className="my-5 text-3xl sm:text-4xl">
+          Connect equipment, interpret data or plan a change
+        </h2>
 
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {offerings
-              .filter((item) => item.path.startsWith("/" + group.toLowerCase()))
-              .map((item) => (
-                <a
-                  href={item.path}
-                  key={item.path}
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {offerings.map((item) => (
+            <a
+              href={item.path}
+              key={item.path}
+              className="
+                group rounded-2xl
+                border border-[#DDD6CA]
+                bg-white p-6
+                transition-all duration-300
+                hover:border-primary
+                motion-safe:hover:-translate-y-1
+                hover:shadow-md
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-primary
+                focus-visible:ring-offset-2
+              "
+            >
+              {/* Existing service icon */}
+
+              <div className="flex items-start justify-between text-primary">
+                <ServiceIcon item={item} />
+
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden="true"
                   className="
-                      group rounded-2xl
-                      border border-[#DDD6CA]
-                      bg-white p-6
-                      transition-all duration-300
-                      hover:border-primary
-                      motion-safe:hover:-translate-y-1
-                      hover:shadow-md
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-primary
-                      focus-visible:ring-offset-2
-                    "
-                >
-                  {/* Service icon */}
+                    transition-transform
+                    duration-300
+                    motion-safe:group-hover:-translate-y-1
+                    motion-safe:group-hover:translate-x-1
+                  "
+                />
+              </div>
 
-                  <div className="flex items-start justify-between text-primary">
-                    <ServiceIcon item={item} />
+              {/* Service name */}
 
-                    <ArrowUpRight
-                      size={18}
-                      aria-hidden="true"
-                      className="
-                          transition-transform
-                          duration-300
-                          motion-safe:group-hover:-translate-y-1
-                          motion-safe:group-hover:translate-x-1
-                        "
-                    />
-                  </div>
+              <h3 className="my-3 text-2xl">{item.name}</h3>
 
-                  {/* Service name */}
+              {/* Business objective */}
 
-                  <h3 className="my-3 text-2xl">{item.name}</h3>
-
-                  {/* Business objective */}
-
-                  <p className="text-sm leading-6 text-muted-foreground">
-                    {item.goal}
-                  </p>
-                </a>
-              ))}
-          </div>
-        </section>
-      ))}
+              <p className="text-sm leading-6 text-muted-foreground">
+                {item.goal}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

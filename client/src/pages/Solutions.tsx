@@ -1,4 +1,4 @@
-import { Directory } from "./Offering";
+import FlagshipSolutions from "@/components/home/FlagshipSolutions";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -22,7 +22,7 @@ import {
 import { Link } from "wouter";
 
 const categories = [
-  "All Solutions",
+  "All Services",
   "AI & Automation",
   "Business Systems",
   "Digital Solutions",
@@ -637,12 +637,12 @@ function JourneySection() {
 
 export default function Solutions() {
   const [activeCategory, setActiveCategory] =
-    useState<Category>("All Solutions");
+    useState<Category>("All Services");
   const reduceMotion = useReducedMotion();
 
   const visibleSolutions = useMemo(
     () =>
-      activeCategory === "All Solutions"
+      activeCategory === "All Services"
         ? solutions.filter((solution) => !solution.featured)
         : solutions.filter((solution) => solution.category === activeCategory),
     [activeCategory],
@@ -728,8 +728,13 @@ export default function Solutions() {
         </div>
       </section>
 
-      <section id="examples">
-        <Directory />
+      {/* CONSOLIDATED BUSINESS SOLUTIONS */}
+      <section
+        id="examples"
+        className="scroll-mt-32"
+        aria-label="Business solutions"
+      >
+        <FlagshipSolutions />
       </section>
       <section className="section-feature">
         <div className="container">
@@ -764,11 +769,12 @@ export default function Solutions() {
             <div className="max-w-[650px]">
               <p className="section-eyebrow">EXPLORE THE POSSIBILITIES</p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.045em] sm:text-4xl">
-                The right solution for your next step.
+                The right technology for your business.
               </h2>
               <p className="mt-4 max-w-[580px] text-sm leading-7 text-muted-foreground sm:text-base">
-                From digital presence to internal systems, choose the area that
-                best matches your current priorities.
+                Explore our software development, AI automation and digital
+                transformation capabilities, designed around your business
+                requirements.
               </p>
             </div>
           </div>
@@ -875,7 +881,7 @@ export default function Solutions() {
                         href={solution.href}
                         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(184,62,24,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
-                        Explore solution
+                        Explore service
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                       <Link
@@ -902,7 +908,7 @@ export default function Solutions() {
               </p>
               <button
                 type="button"
-                onClick={() => setActiveCategory("All Solutions")}
+                onClick={() => setActiveCategory("All Services")}
                 className="mt-4 text-sm font-medium text-primary hover:text-foreground"
               >
                 Browse all solutions

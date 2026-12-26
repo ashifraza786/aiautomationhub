@@ -1,4 +1,4 @@
-﻿import "dotenv/config";
+﻿﻿﻿import "dotenv/config";
 import { pages } from "../shared/seo";
 import express from "express";
 import { createServer } from "http";
@@ -36,6 +36,26 @@ app.use("/api", (_req, res) => {
   });
 });
 
+app.get(
+  [
+    "/admin/invoices",
+    "/admin/finance",
+    "/admin/notifications",
+    "/admin/projects",
+    "/admin/projects/:id",
+    "/admin/projects/new/:clientId",
+    "/admin/clients",
+    "/admin/dashboard",
+    "/admin/enquiries",
+    "/admin/leads",
+    "/admin/follow-ups",
+    "/admin/leads/:id",
+  ],
+  (_req, res) => {
+    const adminFile = path.join(staticPath, "admin.html");
+    res.sendFile(fs.existsSync(adminFile) ? adminFile : indexFile);
+  },
+);
 // Registered website routes
 for (const route of Object.keys(pages)) {
   const file = route === "/" ? "index.html" : route.slice(1) + ".html";

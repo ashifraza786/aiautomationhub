@@ -2,8 +2,8 @@ import { lazy, Suspense, useState } from "react";
 import { Link, Route, Switch, useLocation } from "wouter";
 import { ArrowLeft, LayoutDashboard, Users } from "lucide-react";
 import FounderOverview, { type Opportunity } from "./FounderOverview";
-const Leads = lazy(() => import("../LeadsDashboard"));
-const Missing = lazy(() => import("../NotFound"));
+const Leads = lazy(() => import("../../pages/LeadsDashboard"));
+const Missing = lazy(() => import("../../pages/NotFound"));
 function Preview() {
   const [stage, select] = useState("");
 

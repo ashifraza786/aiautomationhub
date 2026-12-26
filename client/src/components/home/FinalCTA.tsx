@@ -3,11 +3,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  MessageSquare,
   Sparkles,
   Workflow,
   BrainCircuit,
   Globe2,
+  Blocks,
+  Radio,
+  ChartColumn,
+  Compass,
 } from "lucide-react";
 
 const palette = {
@@ -22,16 +25,32 @@ const palette = {
 
 const capabilities = [
   {
+    icon: BrainCircuit,
+    label: "AI Automation",
+  },
+  {
     icon: Globe2,
-    label: "Website",
+    label: "Website & App Development",
+  },
+  {
+    icon: Blocks,
+    label: "Custom Software",
   },
   {
     icon: Workflow,
-    label: "ERP / Business System",
+    label: "ERP & CRM",
   },
   {
-    icon: BrainCircuit,
-    label: "AI Automation",
+    icon: Radio,
+    label: "AI & IoT Integration",
+  },
+  {
+    icon: ChartColumn,
+    label: "Data Analytics & BI",
+  },
+  {
+    icon: Compass,
+    label: "Technology Consulting",
   },
 ];
 
@@ -88,7 +107,7 @@ export default function FinalCTA() {
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.18 }}
           transition={{
-            duration: 0.65,
+            duration: reduceMotion ? 0 : 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
           className="relative overflow-hidden rounded-[24px] border px-5 py-12 sm:px-9 sm:py-16 lg:px-16 lg:py-[76px]"
@@ -149,10 +168,10 @@ export default function FinalCTA() {
                 display: "block",
               }}
             >
-              Have a business idea
+              Have a business challenge
               <br className="hidden sm:block" />{" "}
               <span style={{ color: palette.green }}>
-                or a problem to solve?
+                or an idea worth building?
               </span>
             </h2>
 
@@ -161,8 +180,9 @@ export default function FinalCTA() {
               className="mx-auto mt-6 max-w-[650px] text-[15px] leading-7 sm:text-[17px] sm:leading-8"
               style={{ color: palette.gray }}
             >
-              Tell us where work slows down or what you want to build. We’ll
-              review your request and get in touch to arrange a conversation.
+              Let's explore how intelligent automation, custom software and
+              digital technology could help your business. Share your
+              requirements and we'll discuss the right approach for your goals.
             </p>
             <fieldset className="mt-7">
               <legend className="mx-auto text-sm font-semibold">
@@ -247,10 +267,25 @@ export default function FinalCTA() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 mt-4 items-center justify-center gap-2 text-sm font-semibold text-[#963111] hover:underline focus-visible:outline-2 focus-visible:outline-[#b83e18]"
             >
-              <MessageSquare size={16} aria-hidden />
+              <img
+                src="/images/brands/whatsapp-icon.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="h-5 w-5 shrink-0 object-contain"
+                aria-hidden="true"
+              />
               Chat on WhatsApp
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <p
+              className="mx-auto mt-5 max-w-lg text-xs leading-6"
+              style={{ color: palette.gray }}
+            >
+              Free initial consultation. No obligation to proceed. Project
+              scope, timelines and pricing will be discussed according to your
+              requirements.
+            </p>
           </div>
           {/* Minimal corner details */}
           <div

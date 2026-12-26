@@ -9,105 +9,61 @@ import {
   Check,
   Workflow,
   Globe2,
-  Layers3,
-  RefreshCw,
   Sparkles,
-  WandSparkles,
 } from "lucide-react";
 
 const journey = [
   {
     number: "01",
-    eyebrow: "Scope",
-    title: "Start with one costly delay.",
+    eyebrow: "Business-first approach",
+    title: "Your business problem comes before technology.",
     description:
-      "If quotes take days to reach customers, we trace a recent request from the inbox to the sales desk. The first change might be as simple as routing each request to an owner.",
-    outcome: "Agree on a pilot and a baseline for quote turnaround time.",
-    flow: ["New enquiry", "Assign owner", "Track reply"],
+      "We begin by understanding your operations, customer needs and business priorities. Instead of recommending unnecessary tools, we identify where software and automation could deliver practical value.",
+    outcome:
+      "A clearly defined business problem, project priorities and agreed success criteria.",
+    flow: ["Understand business", "Identify impact", "Define solution"],
     icon: Workflow,
   },
+
   {
     number: "02",
-    eyebrow: "Compatibility",
-    title: "Keep the tools your team knows.",
+    eyebrow: "Integration & scalability",
+    title: "Build around your business, with room to grow.",
     description:
-      "We check how your current systems share data before recommending a replacement. For example, a website enquiry can create a record in the CRM your sales team already uses.",
-    outcome: "Know which tools can stay and where an integration is needed.",
-    flow: ["Web form", "Check details", "Update CRM"],
+      "We assess your existing software, workflows and integrations before recommending new systems. Solutions are planned with maintainability, compatibility and future business requirements in mind.",
+    outcome:
+      "A practical technology plan that identifies what to retain, integrate or improve.",
+    flow: ["Review systems", "Plan architecture", "Connect & scale"],
     icon: Globe2,
   },
+
   {
     number: "03",
-    eyebrow: "Control",
-    title: "Keep people in charge of exceptions.",
+    eyebrow: "Security & human oversight",
+    title: "Keep your business data and decisions under control.",
     description:
-      "You decide which actions need approval. A routine invoice reminder can go out automatically, while a disputed balance goes to a member of your accounts team.",
+      "We consider appropriate access permissions, data protection and approval workflows during solution design. Sensitive decisions and operational exceptions can be routed to authorized team members instead of relying entirely on automation.",
     outcome:
-      "Set clear approval rules and name the person who handles exceptions.",
-    flow: ["Check balance", "Flag dispute", "Team review"],
+      "Agreed access controls, approval rules and responsibility for handling exceptions.",
+    flow: ["Define access", "Validate actions", "Human oversight"],
     icon: Blocks,
   },
+
   {
     number: "04",
-    eyebrow: "Accountability",
-    title: "Choose a result you can measure.",
+    eyebrow: "Transparency & measurable value",
+    title: "Know what is being built and why it matters.",
     description:
-      "We agree on a measure with you before building. For a booking pilot, compare the share of missed calls that lead to appointments before and after the change.",
-    outcome: "Use the same measure to decide whether to expand the pilot.",
-    flow: ["Baseline", "Pilot", "Compare"],
+      "We define project scope, milestones and success criteria with you. Progress, testing and feedback help evaluate the solution against agreed requirements, while future support and improvements are planned within the agreed engagement.",
+
+    outcome:
+      "Clear project expectations, acceptance criteria and a measurable improvement plan.",
+    flow: ["Agree scope", "Review delivery", "Measure results"],
+
     icon: Sparkles,
   },
 ];
-const services = [
-  {
-    name: "Automation",
-    label: "Avoid duplicate reminders",
-    description:
-      "Check the latest payment record before sending a reminder. If the customer has paid, stop the message.",
-    steps: ["Due invoice", "Check ledger", "Send or skip"],
-    icon: RefreshCw,
-  },
-  {
-    name: "Custom Software",
-    label: "Give every repair a clear owner",
-    description:
-      "A repair request stays visible to the service desk until a technician records the fix and the customer confirms it.",
-    steps: ["Log issue", "Assign repair", "Confirm fix"],
-    icon: Layers3,
-  },
-  {
-    name: "ERP Systems",
-    label: "Check delivery promises",
-    description:
-      "Show sales staff the quantity available after existing reservations so they can offer a realistic delivery date.",
-    steps: ["Stock count", "Reservations", "Delivery date"],
-    icon: Blocks,
-  },
-  {
-    name: "Websites",
-    label: "Help customers book directly",
-    description:
-      "Show available times on the service page and confirm the slot only after the calendar accepts the booking.",
-    steps: ["Pick service", "Choose time", "Confirm"],
-    icon: Globe2,
-  },
-  {
-    name: "Integrations",
-    label: "Keep customer records consistent",
-    description:
-      "Match each incoming order to a customer ID. Send uncertain matches to a person before creating another record.",
-    steps: ["New order", "Match ID", "Sync or flag"],
-    icon: Workflow,
-  },
-  {
-    name: "AI Solutions",
-    label: "Keep sensitive replies under review",
-    description:
-      "An assistant can draft answers from approved policy documents. A team member checks refund requests before replying.",
-    steps: ["Read request", "Draft reply", "Staff review"],
-    icon: WandSparkles,
-  },
-];
+
 function SystemDiagram({ steps }: { steps: string[] }) {
   return (
     <div className="reason-flow">
@@ -135,13 +91,9 @@ function SystemDiagram({ steps }: { steps: string[] }) {
 
 export default function WhyAIHub() {
   const [activeJourney, setActiveJourney] = useState(0);
-  const [activeService, setActiveService] = useState("Automation");
   const reduceMotion = useReducedMotion();
 
   const active = journey[activeJourney];
-  const selectedService =
-    services.find((service) => service.name === activeService) ?? services[0];
-
   const transition = reduceMotion
     ? { duration: 0 }
     : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const };
@@ -168,15 +120,16 @@ export default function WhyAIHub() {
 
             <div className="reason-hero-copy">
               <h2 id="why-ai-automationhub-heading">
-                Your project.
+                More than technology.
                 <br />
-                <span>Your call on what matters.</span>
+                <span>A partner in your growth.</span>
               </h2>
               <div className="reason-intro-aside">
                 <ArrowDownRight size={22} strokeWidth={1.5} />
                 <p>
-                  You choose the priorities, the tools worth keeping and the
-                  decisions that need a human check.
+                  We combine business understanding, software engineering and
+                  intelligent automation to build practical solutions around
+                  your goals, priorities and long-term growth.
                 </p>
               </div>
             </div>
@@ -227,8 +180,10 @@ export default function WhyAIHub() {
               aria-live="polite"
             >
               <div className="reason-story-top">
-                <span>Example decision</span>
-                <span>{active.number} / 04</span>
+                <span>Our commitment</span>
+                <span>
+                  {active.number} / {String(journey.length).padStart(2, "0")}
+                </span>
               </div>
 
               <div className="reason-story-body">
@@ -244,7 +199,7 @@ export default function WhyAIHub() {
                   <Check size={15} />
                 </span>
                 <span>
-                  <small>What you decide</small>
+                  <small>What you can expect</small>
                   <strong>{active.outcome}</strong>
                 </span>
               </div>
@@ -256,67 +211,6 @@ export default function WhyAIHub() {
               See how we work <ArrowRight size={16} />
             </a>
           </div>
-        </div>
-      </div>
-
-      {/* SECTION TWO — EXPLORE THE SYSTEMS */}
-      <div className="reason-lime">
-        <div className="reason-container">
-          <div className="reason-lime-heading">
-            <p className="reason-lime-eyebrow">EXAMPLES BY SERVICE</p>
-            <h2>
-              What that looks like <span>in practice.</span>
-            </h2>
-          </div>
-
-          <div
-            className="reason-service-pills"
-            aria-label="Explore our solutions"
-          >
-            {services.map((service) => (
-              <button
-                type="button"
-                key={service.name}
-                aria-controls="reason-demo"
-                aria-pressed={activeService === service.name}
-                onClick={() => setActiveService(service.name)}
-                className={`reason-service-pill ${
-                  activeService === service.name ? "is-active" : ""
-                }`}
-              >
-                {service.name}
-                {activeService === service.name && <ArrowUpRight size={15} />}
-              </button>
-            ))}
-          </div>
-
-          <motion.div
-            key={selectedService.name}
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={transition}
-            className="reason-service-panel"
-            id="reason-demo"
-            aria-live="polite"
-          >
-            <div className="reason-service-copy">
-              <div className="reason-service-icon">
-                <selectedService.icon size={23} strokeWidth={1.6} />
-              </div>
-              <p className="reason-service-label">{selectedService.name}</p>
-              <h3>{selectedService.label}</h3>
-              <p className="reason-service-description">
-                {selectedService.description}
-              </p>
-              <a href="/start-project" className="reason-service-link">
-                Discuss your project <ArrowRight size={16} />
-              </a>
-            </div>
-
-            <div className="reason-service-visual">
-              <SystemDiagram steps={selectedService.steps} />
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>

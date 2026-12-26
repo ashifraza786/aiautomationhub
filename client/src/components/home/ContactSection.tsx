@@ -19,8 +19,7 @@ const CONTACT_EMAIL = "helloaiautomationhub@gmail.com";
 const INSTAGRAM_URL = "https://www.instagram.com/aiautomationhub_03";
 
 // Add your actual LinkedIn company page URL.
-const LINKEDIN_URL =
-  "https://www.linkedin.com/company/YOUR-COMPANY-SLUG/";
+const LINKEDIN_URL: string = "";
 
 /* ========================================
    LOCAL BRAND ASSETS
@@ -35,12 +34,15 @@ const CONTACT_ICONS = {
 } as const;
 
 const PROJECT_TOPICS = [
-  "AI automation",
-  "Website or app",
-  "ERP or CRM",
-  "Custom software",
-  "Data and IoT",
-  "Marketing",
+  "AI Automation",
+  "Website & App Development",
+  "Custom Software",
+  "ERP & CRM",
+  "AI & IoT Integration",
+  "Data Analytics & BI",
+  "Technology Consulting",
+  "Business Growth",
+  "Other Requirements",
 ];
 
 /* ========================================
@@ -171,7 +173,20 @@ export default function ContactSection() {
     const email = form.email.trim();
     const requirements = form.requirement.trim();
 
-    if (!z.string().email().safeParse(email).success) {
+    const enquiryRequirements = topic
+      ? `Topic: ${topic}\n${requirements}`
+      : requirements;
+
+    if (direct && enquiryRequirements.length > 3000) {
+      return setFeedback(
+        "Please shorten your requirements slightly and try again.",
+      );
+    }
+
+    if (
+      (direct || email.length > 0) &&
+      !z.string().email().safeParse(email).success
+    ) {
       return setFeedback("Enter a valid email address.");
     }
 
@@ -195,6 +210,20 @@ export default function ContactSection() {
         return setFeedback("Enter a phone number with 7 to 15 digits.");
       }
 
+      if (
+        !/^\+?[\d ()-]+$/.test(phone) ||
+        !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))
+      ) {
+        return setFeedback("Enter a phone number with 7 to 15 digits.");
+      }
+
+      if (
+        !/^\+?[\d ()-]+$/.test(phone) ||
+        !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))
+      ) {
+        return setFeedback("Enter a phone number with 7 to 15 digits.");
+      }
+
       setFeedback("");
 
       try {
@@ -204,9 +233,7 @@ export default function ContactSection() {
           email,
           phone,
           company: form.company.trim(),
-          requirements: topic
-            ? "Topic: " + topic + "\n" + requirements
-            : requirements,
+          requirements: enquiryRequirements,
         });
 
         if (!result.success) {
@@ -227,7 +254,11 @@ export default function ContactSection() {
           "Enquiry received. We’ll use your contact details to follow up.",
         );
 
-        measure("contact_saved");
+        try {
+          measure("contact_saved");
+        } catch {
+          // Analytics failure must not affect enquiry submission.
+        }
       } catch {
         setFeedback(
           "We couldn’t confirm receipt. Your details are still here. Try again or choose WhatsApp.",
@@ -243,7 +274,7 @@ export default function ContactSection() {
       "Hello AI AutomationHub, I'd like to discuss a project.",
       "",
       `Name: ${fullName}`,
-      `Email: ${email}`,
+      ...(email ? [`Email: ${email}`] : []),
       `Company: ${form.company.trim() || "Not provided"}`,
       "",
       "What I'd like to build or automate:",
@@ -255,6 +286,9 @@ export default function ContactSection() {
       `https://wa.me/${WHATSAPP_NUMBER}?text=` + encodeURIComponent(message);
 
     window.open(url, "_blank", "noopener,noreferrer");
+    setFeedback(
+      "Continue in WhatsApp and press Send to complete your enquiry. If WhatsApp did not open, use our direct WhatsApp contact link.",
+    );
   }
 
   /* ========================================
@@ -312,14 +346,15 @@ export default function ContactSection() {
             }}
             className="text-4xl font-normal leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl"
           >
-            Tell us where
+            Let's discuss
             <br />
-            <span className="text-primary">work slows down.</span>
+            <span className="text-primary">your business goals.</span>
           </h2>
 
           <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Missing follow-ups? Tracking orders across spreadsheets? Tell us how
-            things work today and what you want to change.
+            Tell us about your business challenges, existing systems or the
+            solution you want to build. We'll explore how software and
+            intelligent automation could help improve your operations.
           </p>
 
           {/* ========================================
@@ -537,7 +572,7 @@ export default function ContactSection() {
                       id="contact-name"
                       name="name"
                       autoComplete="name"
-                      required
+                      required={direct}
                       maxLength={100}
                       value={form.name}
                       onChange={(event) =>
@@ -564,7 +599,7 @@ export default function ContactSection() {
                       name="email"
                       type="email"
                       autoComplete="email"
-                      required
+                      required={direct}
                       maxLength={254}
                       value={form.email}
                       onChange={(event) =>
@@ -598,7 +633,7 @@ export default function ContactSection() {
                         name="phone"
                         type="tel"
                         autoComplete="tel"
-                        required
+                        required={direct}
                         maxLength={20}
                         value={form.phone}
                         onChange={(event) =>
@@ -680,7 +715,7 @@ export default function ContactSection() {
                   <textarea
                     id="contact-requirement"
                     name="requirement"
-                    required
+                    required={direct}
                     minLength={10}
                     maxLength={3000}
                     rows={4}

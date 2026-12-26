@@ -1,0 +1,11 @@
+
+> aiautomationhub@1.0.0 check C:\Users\ashif\Downloads\aiautomationhub
+> tsc --noEmit
+
+client/src/components/DashboardLayout.tsx(219,30): error TS2339: Property 'email' does not exist on type '{ role: "user" | "admin"; id: any; name: string | null; }'.
+client/src/pages/LeadsDashboard.tsx(4,29): error TS1261: Already included file name 'C:/Users/ashif/Downloads/aiautomationhub/client/src/pages/admin/securityHistory.tsx' differs from file name 'C:/Users/ashif/Downloads/aiautomationhub/client/src/pages/admin/SecurityHistory.tsx' only in casing.
+  The file is in the program because:
+    Imported via "./admin/securityHistory" from file 'C:/Users/ashif/Downloads/aiautomationhub/client/src/pages/LeadsDashboard.tsx'
+    Matched by include pattern 'client/src/**/*' in 'C:/Users/ashif/Downloads/aiautomationhub/tsconfig.json'
+server/routers.ts(203,47): error TS2339: Property 'id' does not exist on type '{ role: "user" | "admin"; name: string | null; email: string | null; }'.
+ΓÇëELIFECYCLEΓÇë Command failed with exit code 1.

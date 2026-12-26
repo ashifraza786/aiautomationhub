@@ -4,102 +4,195 @@ import { industries } from "../layout/navigation";
 
 const examples = {
   retail: {
-    title: "Can we promise pickup today?",
+    title: "Prevent Lost Sales From Inventory Gaps.",
+
     problem:
-      "An online order arrives while the last item on the shelf is already reserved. The store needs to check availability before confirming pickup.",
+      "Disconnected inventory records can lead to stock shortages, cancelled orders and inaccurate product availability across physical stores and online channels.",
+
+    impact:
+      "Lost sales opportunities, additional administrative work and reduced customer satisfaction.",
+
+    solution: "Smart Inventory & Order Management",
+
     steps: [
-      "Check stock at the selected store.",
-      "Subtract items held for other orders.",
-      "Reserve the item or offer another location.",
+      "Connect inventory, sales and incoming order data.",
+      "Check available stock, reserved items and expected deliveries.",
+      "Flag shortages and suggest replenishment for staff review.",
     ],
-    measure: "Pickup orders cancelled because stock was unavailable",
+
+    value:
+      "Improve stock visibility, reduce avoidable cancellations and support better purchasing decisions.",
+
+    measure: "Stockout frequency and inventory-related order cancellations",
   },
+
   healthcare: {
-    title: "Can we fill a cancelled appointment?",
+    title: "Reduce Missed Appointments and Enquiries.",
+
     problem:
-      "When a patient cancels at short notice, reception has little time to call everyone on the waiting list.",
+      "Busy reception teams may struggle to answer every enquiry, manage appointment changes and follow up with patients on time.",
+
+    impact:
+      "Unused appointment capacity, additional administrative work and delayed patient communication.",
+
+    solution: "AI Receptionist & Appointment Automation",
+
     steps: [
-      "Check the calendar for the released slot.",
-      "Offer the time to an opted-in patient without sharing clinical details.",
-      "Recheck availability before confirming the booking.",
+      "Capture incoming enquiries and check appointment availability.",
+      "Offer suitable appointment times to opted-in patients without sharing clinical details.",
+      "Confirm availability and route exceptions to reception staff.",
     ],
-    measure: "Cancelled slots rebooked before the appointment time",
+
+    value:
+      "Improve appointment utilization and reduce repetitive reception work.",
+
+    measure:
+      "Appointment booking rate and cancelled slots successfully rebooked",
   },
+
   manufacturing: {
-    title: "Can the next batch start on time?",
+    title: "Keep Production Moving Without Unexpected Delays.",
+
     problem:
-      "A delayed shipment can leave a production line waiting for parts. The planner needs to know which jobs are affected.",
+      "Disconnected inventory, procurement and production records make it difficult to identify material shortages before manufacturing begins.",
+
+    impact:
+      "Production downtime, delayed deliveries and increased operating costs.",
+
+    solution: "Intelligent Manufacturing ERP",
+
     steps: [
-      "Read the material list for the next batch.",
-      "Compare requirements with stock and confirmed deliveries.",
-      "Flag shortages for the planner to review before releasing the job.",
+      "Connect production schedules, inventory and procurement records.",
+      "Compare material requirements with available stock and confirmed deliveries.",
+      "Flag potential shortages for production planners to review.",
     ],
-    measure: "Production starts delayed by missing materials",
+
+    value:
+      "Improve production visibility and support more reliable operational planning.",
+
+    measure: "Production starts delayed by material shortages",
   },
+
   "real-estate": {
-    title: "Who will handle this site visit?",
+    title: "Turn More Property Enquiries Into Opportunities.",
+
     problem:
-      "A buyer asks about a listing after hours. Two agents may follow up while another enquiry goes unanswered.",
+      "Property enquiries arrive through websites, calls, campaigns and messaging platforms. Without centralized tracking, leads may receive delayed or duplicate follow-ups.",
+
+    impact:
+      "Missed sales opportunities, inefficient marketing expenditure and inconsistent customer communication.",
+
+    solution: "AI Lead Recovery & Real Estate CRM",
+
     steps: [
-      "Match the enquiry to the listing and check for an existing lead.",
-      "Assign one agent using the team roster.",
-      "Offer available viewing times and record the buyer’s choice.",
+      "Capture enquiries and check for existing customer records.",
+      "Qualify requirements and assign an available sales representative.",
+      "Coordinate property visits and track follow-up activities.",
     ],
-    measure: "Time from enquiry to first follow-up",
+
+    value:
+      "Improve lead visibility, response times and sales team coordination.",
+
+    measure: "Lead response time and enquiry-to-site-visit conversion rate",
   },
+
   hospitality: {
-    title: "Is the room ready for early arrival?",
+    title: "Deliver Faster and More Connected Guest Experiences.",
+
     problem:
-      "A guest requests early check-in while housekeeping is still preparing the room. Reception needs a reliable status before replying.",
+      "Booking enquiries, guest requests and room availability information may be spread across multiple systems and departments.",
+
+    impact:
+      "Delayed responses, missed booking opportunities and inconsistent guest experiences.",
+
+    solution: "Guest Service & Booking Automation",
+
     steps: [
-      "Match the request to the reservation.",
-      "Check the room status with housekeeping.",
-      "Ask reception to confirm early access or suggest a later time.",
+      "Connect reservation records and incoming guest requests.",
+      "Check room availability and operational status.",
+      "Send relevant responses or route requests to the responsible staff.",
     ],
-    measure: "Time to respond to early check-in requests",
+
+    value: "Improve guest communication and coordination between departments.",
+
+    measure: "Guest enquiry response time and booking conversion rate",
   },
+
   logistics: {
-    title: "Which deliveries need attention?",
+    title: "Identify Delivery Problems Before Customers Complain.",
+
     problem:
-      "A missed depot scan can leave dispatchers unaware of a delay until the customer calls.",
+      "Manual shipment tracking and disconnected operational records can make delivery delays difficult to identify in time.",
+
+    impact:
+      "Additional support work, delayed deliveries and reduced customer confidence.",
+
+    solution: "Intelligent Logistics & Operations Dashboard",
+
     steps: [
-      "Compare shipment scans with scheduled checkpoints.",
-      "Flag overdue scans on the dispatch dashboard.",
-      "Ask the dispatcher to verify the delay before updating the customer.",
+      "Connect shipment records and scheduled delivery checkpoints.",
+      "Identify overdue scans and potential delivery exceptions.",
+      "Notify dispatchers to verify issues before updating customers.",
     ],
-    measure: "Time from a missed checkpoint to dispatcher review",
+
+    value: "Improve shipment visibility and support faster exception handling.",
+
+    measure: "Time from delivery exception to operational review",
   },
+
   professional: {
-    title: "What’s missing before work can start?",
+    title: "Spend Less Time Managing Repetitive Client Work.",
     problem:
-      "An engagement is signed, but client documents arrive across several email threads. The team needs one reliable checklist.",
+      "Client documents, approvals, onboarding tasks and follow-ups are often distributed across emails, spreadsheets and messaging applications.",
+
+    impact:
+      "Delayed project starts, unnecessary administrative work and inconsistent client experiences.",
+    solution: "Client Onboarding & Workflow Automation",
     steps: [
-      "Create an onboarding checklist for the agreed scope.",
-      "Match received documents to outstanding requests.",
-      "Send a reminder for the missing items after staff review.",
+      "Create a centralized onboarding checklist for the agreed scope.",
+      "Track received documents, approvals and outstanding requirements.",
+      "Prepare reminders and assign pending tasks for staff review.",
     ],
+
+    value:
+      "Reduce administrative effort and improve consistency across client engagements.",
     measure: "Time from signed agreement to project kickoff",
   },
 };
+
 export default function Industries() {
   const [selected, select] = useState(0);
   useEffect(() => {
+    let frame = 0;
+
     function sync() {
-      const i = industries.findIndex(
-        (x) => location.hash === "#industry-" + x.id,
+      const hash = window.location.hash;
+
+      const index = industries.findIndex(
+        (industry) => hash === "#industry-" + industry.id,
       );
-      if (i >= 0 || location.hash === "#industries") {
-        select(Math.max(i, 0));
-        requestAnimationFrame(() =>
+
+      if (index >= 0 || hash === "#industries") {
+        select(Math.max(index, 0));
+
+        window.cancelAnimationFrame(frame);
+
+        frame = window.requestAnimationFrame(() => {
           document
             .getElementById("industries")
-            ?.scrollIntoView({ block: "start" }),
-        );
+            ?.scrollIntoView({ block: "start" });
+        });
       }
     }
+
     sync();
+
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
   const item = industries[selected],
     example = examples[item.id];
@@ -119,9 +212,14 @@ export default function Industries() {
           className="mt-3 mb-8 text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight"
           style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
         >
-          What could you automate{" "}
-          <span className="text-[#b83e18]">in your industry?</span>
+          Technology solutions{" "}
+          <span className="text-[#b83e18]">built for your industry.</span>
         </h2>
+        <p className="mb-8 max-w-3xl text-sm leading-7 text-[#54534f] sm:text-base">
+          Every industry has different operational challenges. Explore how
+          intelligent automation, custom software and connected business systems
+          could help address the problems your business faces.
+        </p>
         <div
           className="flex flex-wrap gap-2"
           role="group"
@@ -166,13 +264,41 @@ export default function Industries() {
             >
               {example.title}
             </h3>
+
             <p className="leading-7 text-[#54534f]">{example.problem}</p>
+
+            {/* Business impact */}
+
+            <div className="mt-5 border-l-2 border-[#b83e18] pl-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#a63512]">
+                Business impact
+              </p>
+
+              <p className="mt-2 text-sm leading-6 text-[#54534f]">
+                {example.impact}
+              </p>
+            </div>
+
+            {/* Proposed technology solution */}
+
+            <div className="mt-5 rounded-xl border border-[#ddd6ca] bg-[#faf6ef] p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#a63512]">
+                Proposed solution
+              </p>
+
+              <p className="mt-2 text-base font-semibold text-[#242524]">
+                {example.solution}
+              </p>
+            </div>
+
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
               <a
-                href="/start-project"
+                href={`/start-project?topic=${encodeURIComponent(
+                  example.solution,
+                )}`}
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#b83e18] px-4 text-white hover:bg-[#963111]"
               >
-                Discuss your workflow <ArrowRight size={16} />
+                Discuss your requirements <ArrowRight size={16} />
               </a>
               <a
                 href={item.url}
@@ -200,10 +326,28 @@ export default function Industries() {
                 </li>
               ))}
             </ol>
-            <p className="border-t border-[#d8beaa] pt-4 text-sm">
-              <strong className="block mb-1">What to measure</strong>
-              {example.measure}
-            </p>
+
+            <div className="space-y-4 border-t border-[#d8beaa] pt-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#963111]">
+                  Expected business value
+                </p>
+
+                <p className="mt-2 text-sm leading-6 text-[#242524]">
+                  {example.value}
+                </p>
+              </div>
+
+              <div className="border-t border-[#d8beaa] pt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#963111]">
+                  What to measure
+                </p>
+
+                <p className="mt-2 text-sm leading-6 text-[#54534f]">
+                  {example.measure}
+                </p>
+              </div>
+            </div>
           </div>
         </article>
       </div>

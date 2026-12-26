@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
   Check,
@@ -46,20 +46,28 @@ const capabilities = [
   "Lead Automation",
 ];
 
-export default function AIAutomationShowcase() {
+interface AIAutomationShowcaseProps {
+  embedded?: boolean;
+}
+
+export default function AIAutomationShowcase({
+  embedded = false,
+}: AIAutomationShowcaseProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  const reduceMotion = useReducedMotion();
+  const shouldPause = isPaused || Boolean(reduceMotion);
+
   useEffect(() => {
-    if (isPaused) return;
+    if (shouldPause) return;
 
     const timer = window.setInterval(() => {
       setActiveStep((current) => (current + 1) % workflowSteps.length);
     }, 1350);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
-
+  }, [shouldPause]);
   const status =
     activeStep === 0
       ? "Workflow ready"
@@ -69,49 +77,60 @@ export default function AIAutomationShowcase() {
 
   return (
     <div
-      className="relative h-full min-h-[430px] overflow-hidden rounded-xl border border-border/80 bg-background/70 p-4 sm:p-5 lg:p-6"
+      className={
+        embedded
+          ? "relative flex h-full flex-col py-5"
+          : "relative h-full min-h-[430px] overflow-hidden rounded-xl border border-border/80 bg-background/70 p-4 sm:p-5 lg:p-6"
+      }
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Ambient visual */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(79,124,255,0.11),transparent_36%),radial-gradient(circle_at_20%_85%,rgba(56,217,197,0.045),transparent_30%)]"
-        aria-hidden="true"
-      />
+      {/* Ambient visual — standalone mode only */}
+
+      {!embedded && (
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(79,124,255,0.11),transparent_36%),radial-gradient(circle_at_20%_85%,rgba(56,217,197,0.045),transparent_30%)]"
+          aria-hidden="true"
+        />
+      )}
 
       <div className="relative flex h-full flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/70 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
-              <Bot className="h-4 w-4" />
+        {/* Standalone showcase header */}
+
+        {!embedded && (
+          <div className="flex items-center justify-between border-b border-border/70 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+                <Bot className="h-4 w-4" />
+              </div>
+
+              <div>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Workflow Builder
+                </span>
+
+                <p className="mt-1 text-sm font-semibold text-foreground">
+                  Lead Automation
+                </p>
+              </div>
             </div>
 
-            <div>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Workflow Builder
-              </span>
-
-              <p className="mt-1 text-sm font-semibold text-foreground">
-                Lead Automation
-              </p>
-            </div>
+            <motion.span
+              animate={{
+                opacity: shouldPause ? 1 : [0.65, 1, 0.65],
+              }}
+              transition={{
+                duration: 1.2,
+                repeat: shouldPause ? 0 : Infinity,
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-mint/15 bg-mint/5 px-2.5 py-1 text-[9px] font-medium text-mint"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+              {status}
+            </motion.span>
           </div>
-
-          <motion.span
-            animate={{
-              opacity: isPaused ? 0.65 : [0.65, 1, 0.65],
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: isPaused ? 0 : Infinity,
-            }}
-            className="inline-flex items-center gap-2 rounded-full border border-mint/15 bg-mint/5 px-2.5 py-1 text-[9px] font-medium text-mint"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-            {status}
-          </motion.span>
-        </div>
+        )}
 
         {/* Workflow */}
         <div className="flex flex-1 flex-col justify-center">
@@ -127,7 +146,7 @@ export default function AIAutomationShowcase() {
             </div>
 
             <span className="text-[9px] font-medium text-muted-foreground">
-              {isPaused ? "PAUSED" : "AUTO"}
+              {shouldPause ? "PAUSED" : embedded ? status : "AUTO"}
             </span>
           </div>
 
@@ -159,7 +178,7 @@ export default function AIAutomationShowcase() {
                     className="relative flex items-center gap-3 rounded-xl border px-3.5 py-3"
                   >
                     {/* Active glow */}
-                    {isActive && (
+                    {isActive && !shouldPause && (
                       <motion.div
                         className="pointer-events-none absolute inset-0 rounded-xl"
                         animate={{
@@ -188,7 +207,7 @@ export default function AIAutomationShowcase() {
                       }
                       transition={{
                         duration: 0.9,
-                        repeat: isActive ? Infinity : 0,
+                        repeat: isActive && !shouldPause ? Infinity : 0,
                       }}
                       className={[
                         "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
@@ -230,7 +249,7 @@ export default function AIAutomationShowcase() {
                       }
                       transition={{
                         duration: 1.1,
-                        repeat: isActive ? Infinity : 0,
+                        repeat: isActive && !shouldPause ? Infinity : 0,
                       }}
                       className={[
                         "relative z-10 h-1.5 w-1.5 shrink-0 rounded-full",
@@ -258,7 +277,7 @@ export default function AIAutomationShowcase() {
                         )}
 
                         {/* Moving signal */}
-                        {isActive && (
+                        {isActive && !shouldPause && (
                           <motion.span
                             className="absolute left-0 top-0 h-3 w-px bg-primary"
                             initial={{ y: -12, opacity: 0 }}

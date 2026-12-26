@@ -1,58 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 
+import BrandLogo from "@/components/technology/BrandLogo";
+import { marqueeTools as tools } from "@/data/technologyData";
+
 const palette = {
   background: "#202722",
   text: "#F4F0E8",
   muted: "#B7C0B4",
   border: "rgba(183, 197, 181, 0.22)",
 };
-
-const tools = [
-  {
-    name: "Make",
-    logo: "/images/brands/make.svg",
-  },
-  {
-    name: "Zapier",
-    logo: "/images/brands/zapier.svg",
-  },
-  {
-    name: "Shopify",
-    logo: "/images/brands/shopify.svg",
-  },
-  {
-    name: "Analytics",
-    logo: "/images/brands/google-analytics.svg",
-  },
-  {
-    name: "WhatsApp",
-    logo: "/images/brands/whatsapp-icon.svg",
-  },
-  {
-    name: "Slack",
-    logo: "/images/brands/slack-new-logo.svg",
-  },
-  {
-    name: "Telegram",
-    logo: "https://cdn.simpleicons.org/telegram/2AABEE",
-  },
-  {
-    name: "HubSpot",
-    logo: "/images/brands/hubspot-1.svg",
-  },
-  {
-    name: "Notion",
-    logo: "/images/brands/notion-2.svg",
-  },
-  {
-    name: "Airtable",
-    logo: "/images/brands/airtable-2.svg",
-  },
-  {
-    name: "Google Sheets",
-    logo: "/images/brands/google-sheets-logo-icon.svg",
-  },
-];
 
 export default function TechStackMarquee() {
   const reduceMotion = useReducedMotion();
@@ -125,21 +81,12 @@ export default function TechStackMarquee() {
                         justifyContent: "center",
                         width: "42px",
                         height: "42px",
-                        color: palette.text,
+                        color: palette.background,
+                        backgroundColor: "#FFFFFF",
+                        borderRadius: "10px",
                       }}
                     >
-                      <img
-                        src={tool.logo}
-                        alt=""
-                        loading="lazy"
-                        draggable={false}
-                        style={{
-                          display: "block",
-                          width: "36px",
-                          height: "36px",
-                          objectFit: "contain",
-                        }}
-                      />
+                      <BrandLogo brand={tool} size={28} />
                     </span>
 
                     <span

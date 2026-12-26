@@ -17,35 +17,40 @@ const stages = [
   {
     number: "01",
     title: "Digital Presence",
-    description: "Collect enquiries through a website or booking form.",
+    description:
+      "Build professional digital platforms that connect businesses with their customers.",
     icon: Globe2,
     color: "blue",
   },
   {
     number: "02",
     title: "Business Systems",
-    description: "Connect each enquiry to the right customer record.",
+    description:
+      "Connect customer records, business operations and internal processes through reliable software.",
     icon: Layers3,
     color: "blue",
   },
   {
     number: "03",
     title: "Automation",
-    description: "Set rules for reminders and follow-up tasks.",
+    description:
+      "Reduce repetitive work through connected workflows, integrations and intelligent automation.",
     icon: Workflow,
     color: "violet",
   },
   {
     number: "04",
     title: "Intelligence",
-    description: "Use AI to summarise requests for staff review.",
+    description:
+      "Use AI and business data to support informed decisions and operational improvements.",
     icon: BrainCircuit,
     color: "violet",
   },
   {
     number: "05",
-    title: "SaaS Platform",
-    description: "Let each team configure its own rules and permissions.",
+    title: "SaaS Products",
+    description:
+      "Transform validated business solutions into configurable, scalable subscription-based software.",
     icon: Sparkles,
     color: "mint",
   },
@@ -57,21 +62,34 @@ export default function FutureVision() {
   const [selected, setSelected] = useState(0);
   const product = productIdeas[selected];
   useEffect(() => {
+    let frame = 0;
+
     function sync() {
       const index = productIdeas.findIndex(
-        (p) => location.hash === "#product-" + p.id,
+        (product) => window.location.hash === "#product-" + product.id,
       );
+
       if (index < 0) return;
+
       setSelected(index);
-      requestAnimationFrame(() =>
+
+      window.cancelAnimationFrame(frame);
+
+      frame = window.requestAnimationFrame(() => {
         document
           .getElementById("product-ideas")
-          ?.scrollIntoView({ block: "start" }),
-      );
+          ?.scrollIntoView({ block: "start" });
+      });
     }
+
     sync();
+
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
   const reduceMotion = useReducedMotion();
 
@@ -126,9 +144,9 @@ export default function FutureVision() {
             style={{ fontFamily: "DM Serif Display, serif", fontWeight: 400 }}
             className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[64px]"
           >
-            From custom projects
+            Solving today's challenges.
             <span className="mt-1 block pb-2 text-primary">
-              to subscription software.
+              Building tomorrow's technology.
             </span>
           </h2>
 
@@ -376,10 +394,12 @@ export default function FutureVision() {
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
               <a
-                href="/start-project"
+                href={`/start-project?topic=${encodeURIComponent(
+                  product.title,
+                )}`}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#b83e18] hover:bg-[#973312] px-5 min-h-12 text-white"
               >
-                Share a requirement <ArrowUpRight size={17} />
+                Discuss a custom solution <ArrowUpRight size={17} />
               </a>
               <a
                 href="/solutions"
@@ -400,8 +420,9 @@ export default function FutureVision() {
         </motion.div>
 
         <p className="mx-auto mt-5 max-w-[650px] text-center text-[11px] leading-5 text-muted-foreground/75">
-          Need a workflow now? Tell us about your requirements for a custom
-          project.
+          Need a solution for your business today? We can explore a custom
+          implementation based on your requirements, existing systems and
+          operational priorities.
         </p>
       </div>
     </section>

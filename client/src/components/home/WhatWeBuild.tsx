@@ -7,35 +7,39 @@ import {
   Check,
   Code2,
   Globe2,
-  Layers3,
-  MessageCircle,
   Workflow,
+  Radio,
+  Compass,
+  Pause,
+  Play,
 } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+
 import AIAutomationShowcase from "@/components/what-we-build/AIAutomationShowcase";
 import CustomSoftwareShowcase from "@/components/what-we-build/CustomSoftwareShowcase";
 import ERPShowcase from "@/components/what-we-build/ERPShowcase";
 import WebsitesShowcase from "@/components/what-we-build/WebsitesShowcase";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets } from "@/data/iconAssets";
 import "./services.css";
-import { Radio, Compass, Pause, Play } from "lucide-react";
+
 const categories = [
   {
     id: "ai",
     number: "01",
     shortLabel: "AI Automation",
     title: "AI Automation & AI Agents",
-    headline: "Turn Repetitive Tasks Into Smarter Workflows.",
+    headline: "Automate Routine Work. Focus on Business Growth.",
     description:
-      "Automate routine tasks and connect the tools your team already uses. Apply AI where it solves a real business problem and makes everyday work simpler.",
+      "Reduce repetitive tasks, improve response times and connect your existing business tools through intelligent automation built around your daily operations.",
     items: [
-      "AI Agents",
-      "AI Assistants",
+      "AI Agents & Assistants",
       "Workflow Automation",
-      "WhatsApp Automation",
+      "WhatsApp & Lead Automation",
       "OCR & Document Intelligence",
       "API & Business Integrations",
-      "Lead Automation",
     ],
     href: "/solutions/ai-automation",
     icon: Bot,
@@ -48,9 +52,9 @@ const categories = [
     number: "02",
     shortLabel: "Custom Software",
     title: "Custom Business Software",
-    headline: "Software Built Around the Way You Work.",
+    headline: "Replace Manual Processes With Connected Software.",
     description:
-      "Bring your day-to-day operations into purpose-built software, from internal dashboards and business tools to custom applications that fit your team's workflow.",
+      "Build purpose-designed applications that bring business records, internal workflows and everyday operations into reliable digital systems.",
     items: [
       "Business Dashboards",
       "CRM & Internal Tools",
@@ -68,9 +72,9 @@ const categories = [
     number: "03",
     shortLabel: "ERP & CRM",
     title: "ERP & CRM Development",
-    headline: "Bring Your Core Operations Into One System.",
+    headline: "Manage Your Business From One Connected System.",
     description:
-      "Connect sales, inventory, billing, employee management and reporting so your team can work with shared, consistent business information.",
+      "Connect sales, inventory, billing, employees and reporting to reduce fragmented records and improve visibility across business operations.",
     items: [
       "Sales & Operations",
       "Inventory & Billing",
@@ -88,12 +92,12 @@ const categories = [
     number: "04",
     shortLabel: "Web & Apps",
     title: "Web & App Development",
-    headline: "Create Digital Experiences That Move Business Forward.",
+    headline: "Turn Your Digital Presence Into Business Opportunities.",
     description:
-      "Create websites, online stores and digital platforms that help customers discover your business, explore your offerings and take the next step.",
+      "Build professional websites, e-commerce stores and web applications that improve customer experience, strengthen your brand and support lead generation.",
     items: [
       "Business Websites",
-      "E-commerce",
+      "E-commerce Platforms",
       "Landing Pages",
       "Portals & Web Apps",
     ],
@@ -108,14 +112,14 @@ const categories = [
     number: "05",
     shortLabel: "AI & IoT",
     title: "AI & IoT Integration",
-    headline: "Catch unusual equipment behaviour early.",
+    headline: "Identify Operational Risks Before They Escalate.",
     description:
-      "Connect sensor readings to your maintenance team. Compare power use with operating hours and flag equipment that keeps running after closing.",
+      "Connect compatible sensors, equipment and monitoring systems to business workflows so your team can identify unusual activity and respond to operational issues.",
     items: [
-      "Sensor integration",
-      "Energy monitoring",
-      "Anomaly detection",
-      "Maintenance alerts",
+      "Sensor Integration",
+      "Energy Monitoring",
+      "Anomaly Detection",
+      "Maintenance Alerts",
     ],
     href: "/services/ai-iot",
     icon: Radio,
@@ -129,14 +133,14 @@ const categories = [
     number: "06",
     shortLabel: "Analytics & BI",
     title: "Data Analytics & Business Intelligence",
-    headline: "See which orders are losing money.",
+    headline: "Turn Business Data Into Better Decisions.",
     description:
-      "Bring sales, shipping and returns together so managers can trace changes in margin back to individual products and orders.",
+      "Connect sales, expenses, customer records and operational data to understand performance, identify inefficiencies and support informed business decisions.",
     items: [
-      "Data integration",
-      "Margin reports",
-      "Interactive dashboards",
-      "Exception alerts",
+      "Data Integration",
+      "Business Performance Reports",
+      "Interactive Dashboards",
+      "Exception Alerts",
     ],
     href: "/services/analytics",
     icon: BarChart3,
@@ -150,14 +154,14 @@ const categories = [
     number: "07",
     shortLabel: "Consulting",
     title: "Technology Consulting",
-    headline: "Decide what to automate first.",
+    headline: "Invest in the Right Technology for Your Business.",
     description:
-      "We map the steps in your current process, estimate the effort for each change and plan a small pilot with the people who will use it.",
+      "Understand your existing processes, identify improvement opportunities and develop a practical technology roadmap based on business priorities, cost and expected value.",
     items: [
-      "Workflow review",
-      "Tool selection",
-      "Integration planning",
-      "Pilot design",
+      "Business Workflow Review",
+      "Technology Selection",
+      "Integration Planning",
+      "Pilot & Roadmap Design",
     ],
     href: "/services/consulting",
     icon: Compass,
@@ -200,7 +204,6 @@ function CategoryVisual({
 }: {
   category: (typeof categories)[number];
 }) {
-  const Icon = category.icon;
   const accent = getAccentClasses(category.accent);
 
   return (
@@ -221,7 +224,7 @@ function CategoryVisual({
                 accent.icon,
               ].join(" ")}
             >
-              <Icon className="h-4 w-4" />
+              <ServiceImage src={category.image} size={16} />
             </div>
 
             <div>
@@ -252,7 +255,7 @@ function CategoryVisual({
             className="flex flex-1 flex-col justify-center"
           >
             {category.id === "ai" ? (
-              <AIAutomationShowcase />
+              <AIAutomationShowcase embedded />
             ) : category.id === "software" ? (
               <CustomSoftwareShowcase />
             ) : category.id === "erp" ? (
@@ -331,11 +334,7 @@ function CategoryVisual({
 
 export default function WhatWeBuild() {
   const [activeCategory, setActiveCategory] = useState("ai");
-  const [isPaused, setIsPaused] = useState(
-    () =>
-      window.matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)")
-        .matches,
-  );
+  const [isPaused, setIsPaused] = useState(true);
   const [hover, setHover] = useState(false);
   useEffect(() => {
     const el = document.getElementById("build-" + activeCategory);
@@ -397,7 +396,9 @@ export default function WhatWeBuild() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, delay: 0.05 }}
           >
-            Technology That Works Around Your Business.
+            Explore our capabilities — from automating everyday tasks and
+            connecting business systems to building digital platforms that
+            support your next stage of growth.
           </motion.h2>
 
           <motion.p
@@ -543,7 +544,7 @@ export default function WhatWeBuild() {
                       getAccentClasses(active.accent).icon,
                     ].join(" ")}
                   >
-                    <active.icon className="h-5 w-5" />
+                    <ServiceImage src={active.image} size={20} />
                   </div>
 
                   <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl">
@@ -606,7 +607,7 @@ export default function WhatWeBuild() {
           <button
             type="button"
             className="flex min-h-11 items-center gap-2 cursor-pointer"
-            onClick={() => setIsPaused(!isPaused)}
+            onClick={() => setIsPaused((previous) => !previous)}
           >
             {isPaused ? <Play size={15} /> : <Pause size={15} />}
             {isPaused ? "Play" : "Pause"} slideshow

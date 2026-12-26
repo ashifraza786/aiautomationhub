@@ -1,10 +1,8 @@
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 
 import brandLogo from "../../assets/logo-aiautomationhub.webp";
-
 /* ========================================
    CONTACT CONFIGURATION
 ======================================== */
@@ -15,7 +13,6 @@ const EMAIL = "helloaiautomationhub@gmail.com";
 
 const WHATSAPP_URL =
   "https://wa.me/919262838454?text=Hello%20AIAutomationHub%2C%20I%20want%20to%20discuss%20a%20project.";
-
 const INSTAGRAM_URL = "https://www.instagram.com/aiautomationhub_03";
 
 /* ========================================
@@ -29,6 +26,75 @@ const FOOTER_ICONS = {
   location: "/images/brands/location.svg",
   instagram: "/images/brands/instagram-2016-5.svg",
 } as const;
+/* ========================================
+   FOOTER NAVIGATION CONFIGURATION
+======================================== */
+
+const FOOTER_SERVICES = [
+  {
+    label: "AI Automation & Agents",
+    href: "/solutions/ai-automation",
+  },
+  {
+    label: "Web & App Development",
+    href: "/solutions/websites-digital-solutions",
+  },
+  {
+    label: "Custom Software",
+    href: "/solutions/custom-software",
+  },
+  {
+    label: "ERP & CRM Development",
+    href: "/solutions/erp-business-systems",
+  },
+  {
+    label: "AI & IoT Integration",
+    href: "/services/ai-iot",
+  },
+  {
+    label: "Data Analytics & BI",
+    href: "/services/analytics",
+  },
+  {
+    label: "Technology Consulting",
+    href: "/services/consulting",
+  },
+  {
+    label: "Business Growth",
+    href: "/solutions/business-growth",
+  },
+] as const;
+
+const FOOTER_EXPLORE = [
+  {
+    label: "Business Solutions",
+    href: "/solutions",
+  },
+  {
+    label: "Industries",
+    href: "/#industry-retail",
+  },
+  {
+    label: "Technology",
+    href: "/technology",
+  },
+  {
+    label: "Our Work",
+    href: "/work",
+  },
+  {
+    label: "Our Process",
+    href: "/process",
+  },
+  {
+    label: "About Us",
+    href: "/about",
+  },
+  {
+    label: "Start a Project",
+    href: "/start-project",
+  },
+] as const;
 
 /* ========================================
    SHARED STYLES
@@ -221,50 +287,26 @@ export default function Footer() {
               SOLUTIONS
           ======================================== */}
 
-          <nav aria-label="Footer solutions">
-            <h3 className={headingClass}>Solutions</h3>
+          {/* ========================================
+    SERVICES NAVIGATION
+======================================== */}
+
+          <nav aria-label="Footer services">
+            <h3 className={headingClass}>Services</h3>
 
             <ul className="mt-6 space-y-4">
-              <li>
-                <Link className={linkClass} href="/solutions/ai-automation">
-                  AI Automation
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
-                </Link>
-              </li>
+              {FOOTER_SERVICES.map(({ label, href }) => (
+                <li key={href}>
+                  <Link className={linkClass} href={href}>
+                    {label}
 
-              <li>
-                <Link className={linkClass} href="/solutions/custom-software">
-                  Custom Software
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  className={linkClass}
-                  href="/solutions/erp-business-systems"
-                >
-                  ERP &amp; Business Systems
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  className={linkClass}
-                  href="/solutions/websites-digital-solutions"
-                >
-                  Websites &amp; Digital
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
-                </Link>
-              </li>
-
-              <li>
-                <Link className={linkClass} href="/solutions/business-growth">
-                  Business Growth
-                  <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-70" />
-                </Link>
-              </li>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-70"
+                    />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
@@ -272,39 +314,21 @@ export default function Footer() {
               EXPLORE
           ======================================== */}
 
-          <nav aria-label="Footer company links">
+          {/* ========================================
+    EXPLORE NAVIGATION
+======================================== */}
+
+          <nav aria-label="Footer explore links">
             <h3 className={headingClass}>Explore</h3>
 
             <ul className="mt-6 space-y-4">
-              <li>
-                <Link className={linkClass} href="/technology">
-                  Technology
-                </Link>
-              </li>
-
-              <li>
-                <Link className={linkClass} href="/work">
-                  Selected Work
-                </Link>
-              </li>
-
-              <li>
-                <Link className={linkClass} href="/process">
-                  Our Process
-                </Link>
-              </li>
-
-              <li>
-                <Link className={linkClass} href="/about">
-                  About Us
-                </Link>
-              </li>
-
-              <li>
-                <Link className={linkClass} href="/start-project">
-                  Start a Project
-                </Link>
-              </li>
+              {FOOTER_EXPLORE.map(({ label, href }) => (
+                <li key={href}>
+                  <a className={linkClass} href={href}>
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 

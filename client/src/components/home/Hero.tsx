@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import {
   ArrowRight,
   ArrowLeft,
@@ -8,7 +9,12 @@ import {
   Zap,
   Boxes,
 } from "lucide-react";
+
 import "./workflow.css";
+
+/* ========================================
+   BUSINESS WORKFLOW EXAMPLES
+======================================== */
 
 const examples = [
   {
@@ -48,6 +54,13 @@ const examples = [
       "The buyer sees a reorder suggestion that accounts for stock in transit.",
   },
 ];
+
+/* ========================================
+   EXISTING ANIMATED DESK
+
+   Design and animation preserved.
+======================================== */
+
 function Desk() {
   return (
     <div className="wf-mini" aria-hidden="true">
@@ -55,6 +68,7 @@ function Desk() {
         <div className="wf-tabletop" />
         <div className="wf-foot" />
         <div className="wf-stem" />
+
         <div className="wf-monitor">
           <div>
             {Array.from({ length: 25 }, (_, i) => (
@@ -73,12 +87,15 @@ function Desk() {
             ))}
           </div>
         </div>
+
         <div className="wf-keys">
           {Array.from({ length: 44 }, (_, i) => (
             <i key={i} />
           ))}
         </div>
+
         <div className="wf-mouse" />
+
         <div className="wf-pot">
           {Array.from({ length: 7 }, (_, i) => (
             <i
@@ -90,65 +107,119 @@ function Desk() {
             />
           ))}
         </div>
+
         <div className="wf-books" />
       </div>
     </div>
   );
 }
+
+/* ========================================
+   MAIN HERO COMPONENT
+======================================== */
+
 export default function Hero() {
   const [index, setIndex] = useState(0);
+
   const item = examples[index];
+  const Icon = item.icon;
+
+  const currentExample = String(index + 1).padStart(2, "0");
+  const totalExamples = String(examples.length).padStart(2, "0");
+
+  function changeExample(direction: number) {
+    setIndex(
+      (previousIndex) =>
+        (previousIndex + direction + examples.length) % examples.length,
+    );
+  }
+
   return (
     <section className="wf" aria-labelledby="wf-title">
       <div className="wf-wrap">
+        {/* ========================================
+            BUSINESS POSITIONING
+        ======================================== */}
+
         <div className="wf-copy">
           <small>AI Automation Hub</small>
+
           <h1 id="wf-title">
-            AI automation
+            Intelligent technology
             <br />
-            for <em>busy teams.</em>
+            for <em>growing businesses.</em>
           </h1>
+
           <p>
-            We build AI agents and custom software to follow up on missed calls,
-            send payment reminders and flag stock issues before you run out.
+            We build AI automation, custom software, ERP systems and digital
+            solutions that help businesses reduce manual work, improve
+            operations and scale efficiently.
           </p>
+
+          {/* Existing conversion actions */}
+
           <div className="wf-links">
             <a href="/start-project">
-              Request a free consultation <ArrowRight size={18} />
+              Request a free consultation
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
+
             <a href="/solutions">Explore solutions</a>
           </div>
         </div>
-        <div className="wf-demo" role="group" aria-label="Example workflows">
+
+        {/* ========================================
+            INTERACTIVE WORKFLOW EXPERIENCE
+        ======================================== */}
+
+        <div
+          className="wf-demo"
+          role="group"
+          aria-label="Illustrative business automation workflows"
+        >
           <Desk />
-          <div
-            aria-live="polite"
-            aria-atomic="true"
-            key={index}
-            className="wf-story"
-          >
+
+          <div className="wf-story" aria-live="polite" aria-atomic="true">
             <div className="wf-in">
-              <item.icon size={19} />
+              <Icon size={19} aria-hidden="true" />
+
               {item.event}
             </div>
+
             <div className="wf-out">
               <small>
-                Example 0{index + 1} / 05 · {item.name}
+                Example {currentExample} / {totalExamples}
+                {" · "}
+                {item.name}
               </small>
+
               <h2>{item.action}</h2>
+
               <p>{item.result}</p>
             </div>
           </div>
+
+          {/* ========================================
+              CAROUSEL NAVIGATION
+          ======================================== */}
+
           <div className="wf-controls">
-            {[-1, 1].map((dir) => (
+            {[-1, 1].map((direction) => (
               <button
-                key={dir}
-                aria-label={(dir < 0 ? "Previous" : "Next") + " example"}
-                onClick={() =>
-                  setIndex((index + dir + examples.length) % examples.length)
+                key={direction}
+                type="button"
+                aria-label={
+                  direction < 0
+                    ? "Previous workflow example"
+                    : "Next workflow example"
                 }
+                onClick={() => changeExample(direction)}
               >
-                {dir < 0 ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
+                {direction < 0 ? (
+                  <ArrowLeft size={18} aria-hidden="true" />
+                ) : (
+                  <ArrowRight size={18} aria-hidden="true" />
+                )}
               </button>
             ))}
           </div>

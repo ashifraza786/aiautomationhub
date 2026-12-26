@@ -1,6 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import "./Home.css";
-import { ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 
@@ -17,8 +17,8 @@ import FutureVision from "@/components/home/FutureVision";
 import FinalCTA from "@/components/home/FinalCTA";
 import AboutSection from "@/components/home/AboutSection";
 import ContactSection from "@/components/home/ContactSection";
-
-import { projectData } from "@/data/projectData";
+import OptimizedImage from "@/components/optimizedImage";
+import { homepageProjects } from "@/data/projectData";
 
 const PHONE_CLEAN = "919262838454";
 
@@ -41,14 +41,6 @@ function track(event: string, data?: Record<string, string>) {
 
 export default function Home() {
   const [showFloatingWA, setShowFloatingWA] = useState(false);
-
-  // Keep the homepage portfolio preview small and curated.
-  // The complete project collection remains available on /work.
-  const homepageProjects = projectData.filter((project) =>
-    ["erp-management-system", "ai-automation-case-study"].includes(
-      project.slug,
-    ),
-  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -117,61 +109,90 @@ export default function Home() {
                 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
               >
                 Explore our{" "}
-                <span className="text-primary">project concepts.</span>
+                <span className="text-primary">work & innovation.</span>
               </h2>
 
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                Two prototypes show how a team could manage orders and route
-                incoming enquiries.
+                Explore our client projects, intelligent digital solutions and
+                research initiatives designed around real-world business
+                challenges.
               </p>
             </div>
 
-            <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-              {homepageProjects.map((project, index) => (
+            <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {homepageProjects.map((project) => (
                 <Link
                   key={project.slug}
                   href={project.href || "/work"}
-                  className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] sm:min-h-[245px] sm:p-7"
+                  className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transform-none motion-reduce:transition-none"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="text-xs font-medium tracking-[0.16em] text-muted-foreground">
-                      PROJECT {String(index + 1).padStart(2, "0")}
-                    </span>
+                  {/* Actual Project Cover */}
 
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-
-                  <div className="mt-7">
-                    <p className="text-xs font-medium text-primary">
-                      {project.category} · {project.status}
-                    </p>
-
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-auto pt-5">
-                    <div className="mb-5 flex flex-wrap gap-2">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-[#f6e9de] px-2 py-1 text-xs text-[#853012]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                  {project.image && (
+                    <div className="relative aspect-video overflow-hidden border-b border-border bg-background">
+                      <OptimizedImage
+                        src={project.image}
+                        alt={`${project.title} project preview`}
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+                      />
                     </div>
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary">
-                      View Case Study
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
+                  )}
+
+                  {/* Project Information */}
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="text-xs font-medium tracking-[0.16em] text-muted-foreground">
+                        PROJECT {project.number}
+                      </span>
+
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+
+                    <div className="mt-5">
+                      <p className="text-xs font-medium text-primary">
+                        {project.category}
+                        {" · "}
+                        {project.status}
+                      </p>
+
+                      <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-auto pt-6">
+                      {/* Project Technologies */}
+
+                      <div className="mb-5 flex flex-wrap gap-2">
+                        {project.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-[#f6e9de] px-2 py-1 text-xs text-[#853012]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="border-t border-border pt-4">
+                        <span className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary">
+                          {project.category === "Research & Innovation"
+                            ? "Explore Research"
+                            : project.category === "Product Prototype"
+                              ? "Explore Prototype"
+                              : "View Case Study"}
+
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -197,14 +218,16 @@ export default function Home() {
           {/* 07 — BUSINESS GROWTH */}
           <BusinessGrowth />
 
-          {/* 08 — FUTURE VISION */}
+          {/* 08 — COMPANY & CREDIBILITY */}
+          <AboutSection />
+
+          {/* 09 — LONG-TERM PRODUCT VISION */}
           <FutureVision />
 
-          {/* 09 — FINAL CONVERSION */}
+          {/* 10 — FINAL CONVERSION */}
           <FinalCTA />
 
-          <AboutSection />
-          {/* 11 — CONTACT */}
+          {/* 11 — CONTACT & LEAD GENERATION */}
           <ContactSection />
         </main>
       </MotionConfig>

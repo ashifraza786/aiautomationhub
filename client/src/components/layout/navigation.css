@@ -262,3 +262,17 @@
     width: 92%;
   }
 }
+
+
+/* Local SVG navigation images */
+
+.hub-items .hub-item-image {
+  display: block;
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+  vertical-align: middle;
+}

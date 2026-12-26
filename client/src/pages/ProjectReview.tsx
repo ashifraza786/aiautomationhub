@@ -1,7 +1,23 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { projectData } from "../data/projectData";
 import { Link } from "wouter";
 export const briefs: Record<string, string[]> = {
+  "automotive-retail-platform": [
+    "How can automotive customers discover products and services online?",
+    "Customers need accessible information about tyre brands, products and automotive services.",
+    "Provide a responsive business website with organized product discovery, service information and enquiry channels.",
+    "/solutions/websites-digital-solutions",
+    "Explore business website development",
+  ],
+
+  "intelligent-skincare-ecommerce": [
+    "How can skincare product discovery become more convenient?",
+    "Customers need clear product information and assistance when exploring skincare collections.",
+    "Combine an organized digital storefront with routine-focused features and AI-assisted product exploration.",
+    "/solutions/websites-digital-solutions",
+    "Explore e-commerce development",
+  ],
+
   "erp-management-system": [
     "How does a cancelled order affect stock?",
     "A salesperson cancels an order after the warehouse reserves the goods. A stale stock count could block the next sale.",
@@ -26,7 +42,7 @@ export const briefs: Record<string, string[]> = {
   "ai-based-early-detection-of-medication-non-adherence": [
     "What can a missing medication record tell us?",
     "A blank entry could mean a missed dose, delayed logging or a gap in the data. These explanations are easy to confuse.",
-    "The academic proposal considers how to mark uncertainty and identify records for human review. It has no validated clinical use.",
+    "The research initiative explores how intelligent data analysis could identify uncertain medication records for further human review. Clinical effectiveness has not been validated.",
     "/work",
     "Browse the research and prototypes",
   ],
@@ -64,7 +80,15 @@ export default function ProjectReview({
   slug: keyof typeof reviews;
 }) {
   const project = projectData.find((p) => p.slug === slug)!;
-  usePortfolioTitle(project.shortTitle || project.title);
+  const [playingVideo, setPlayingVideo] = useState(false);
+  useLayoutEffect(() => {
+    setPlayingVideo(false);
+  }, [slug]);
+  usePortfolioTitle(project?.shortTitle || project?.title || "Project Review");
+
+  if (!project) {
+    return null;
+  }
   const [heading, test, measure] = reviews[slug];
   const [question, problem, approach, href, label] = briefs[slug];
   return (
@@ -74,8 +98,8 @@ export default function ProjectReview({
     >
       <div className="rounded-3xl border bg-[#F6E9DE] p-6 sm:p-10">
         <p className="text-xs uppercase font-bold tracking-widest text-primary">
-          {project.status === "Academic"
-            ? "Academic scope"
+          {project.status === "Research"
+            ? "Research & Innovation"
             : "Proposed pilot · Results pending validation"}
         </p>
         <h2
@@ -109,6 +133,154 @@ export default function ProjectReview({
           {label} →
         </a>
       </div>
+
+      {(project.video || Boolean(project.screenshots?.length)) && (
+        <section
+          aria-label="Project demonstration and screenshots"
+          className="mt-10"
+        >
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Project demonstration
+            </p>
+
+            <h2
+              className="mt-3 text-3xl sm:text-4xl"
+              style={{ fontFamily: "DM Serif Display, serif" }}
+            >
+              Explore the project in action.
+            </h2>
+
+            <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
+              Explore the recorded demonstration and project screenshots to
+              understand the interface, features and system workflow.
+            </p>
+          </div>
+
+          {/* PROJECT VIDEO */}
+
+          {project.video && (
+            <div className="overflow-hidden rounded-2xl border border-border bg-background">
+              {playingVideo ? (
+                <video
+                  key={project.video.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  poster={project.video.poster}
+                  aria-label={project.video.title}
+                  onError={(event) => {
+                    console.error(
+                      "Project video playback failed:",
+                      event.currentTarget.error,
+                      event.currentTarget.currentSrc,
+                    );
+                  }}
+                  className="aspect-video w-full bg-black object-contain"
+                >
+                  <source src={project.video.src} type="video/mp4" />
+                  {project.video.captionsSrc && (
+                    <track
+                      kind="captions"
+                      src={project.video.captionsSrc}
+                      srcLang="en"
+                      label="English"
+                    />
+                  )}
+                  Your browser does not support video playback.
+                </video>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlayingVideo(true)}
+                  aria-label={`Load ${project.video.title}`}
+                  className="group relative block aspect-video w-full overflow-hidden bg-black"
+                >
+                  {project.video.poster && (
+                    <img
+                      src={project.video.poster}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-contain"
+                    />
+                  )}
+
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                    <span className="rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground transition group-hover:scale-105">
+                      ▶ Watch demonstration
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg font-semibold">{project.video.title}</h3>
+
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Recorded project walkthrough.
+                </p>
+
+                {project.video.transcript && (
+                  <details className="mt-4">
+                    <summary className="cursor-pointer font-semibold text-primary">
+                      Video transcript
+                    </summary>
+
+                    <p className="mt-3 whitespace-pre-wrap text-sm leading-7">
+                      {project.video.transcript}
+                    </p>
+                  </details>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* PROJECT SCREENSHOTS */}
+
+          {Boolean(project.screenshots?.length) && (
+            <div className="mt-10">
+              <h3 className="mb-5 text-2xl font-semibold">
+                Project screenshots
+              </h3>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {project.screenshots?.map((screenshot) => (
+                  <figure
+                    key={screenshot.src}
+                    className="overflow-hidden rounded-2xl border border-border bg-background"
+                  >
+                    <a
+                      href={screenshot.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${screenshot.alt} in a new tab`}
+                      className="group relative block overflow-hidden"
+                    >
+                      <img
+                        src={screenshot.src}
+                        alt={screenshot.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-video w-full bg-background object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+
+                      <span className="absolute bottom-3 right-3 rounded-lg bg-black/70 px-3 py-2 text-xs text-white">
+                        View full image ↗
+                      </span>
+                    </a>
+
+                    <figcaption className="border-t border-border p-4 text-sm font-medium">
+                      {screenshot.caption || screenshot.alt}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       <nav aria-label="Other projects" className="mt-6 flex flex-wrap gap-3">
         {projectData
           .filter((p) => p.slug !== slug)
@@ -118,7 +290,7 @@ export default function ProjectReview({
               href={p.href || "/work"}
               className="rounded-xl border bg-white px-4 py-3 text-sm font-semibold hover:text-primary"
             >
-              {p.shortTitle} ↗
+              {p.shortTitle || p.title} ↗
             </Link>
           ))}
       </nav>

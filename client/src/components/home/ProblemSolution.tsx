@@ -1,18 +1,22 @@
 import { useState } from "react";
-import { PhoneMissed, Receipt, ShieldCheck, Zap, Boxes } from "lucide-react";
-import "./problems.css";
-import { motion, useReducedMotion } from "framer-motion";
+
 import {
+  PhoneMissed,
+  Receipt,
+  ShieldCheck,
+  Zap,
+  Boxes,
   ArrowRight,
   BarChart3,
-  Bot,
   Check,
-  FileSpreadsheet,
-  MessageCircle,
   Workflow,
   X,
 } from "lucide-react";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
+
+import "./problems.css";
 
 const C = {
   ivory: "#FAF6EF",
@@ -26,10 +30,13 @@ const C = {
 
 const beforeItems = [
   {
+    id: "reception",
     icon: PhoneMissed,
-    label: "Missed calls",
-    description: "A caller hangs up while the front desk is busy.",
-    title: "AI receptionist",
+    label: "Missed calls & enquiries",
+    description:
+      "Potential customers leave when your team cannot respond in time.",
+    impact: "Missed sales opportunities and delayed customer follow-ups.",
+    title: "AI Receptionist & Lead Recovery",
     steps: [
       ["Phone", "Missed call"],
       ["Calendar", "Open slots"],
@@ -38,13 +45,18 @@ const beforeItems = [
       ["CRM", "Log enquiry"],
     ],
     result:
-      "The caller receives a booking link. If they need help, a callback task goes to reception.",
+      "The caller receives a booking link. If additional assistance is needed, a callback task is assigned to the reception team.",
+    value: "Recover more enquiries and reduce manual follow-up work.",
+    metric: "Enquiry-to-booking rate",
   },
   {
+    id: "payments",
     icon: Receipt,
-    label: "Overdue invoices",
-    description: "Staff chase payments that may have already cleared.",
-    title: "Payment recovery",
+    label: "Delayed customer payments",
+    description:
+      "Unpaid invoices and manual payment follow-ups consume staff time.",
+    impact: "Cash flow pressure and unnecessary administrative work.",
+    title: "Smart Payment Recovery",
     steps: [
       ["Invoice", "Due date"],
       ["Ledger", "Payments"],
@@ -53,13 +65,17 @@ const beforeItems = [
       ["Review", "Disputes"],
     ],
     result:
-      "A reminder goes out only if a balance remains. Disputed invoices go to accounts for review.",
+      "Payment reminders are sent only when an outstanding balance remains. Disputed invoices are assigned to the accounts team.",
+    value: "Improve payment visibility and reduce repetitive collection work.",
+    metric: "Overdue invoice balance",
   },
   {
+    id: "access",
     icon: ShieldCheck,
-    label: "After-hours entry",
-    description: "An unexpected door opening goes unnoticed overnight.",
-    title: "Business monitoring",
+    label: "Unnoticed security incidents",
+    description: "Unexpected access or after-hours activity may go unnoticed.",
+    impact: "Delayed incident response and increased operational risk.",
+    title: "Smart Business Monitoring",
     steps: [
       ["Door", "Entry time"],
       ["Roster", "Shift times"],
@@ -68,13 +84,19 @@ const beforeItems = [
       ["Log", "Entry details"],
     ],
     result:
-      "If the entry falls outside the approved schedule, the duty manager gets the location and time.",
+      "When an entry falls outside the approved schedule, the responsible manager receives an alert containing the location and time.",
+    value:
+      "Improve operational visibility and support faster incident response.",
+    metric: "Incident response time",
   },
   {
+    id: "energy",
     icon: Zap,
-    label: "Energy waste",
-    description: "Equipment keeps drawing power after closing.",
-    title: "Equipment monitoring",
+    label: "Unnecessary energy consumption",
+    description:
+      "Equipment continues consuming electricity outside operating hours.",
+    impact: "Avoidable electricity expenses and inefficient equipment usage.",
+    title: "Energy & Equipment Monitoring",
     steps: [
       ["Meter", "Power use"],
       ["Hours", "Shift ends"],
@@ -83,13 +105,18 @@ const beforeItems = [
       ["Ticket", "Inspect unit"],
     ],
     result:
-      "If power use stays above the idle limit, maintenance gets a ticket identifying the equipment.",
+      "When energy consumption remains above the configured idle limit, the maintenance team receives a ticket identifying the equipment.",
+    value: "Identify avoidable energy consumption and prioritize maintenance.",
+    metric: "After-hours energy usage (kWh)",
   },
   {
+    id: "inventory",
     icon: Boxes,
-    label: "Stock shortages",
-    description: "A popular item runs out before the next delivery.",
-    title: "Inventory protection",
+    label: "Stock shortages & inventory gaps",
+    description:
+      "High-demand products run out before replacement stock arrives.",
+    impact: "Lost sales, delayed orders and dissatisfied customers.",
+    title: "Inventory & Profit Protection",
     steps: [
       ["Stock", "Units left"],
       ["Orders", "Due dates"],
@@ -98,9 +125,13 @@ const beforeItems = [
       ["Buyer", "Review order"],
     ],
     result:
-      "The buyer sees a suggested reorder quantity that accounts for incoming deliveries and expected sales.",
+      "The purchasing team receives a suggested reorder quantity based on available stock, expected demand and incoming deliveries.",
+    value:
+      "Improve stock availability and support better purchasing decisions.",
+    metric: "Stockout frequency",
   },
 ];
+
 type Scenario = (typeof beforeItems)[number];
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -151,6 +182,14 @@ function BeforeItem({
           <span className="block text-xs mt-1" style={{ color: C.gray }}>
             {item.description}
           </span>
+          {selected && (
+            <span
+              className="mt-2 block text-[11px] font-medium leading-relaxed"
+              style={{ color: C.green }}
+            >
+              Business impact: {item.impact}
+            </span>
+          )}
         </span>
 
         <ArrowRight size={16} aria-hidden="true" />
@@ -564,7 +603,9 @@ export default function ProblemSolution() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.05 }}
           >
-            Where does work slip through the cracks?
+            Explore everyday business problems that can affect revenue,
+            operating costs and customer experience. Select a challenge to see
+            how connected systems could help address it.
           </motion.h2>
 
           <motion.p
@@ -698,7 +739,7 @@ export default function ProblemSolution() {
             id="workflow-example"
             tabIndex={-1}
             aria-label={active.title}
-            className="relative overflow-hidden rounded-2xl border p-5 sm:p-6 md:p-7"
+            className="relative scroll-mt-32 overflow-hidden rounded-2xl border p-5 sm:p-6 md:p-7"
             style={{
               backgroundColor: C.white,
               borderColor: "rgba(184,62,24,0.24)",
@@ -748,9 +789,75 @@ export default function ProblemSolution() {
               className="relative mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-[11px]"
               style={{ borderColor: C.border, color: C.gray }}
             >
-              <p aria-live="polite" className="text-sm leading-relaxed">
-                {active.result}
-              </p>
+              <div
+                aria-live="polite"
+                aria-atomic="true"
+                className="w-full space-y-4"
+              >
+                <div>
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-[0.12em]"
+                    style={{ color: C.green }}
+                  >
+                    How it works
+                  </p>
+
+                  <p className="mt-2 text-sm leading-relaxed">
+                    {active.result}
+                  </p>
+                </div>
+
+                <div
+                  className="rounded-xl border p-4"
+                  style={{
+                    borderColor: C.border,
+                    backgroundColor: C.ivory,
+                  }}
+                >
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-[0.12em]"
+                    style={{ color: C.green }}
+                  >
+                    Expected business value
+                  </p>
+
+                  <p
+                    className="mt-2 text-sm font-medium leading-relaxed"
+                    style={{ color: C.charcoal }}
+                  >
+                    {active.value}
+                  </p>
+
+                  <div
+                    className="mt-3 flex items-start gap-2 border-t pt-3"
+                    style={{ borderColor: C.border }}
+                  >
+                    <BarChart3
+                      size={15}
+                      style={{ color: C.green }}
+                      aria-hidden="true"
+                    />
+
+                    <span className="text-xs leading-relaxed">
+                      Measure: {active.metric}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={`/solutions#solution-${active.id}`}
+                className="group inline-flex min-h-10 items-center gap-2 text-xs font-semibold"
+                style={{ color: C.green }}
+              >
+                Explore this solution
+                <ArrowRight
+                  size={14}
+                  className="transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+
               <button
                 type="button"
                 className="problem-return lg:hidden"

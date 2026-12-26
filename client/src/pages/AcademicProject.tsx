@@ -22,7 +22,7 @@ export default function AcademicProject() {
         <ArrowLeft size={16} /> All projects
       </Link>
       <p className="mt-12 text-xs font-bold uppercase tracking-widest text-primary">
-        Academic project · Research summary
+        RESEARCH & INNOVATION · HEALTHCARE AI
       </p>
       <h1
         className="my-6 text-4xl md:text-6xl leading-tight"
@@ -31,8 +31,10 @@ export default function AcademicProject() {
         {project.title}
       </h1>
       <p className="text-lg leading-8 text-muted-foreground">
-        This final-year project explored whether patterns in medication use
-        could help identify when someone might be missing doses.
+        MedAdhere is an AI-powered healthcare research initiative exploring how
+        predictive analytics, medication usage patterns and intelligent
+        monitoring can support the early identification of medication
+        non-adherence risks.
       </p>
       <div className="my-10 grid gap-5 sm:grid-cols-2">
         <section className="rounded-2xl border border-border bg-white p-6">

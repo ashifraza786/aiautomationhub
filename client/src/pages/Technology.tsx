@@ -217,7 +217,7 @@ function CapabilityIcon({
           }}
         />
       ) : (
-        <Icon size={size} strokeWidth={1.7} className="text-[#E2DBD0]" />
+        <Icon size={size} strokeWidth={1.7} className="text-[#00452F]" />
       )}
     </span>
   );

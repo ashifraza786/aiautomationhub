@@ -10,7 +10,7 @@ import {
   Minus,
   ArrowUpRight,
 } from "lucide-react";
-
+import { solutionAssets } from "@/data/iconAssets";
 import "./flagship.css";
 
 /* ========================================
@@ -20,21 +20,15 @@ import "./flagship.css";
 export const cases = [
   {
     id: "reception",
-
     icon: PhoneCall,
-
     logo: "/images/icons/Ai Receptionist.svg",
     name: "AI Revenue Recovery & Receptionist",
     goal: "Give callers a way to book after hours.",
     description:
       "An AI receptionist can answer routine questions, check your calendar and offer free slots. It passes unusual requests to your team with a short summary.",
-
     source: "Phone system and booking calendar",
-
     metric: "Missed calls that lead to bookings",
-
     sample: "Appointment request",
-
     events: [
       ["6:12 pm", "A caller asks for a Saturday visit."],
       ["6:13 pm", "The receptionist offers two available times."],
@@ -47,18 +41,12 @@ export const cases = [
 
   {
     id: "payments",
-
     icon: Receipt,
-
     logo: "/images/icons/payment-recovery.svg",
-
     name: "Smart Payment Recovery",
-
     goal: "Follow up on the balance that’s actually due.",
-
     description:
       "Match payments to invoices before sending a reminder. If a customer disputes a charge, reminders pause while your accounts team reviews the issue.",
-
     source: "Invoices, payment records and dispute status",
 
     metric: "Time from due date to payment",
@@ -348,13 +336,13 @@ export default function FlagshipSolutions() {
 
                     <dd>{metric}</dd>
                   </dl>
-
-                  {/* Workflow page */}
-
-                  <a href={"/solutions/" + id}>
-                    View workflow
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
+                  {/* Consolidated solution page */}
+                  {window.location.pathname !== "/solutions" && (
+                    <a href={"/solutions#solution-" + id}>
+                      Explore solution
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </a>
+                  )}
 
                   {/* Project consultation */}
 

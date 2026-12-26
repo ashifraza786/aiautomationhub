@@ -28,18 +28,49 @@ import {
   MessageCircleQuestion,
   type LucideIcon,
 } from "lucide-react";
+import { serviceAssets, solutionAssets } from "@/data/iconAssets";
 
-type Item = [LucideIcon, string, string, string?];
+type Item = [
+  icon: LucideIcon,
+  label: string,
+  description: string,
+  url?: string,
+  image?: string,
+];
 type Group = {
   title: string;
   intro: string;
   items: Item[];
   action?: [string, string];
 };
-const ai = "/solutions/ai-automation",
-  erp = "/solutions/erp-business-systems",
-  software = "/solutions/custom-software",
-  web = "/solutions/websites-digital-solutions";
+
+// ==========================================
+// CORE SERVICE ROUTES
+// ==========================================
+
+const ai = "/solutions/ai-automation";
+const erp = "/solutions/erp-business-systems";
+const software = "/solutions/custom-software";
+const web = "/solutions/websites-digital-solutions";
+
+// ==========================================
+// CONSOLIDATED BUSINESS SOLUTION ROUTES
+// ==========================================
+
+const solutions = "/solutions";
+
+const solutionLinks = {
+  reception: `${solutions}#solution-reception`,
+  payments: `${solutions}#solution-payments`,
+  access: `${solutions}#solution-access`,
+  energy: `${solutions}#solution-energy`,
+  inventory: `${solutions}#solution-inventory`,
+};
+
+// ==========================================
+// INDUSTRIES
+// ==========================================
+
 export const industries = [
   {
     id: "retail",
@@ -98,6 +129,13 @@ export const industries = [
     service: "Custom software",
   },
 ] as const;
+
+// ==========================================
+// FUTURE PRODUCT ROADMAP
+// Preserved for homepage and future launch.
+// Not included in public navigation.
+// ==========================================
+
 export const productIdeas = [
   {
     id: "revenue",
@@ -150,7 +188,14 @@ export const productIdeas = [
     features: ["Meter readings", "Idle limits", "Service tickets"],
   },
 ] as const;
+
+// ==========================================
+// PUBLIC NAVIGATION
+// ==========================================
+
 export const groups: Group[] = [
+  // 01 — SERVICES
+
   {
     title: "Services",
     intro: "Choose what you need built, or tell us where work slows down.",
@@ -161,103 +206,107 @@ export const groups: Group[] = [
         "AI automation & agents",
         "Voice, chat and workflow automation",
         ai,
+        serviceAssets.ai,
       ],
       [
         PanelsTopLeft,
         "Web & app development",
         "Websites, stores and customer portals",
         web,
+        serviceAssets.websites,
       ],
       [
         Blocks,
         "Custom software",
         "Internal tools and tailored applications",
         software,
+        serviceAssets.software,
       ],
       [
         Database,
         "ERP & CRM development",
         "Sales, inventory and operations",
         erp,
+        serviceAssets.erp,
       ],
       [
         Radio,
         "AI & IoT integration",
         "Sensors and connected equipment",
         "/services/ai-iot",
+        serviceAssets.iot,
       ],
       [
         ChartColumn,
         "Data analytics & BI",
         "Reporting and business dashboards",
         "/services/analytics",
+        serviceAssets.analytics,
       ],
       [
         Compass,
         "Technology consulting",
         "Review your current process",
         "/services/consulting",
+        serviceAssets.consulting,
       ],
     ],
   },
+
+  // 02 — BUSINESS SOLUTIONS
+
   {
     title: "Solutions",
     intro:
-      "Five business problems, with examples of how a custom solution could work.",
-    action: ["Discuss a solution", "/start-project"],
+      "Explore practical solutions to everyday business challenges, from missed enquiries to operational inefficiencies.",
+    action: ["Explore all solutions", solutions],
     items: [
       [
         PhoneCall,
         "AI revenue recovery & receptionist",
         "Follow up on missed calls and offer appointment slots.",
-        "/solutions/reception",
+        solutionLinks.reception,
+        solutionAssets.reception,
       ],
       [
         Receipt,
         "Smart payment recovery",
         "Check balances before sending invoice reminders.",
-        "/solutions/payments",
+        solutionLinks.payments,
+        solutionAssets.payments,
       ],
       [
         Camera,
         "Smart business monitoring",
         "Alert authorised staff to after-hours access.",
-        "/solutions/access",
+        solutionLinks.access,
+        solutionAssets.access,
       ],
       [
         Zap,
         "Energy & equipment monitoring",
         "Flag unusual power use for maintenance.",
-        "/solutions/energy",
+        solutionLinks.energy,
+        solutionAssets.energy,
       ],
       [
         Boxes,
         "Inventory & profit protection",
         "Spot expiring stock and review reorder quantities.",
-        "/solutions/inventory",
+        solutionLinks.inventory,
+        solutionAssets.inventory,
       ],
       [
         Workflow,
         "Custom business automation",
         "Tell us about a different workflow.",
         "/start-project",
+        solutionAssets.custom,
       ],
     ],
   },
-  {
-    title: "Products",
-    intro:
-      "Our proposed software roadmap. These concepts are not available for subscription yet.",
-    action: ["Share a requirement", "/start-project"],
-    items: productIdeas.map(
-      ({ icon, title, summary, id }, i): Item => [
-        icon,
-        "0" + (i + 1) + "   " + title,
-        summary,
-        "/#product-" + id,
-      ],
-    ),
-  },
+
+  // 03 — INDUSTRIES
   {
     title: "Industries",
     intro:
@@ -272,9 +321,12 @@ export const groups: Group[] = [
       ],
     ),
   },
+
+  // 04 — OUR WORK
   {
     title: "Our Work",
-    intro: "Explore projects and clearly labelled concept studies.",
+    intro:
+      "Explore our projects, software prototypes and research initiatives.",
     action: ["Full portfolio", "/work"],
     items: [
       [
@@ -303,6 +355,8 @@ export const groups: Group[] = [
       ],
     ],
   },
+
+  // 05 — COMPANY
   {
     title: "Company",
     intro: "Meet AI Automation Hub and discover how we approach a project.",
@@ -312,6 +366,8 @@ export const groups: Group[] = [
       [Route, "Our process", "From discovery to delivery", "/process"],
     ],
   },
+
+  // 06 — RESOURCES
   {
     title: "Resources",
     intro: "Useful starting points for planning your next project.",
@@ -320,8 +376,8 @@ export const groups: Group[] = [
       [
         BookOpen,
         "Workflow examples",
-        "Explore our solution areas",
-        "/solutions",
+        "Explore our business solution areas",
+        solutions,
       ],
       [
         MessageCircleQuestion,
