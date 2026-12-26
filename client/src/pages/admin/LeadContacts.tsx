@@ -2,7 +2,7 @@ import {
   channels,
   newPerson,
   type LeadPerson,
-} from "../../../../shared/LeadContacts";
+} from "../../../../shared/LeadContacts.ts";
 const input =
   "mt-1 block w-full rounded-lg border bg-background p-3 text-foreground";
 const button = "rounded-lg border px-3 py-2 text-sm disabled:opacity-50";

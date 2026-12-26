@@ -3,7 +3,7 @@ import LeadTimeline from "./LeadTimeline";
 import LeadQualification from "./LeadQualification";
 export { priority } from "./LeadQualification";
 import ClientAccount from "./ClientAccount";
-import ProposalBuilder from "./ProposalBuilder";
+import ProposalBuilder from "./Proposalbuilder";
 import DiscoveryMeetings from "./DiscoveryMeetings";
 import LeadResearch from "./LeadResearch";
 import { useState } from "react";
