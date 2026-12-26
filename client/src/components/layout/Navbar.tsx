@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
+
 import {
   ChevronDown,
   ArrowUpRight,
@@ -7,9 +8,11 @@ import {
   Menu,
   X,
   type LucideIcon,
-  Phone,
-  Mail,
 } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { contactAssets } from "@/data/iconAssets";
+
 import logo from "../../assets/logo-aiautomationhub.webp";
 import { groups } from "./navigation";
 import "./navigation.css";
@@ -113,11 +116,21 @@ export default function Navbar() {
       <div className="hub-strip">
         <div>
           <a href="tel:+919262838454">
-            <Phone />
+            <ServiceImage
+              src={contactAssets.phone}
+              size={15}
+              className="hub-contact-phone"
+              loading="eager"
+            />
             +91 9262838454
           </a>
           <a href="mailto:helloaiautomationhub@gmail.com">
-            <Mail />
+            <ServiceImage
+              src={contactAssets.email}
+              size={16}
+              className="hub-contact-email"
+              loading="eager"
+            />
             helloaiautomationhub@gmail.com
           </a>
           <a href="/work">Our work</a>
@@ -126,6 +139,7 @@ export default function Navbar() {
           </a>
         </div>
       </div>
+
       <div className="hub-bar">
         <a className="hub-brand" href="/" aria-label="AI Automation Hub home">
           <img src={logo} alt="" />

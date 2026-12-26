@@ -1,3 +1,4 @@
+import EnquiryActivity from "./EnquiryActivity";
 import { useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -78,6 +79,7 @@ export default function Notifications({
         </button>
         <button onClick={logout}>Sign out</button>
       </header>
+      <EnquiryActivity />
       {logoutFailed && <p role="alert">Sign-out failed. Try again.</p>}
       {q.isError ? (
         <p role="alert">Unable to confirm current records. Refresh to retry.</p>

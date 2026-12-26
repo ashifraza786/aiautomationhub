@@ -1,7 +1,9 @@
+import LeadIntelligence from "./admin/LeadIntelligence";
+import { ScanSearch } from "lucide-react";
 import WebsiteInbox from "./admin/WebsiteInbox";
 import { Inbox } from "lucide-react";
-import Recovery from "./admin/Reccovery";
-import SecurityHistory from "./admin/securityHistory";
+import Recovery from "./admin/Recovery";
+import SecurityHistory from "./admin/SecurityHistory";
 import Devices from "./admin/Devices";
 import { allows, type Area } from "../../../shared/access";
 import { TeamPanel, Summary, ClientList } from "./admin/TeamPanel";
@@ -41,6 +43,7 @@ import "./crm.css";
 export default function LeadsDashboard() {
   const [path, navigate] = useLocation();
   const profile = /^\/admin\/leads\/(new|[1-9][0-9]{0,9})\/?$/i.exec(path);
+  const intelligence = /^\/admin\/intelligence\/?$/i.test(path);
   const enquiries = /^\/admin\/enquiries\/?$/i.test(path);
   const notifications = /notifications\/?$/i.test(path);
   const finance = /finance\/?$/i.test(path);
@@ -187,6 +190,15 @@ export default function LeadsDashboard() {
             )}
             {allows(role, "CRM") && (
               <Link
+                href="/admin/intelligence"
+                aria-current={intelligence ? "page" : undefined}
+                className="flex items-center gap-2 rounded-xl p-3 hover:bg-white/10 aria-[current=page]:bg-white/20"
+              >
+                <ScanSearch size={17} /> Lead intelligence
+              </Link>
+            )}
+            {allows(role, "CRM") && (
+              <Link
                 href="/admin/enquiries"
                 aria-current={enquiries ? "page" : undefined}
                 className="flex items-center gap-2 rounded-xl p-3 hover:bg-white/10 aria-[current=page]:bg-white/20"
@@ -199,6 +211,7 @@ export default function LeadsDashboard() {
                 href="/admin/leads"
                 onClick={() => setFilter("all")}
                 aria-current={
+                  !intelligence &&
                   !enquiries &&
                   !notifications &&
                   !finance &&
@@ -288,6 +301,8 @@ export default function LeadsDashboard() {
             <h1 className="text-2xl font-bold">{role} workspace</h1>
             <p>Choose an available module from the menu.</p>
           </main>
+        ) : intelligence ? (
+          <LeadIntelligence />
         ) : enquiries ? (
           <WebsiteInbox stages={stages} />
         ) : notifications ? (

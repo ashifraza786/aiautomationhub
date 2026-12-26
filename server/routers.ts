@@ -1,3 +1,8 @@
+import { leadIntelligence, intelligenceFilter } from "./leadIntelligence.js";
+import * as activityFeed from "./enquiryActivity.js";
+import * as owners from "./ownership.js";
+import * as protection from "./enquiryProtection.js";
+import * as duplicates from "./enquiryReview.js";
 import { channels, cleanAttribution } from "../shared/attribution.js";
 import { websiteInbox } from "./websiteInbox.js";
 import * as audit from "./securityEvents.js";
@@ -332,12 +337,14 @@ export const appRouter = router({
   contact: router({
     // ── Public: Submit contact form ──────────────────────────────────────────
     submitForm: publicProcedure
-      .use(({ ctx, next }) => {
+      .use(async ({ ctx, next }) => {
         guard(ctx.req, "contact");
+        await protection.limitEnquiries(ctx.req.ip);
         return next();
       })
       .input(
         z.object({
+          websiteCheck: z.string().max(255).optional(),
           attribution: z.unknown().optional(),
           source: z.enum(["contact", "consultation"]).default("contact"),
           fullName: z.string().trim().max(255).min(1, "Full name is required"),
@@ -358,7 +365,10 @@ export const appRouter = router({
       )
       .mutation(async ({ input }) => {
         try {
+          const reason = protection.flag(input);
           await saveContactSubmission({
+            moderation: reason ? "review" : "inbox",
+            moderationReason: reason,
             attribution: cleanAttribution(input.attribution),
             source: input.source,
             fullName: input.fullName,
@@ -368,15 +378,18 @@ export const appRouter = router({
             requirements: input.requirements,
           });
 
-          await notifyOwner({
-            recipient: input.email,
-            source: input.source,
-            title:
-              input.source === "consultation"
-                ? "New consultation request"
-                : "New contact enquiry",
-            content: `New inquiry from ${input.fullName}\n\nEmail: ${input.email}\nPhone: ${input.phone}\nCompany: ${input.company || "Not provided"}\n\nRequirements:\n${input.requirements}`,
-          }).catch(() => console.warn("Lead saved. Notification unavailable."));
+          if (!reason)
+            await notifyOwner({
+              recipient: input.email,
+              source: input.source,
+              title:
+                input.source === "consultation"
+                  ? "New consultation request"
+                  : "New contact enquiry",
+              content: `New inquiry from ${input.fullName}\n\nEmail: ${input.email}\nPhone: ${input.phone}\nCompany: ${input.company || "Not provided"}\n\nRequirements:\n${input.requirements}`,
+            }).catch(() =>
+              console.warn("Lead saved. Notification unavailable."),
+            );
 
           return { success: true, message: "Form submitted successfully" };
         } catch (error) {
@@ -386,9 +399,39 @@ export const appRouter = router({
       }),
 
     // ── Admin: Get all leads with pagination ─────────────────────────────────
+    enquiryMatches: permit("CRM")
+      .input(duplicates.historyInput)
+      .query(({ input }) => duplicates.matches(input)),
+    reviewEnquiry: permit("CRM", "Edit")
+      .input(duplicates.reviewInput)
+      .mutation(({ input }) => duplicates.decide(input)),
+    moderateEnquiry: permit("CRM", "Edit")
+      .input(protection.moderationInput)
+      .mutation(({ input }) => protection.moderate(input)),
+    enquiryActivity: permit("CRM")
+      .input(activityFeed.filters)
+      .query(({ ctx, input }) => activityFeed.feed(ctx.user, input)),
+    readEnquiryEvent: permit("CRM")
+      .input(activityFeed.decision)
+      .mutation(({ ctx, input }) => activityFeed.mark(ctx.user, input)),
+    leadIntelligence: permit("CRM")
+      .input(intelligenceFilter)
+      .query(({ input }) => leadIntelligence(input)),
+    enquiryOwners: permit("CRM").query(() => owners.directory()),
+    assignEnquiry: permit("CRM", "Edit")
+      .input(owners.change)
+      .mutation(({ ctx, input }) => owners.assign(input, ctx.user)),
+    ownershipHistory: permit("CRM")
+      .input(researchId)
+      .query(({ input }) => owners.history(input)),
     websiteInbox: permit("CRM")
       .input(
         z.object({
+          owner: owners.filter.optional(),
+          queue: protection.queue.default("inbox"),
+          review: z
+            .enum(["pending", "separate", "linked", "unique"])
+            .optional(),
           channel: z.enum(channels).optional(),
           source: z.enum(["all", "contact", "consultation"]),
           status: z.union([stage, z.literal("all")]),

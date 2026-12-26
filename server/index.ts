@@ -47,6 +47,7 @@ app.get(
     "/admin/clients",
     "/admin/dashboard",
     "/admin/enquiries",
+    "/admin/intelligence",
     "/admin/leads",
     "/admin/follow-ups",
     "/admin/leads/:id",

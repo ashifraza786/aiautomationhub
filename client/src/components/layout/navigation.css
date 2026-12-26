@@ -276,3 +276,35 @@
   object-position: center;
   vertical-align: middle;
 }
+/* ========================================
+   IMAGE-BASED NAVIGATION ICONS
+======================================== */
+
+.hub-items .hub-item-image {
+  display: block;
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+  vertical-align: middle;
+}
+
+/* Top contact strip */
+
+.hub-strip .hub-contact-phone,
+.hub-strip .hub-contact-email {
+  display: inline-block;
+  flex-shrink: 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.hub-strip .hub-contact-phone {
+  filter: brightness(0) invert(1);
+}
+
+.hub-strip .hub-contact-email {
+  filter: none;
+}

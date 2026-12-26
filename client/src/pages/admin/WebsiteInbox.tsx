@@ -1,3 +1,5 @@
+import EnquiryActivity from "./EnquiryActivity";
+import LeadOwner from "./LeadOwner";
 import EnquiryReview, { reviewLabels, type Review } from "./EnquiryReview";
 import { channels, type Channel } from "../../../../shared/attribution";
 import { useState } from "react";
@@ -32,6 +34,14 @@ export default function WebsiteInbox({
 }) {
   const queues = { inbox: "Inbox", review: "Spam review", spam: "Spam" };
   const [queue, choose] = useState<keyof typeof queues>("inbox");
+  const [owner, setOwner] = useState<"assigned" | "unassigned" | number>();
+  const directory = trpc.contact.enquiryOwners.useQuery(undefined, {
+    enabled: queue === "inbox",
+    gcTime: 0,
+    retry: false,
+    refetchInterval: 30000,
+  });
+  const people = directory.data?.people ?? [];
   const [notice, say] = useState("");
   const utils = trpc.useUtils();
   const save = trpc.contact.moderateEnquiry.useMutation();
@@ -67,6 +77,7 @@ export default function WebsiteInbox({
   const q = trpc.contact.websiteInbox.useQuery(
     {
       queue,
+      owner,
       review,
       channel,
       source,
@@ -89,6 +100,7 @@ export default function WebsiteInbox({
           {q.isFetching ? "Refreshing…" : "Refresh latest"}
         </button>
       </header>
+      <EnquiryActivity />
       <nav aria-label="Moderation queue" className="flex flex-wrap gap-2">
         {(Object.keys(queues) as (keyof typeof queues)[]).map((k) => (
           <button
@@ -97,6 +109,7 @@ export default function WebsiteInbox({
             aria-pressed={queue === k}
             onClick={() => {
               choose(k);
+              setOwner(undefined);
               setReview(undefined);
               setPages([]);
               setStatus("all");
@@ -107,6 +120,47 @@ export default function WebsiteInbox({
           </button>
         ))}
       </nav>
+      {queue === "inbox" && (
+        <section className="space-y-2">
+          <label className="block">
+            Lead ownership{" "}
+            <select
+              className={field + " max-w-full"}
+              value={owner ?? ""}
+              onChange={(e) => {
+                const value = e.target.value;
+                setOwner(
+                  value === "assigned" || value === "unassigned"
+                    ? value
+                    : Number(value) || undefined,
+                );
+                setPages([]);
+              }}
+            >
+              <option value="">All owners</option>
+              <option value="assigned">Assigned</option>
+              <option value="unassigned">Unassigned</option>
+              {people.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} #{p.id} · {p.role} · {p.total} inbox
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-sm">
+            Owner totals include all website inbox enquiries across statuses.
+          </p>
+          {directory.isError ? (
+            <button onClick={() => directory.refetch()}>
+              Team unavailable · Retry
+            </button>
+          ) : directory.data && !directory.data.enabled ? (
+            <p>Team access is off. New assignments are paused.</p>
+          ) : directory.data && !people.length ? (
+            <p>No eligible accounts. Check Roles &amp; permissions.</p>
+          ) : null}
+        </section>
+      )}
       {notice && <p role="status">{notice}</p>}
       <p>
         Contact and consultation requests · Newest submissions first · India
@@ -203,6 +257,7 @@ export default function WebsiteInbox({
             setSearch("");
             setSource("all");
             setChannel(undefined);
+            setOwner(undefined);
             setReview(undefined);
           }}
         >
@@ -266,6 +321,7 @@ export default function WebsiteInbox({
               {r.preview}
               {r.preview.length >= 240 ? "…" : ""}
             </p>
+            <EnquiryActivity leadId={r.id} />
             {r.moderationReason && (
               <p className="rounded-lg bg-amber-100 p-3 text-amber-950">
                 {r.moderationReason}
@@ -295,6 +351,7 @@ export default function WebsiteInbox({
             )}
             {r.moderation === "inbox" && (
               <>
+                <LeadOwner row={r} people={people} />
                 <EnquiryReview row={r} />
                 <Link
                   href={"/admin/leads/" + r.id}

@@ -405,3 +405,49 @@ export const enquiryLimits = pgTable(
   },
   (t) => [index("enquiry_limit_age").on(t.started)],
 );
+
+export const ownership = pgTable(
+  "enquiry_ownership",
+  {
+    id: integer("id").generatedAlwaysAsIdentity().primaryKey(),
+    leadId: integer("lead_id")
+      .notNull()
+      .references(() => contactSubmissions.id),
+    version: integer("version").notNull(),
+    ownerId: integer("owner_id"),
+    ownerName: text("owner_name"),
+    changedBy: text("changed_by").notNull(),
+    note: text("note").notNull(),
+    changedAt: timestamp("changed_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [uniqueIndex("ownership_version").on(t.leadId, t.version)],
+);
+export const enquiryEvents = pgTable(
+  "enquiry_events",
+  {
+    id: integer("id").generatedAlwaysAsIdentity().primaryKey(),
+    leadId: integer("lead_id")
+      .notNull()
+      .references(() => contactSubmissions.id),
+    kind: text("kind").notNull(),
+    title: text("title").notNull(),
+    ownerId: integer("owner_id"),
+    happenedAt: timestamp("happened_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("enquiry_event_lead").on(t.leadId, t.id)],
+);
+export const enquiryReads = pgTable(
+  "enquiry_reads",
+  {
+    reader: text("reader").notNull(),
+    eventId: integer("event_id")
+      .notNull()
+      .references(() => enquiryEvents.id, { onDelete: "cascade" }),
+    readAt: timestamp("read_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("enquiry_read_once").on(t.reader, t.eventId)],
+);
