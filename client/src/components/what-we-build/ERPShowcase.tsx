@@ -1,44 +1,39 @@
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Building2,
-  Check,
-  CircleDollarSign,
-  Package,
-  ShoppingCart,
-  Users,
-} from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, appAssets } from "@/data/iconAssets";
 
 const departments = [
   {
     id: "sales",
     label: "Sales",
-    icon: ShoppingCart,
+    image: serviceAssets.billing,
     detail: "Order recorded",
   },
   {
     id: "inventory",
     label: "Inventory",
-    icon: Package,
+    image: serviceAssets.inventory,
     detail: "Stock reserved",
   },
   {
     id: "billing",
     label: "Billing",
-    icon: CircleDollarSign,
+    image: serviceAssets.billing,
     detail: "Invoice generated",
   },
   {
     id: "hr",
     label: "HR",
-    icon: Users,
+    image: serviceAssets.crm,
     detail: "Team visibility",
   },
   {
     id: "reports",
     label: "Reports",
-    icon: BarChart3,
+    image: appAssets.reports,
     detail: "Data updated",
   },
 ];
@@ -89,7 +84,7 @@ export default function ERPShowcase() {
         <div className="flex items-center justify-between border-b border-border/70 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet/25 bg-violet/10 text-violet">
-              <Building2 className="h-4 w-4" />
+              <ServiceImage src={serviceAssets.erp} alt="" size={16} />
             </div>
 
             <div>
@@ -151,8 +146,6 @@ export default function ERPShowcase() {
           {/* Departments */}
           <div className="grid grid-cols-5 gap-2">
             {departments.map((department, index) => {
-              const Icon = department.icon;
-
               const isActive = index === activeStep;
               const isComplete = index < activeStep;
 
@@ -214,9 +207,8 @@ export default function ERPShowcase() {
                             : "border-border bg-elevated text-muted-foreground",
                       ].join(" ")}
                     >
-                      <Icon className="h-3.5 w-3.5" />
+                      <ServiceImage src={department.image} alt="" size={14} />
                     </motion.div>
-
                     <p className="relative z-10 mt-2 truncate text-center text-[9px] font-semibold text-foreground">
                       {department.label}
                     </p>
@@ -415,3 +407,4 @@ function StatusItem({ label, active }: { label: string; active: boolean }) {
     </motion.div>
   );
 }
+

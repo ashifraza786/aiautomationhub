@@ -1,16 +1,12 @@
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Boxes,
-  BrainCircuit,
-  Database,
-  FileSearch,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets } from "@/data/iconAssets";
 
 const capabilityGroups = [
   {
-    icon: BrainCircuit,
+    image: serviceAssets.ai,
     number: "01",
     title: "Intelligent Solutions",
     description:
@@ -22,7 +18,7 @@ const capabilityGroups = [
     ],
   },
   {
-    icon: Workflow,
+    image: serviceAssets.workflow,
     number: "02",
     title: "Automation & Workflows",
     description:
@@ -34,7 +30,7 @@ const capabilityGroups = [
     ],
   },
   {
-    icon: Database,
+    image: serviceAssets.erp,
     number: "03",
     title: "Business Systems",
     description:
@@ -46,7 +42,7 @@ const capabilityGroups = [
     ],
   },
   {
-    icon: FileSearch,
+    image: serviceAssets.analytics,
     number: "04",
     title: "Data & Information",
     description:
@@ -116,7 +112,7 @@ export default function TechnologyCapabilities() {
           <div className="technology-system-header">
             <div className="technology-system-title">
               <div className="technology-system-icon">
-                <Boxes className="h-5 w-5" />
+                <ServiceImage src={serviceAssets.software} alt="" size={20} />
               </div>
 
               <div>
@@ -135,7 +131,7 @@ export default function TechnologyCapabilities() {
             <div className="technology-system-center">
               <div className="technology-center-ring">
                 <div className="technology-center-core">
-                  <BrainCircuit className="h-6 w-6" />
+                  <ServiceImage src={serviceAssets.ai} alt="" size={24} />
                 </div>
               </div>
 
@@ -152,8 +148,6 @@ export default function TechnologyCapabilities() {
 
             <div className="technology-capability-grid">
               {capabilityGroups.map((group, index) => {
-                const Icon = group.icon;
-
                 return (
                   <motion.article
                     key={group.number}
@@ -170,7 +164,7 @@ export default function TechnologyCapabilities() {
                       <span>{group.number}</span>
 
                       <div className="technology-capability-icon">
-                        <Icon className="h-4 w-4" />
+                        <ServiceImage src={group.image} alt="" size={16} />
                       </div>
                     </div>
 

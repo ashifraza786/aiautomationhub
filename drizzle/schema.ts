@@ -121,6 +121,14 @@ export const leadChanges = pgTable(
 );
 
 export const leadResearch = pgTable("lead_research", {
+  contacts:
+    jsonb("lead_contacts").$type<
+      import("../shared/leadContacts.js").LeadPerson[]
+    >(),
+  companyBrief:
+    jsonb("company_brief").$type<
+      import("../shared/companyBrief.js").CompanyBrief
+    >(),
   leadId: integer("lead_id")
     .primaryKey()
     .references(() => contactSubmissions.id, { onDelete: "cascade" }),

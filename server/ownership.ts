@@ -55,7 +55,7 @@ export async function assign(
     await connection()
   ).execute(sql`
 with eligible as (${eligible()}), target as (
-select id from contact_submissions where id=${input.leadId} and source in ('contact','consultation') and moderation='inbox' for update),
+select id from contact_submissions where id=${input.leadId} and moderation='inbox' for update),
 latest as (select version,owner_id from enquiry_ownership where lead_id=${input.leadId} order by version desc limit 1)
 insert into enquiry_ownership(lead_id,version,owner_id,owner_name,changed_by,note)
 select t.id,${input.version + 1},e.id,e.name,${editor},${input.note} from target t
@@ -66,7 +66,7 @@ on conflict(lead_id,version) do nothing returning id`);
   if (!result.rows.length)
     throw new TRPCError({
       code: "CONFLICT",
-      message: "Refresh the enquiry and verify the owner.",
+      message: "Refresh the lead and verify the owner.",
     });
   return { success: true };
 }

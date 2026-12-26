@@ -1,24 +1,11 @@
 import "./process.css";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Search,
-  Route,
-  Code2,
-  Activity,
-  ArrowRight,
-  Check,
-  Workflow,
-  Database,
-  GitBranch,
-  ShieldCheck,
-  Gauge,
-  Plug,
-  ClipboardCheck,
-  Sparkles,
-  ArrowLeft,
-  Layers3,
-} from "lucide-react";
+
+import { ArrowRight, ArrowLeft, Check } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { processAssets } from "@/data/iconAssets";
 
 const C = {
   ivory: "#FAF6EF",
@@ -45,24 +32,24 @@ const phases = [
     outcome:
       "Documented requirements, business priorities and agreed success criteria.",
 
-    icon: Search,
+    image: processAssets.discover,
 
     visualTitle: "Understand your business",
     visualDescription: "Business discovery workshop",
 
     nodes: [
       {
-        icon: ClipboardCheck,
+        image: processAssets.requirements,
         title: "Business requirements",
         subtitle: "Understand your needs",
       },
       {
-        icon: GitBranch,
+        image: processAssets.challenges,
         title: "Operational challenges",
         subtitle: "Identify bottlenecks",
       },
       {
-        icon: Sparkles,
+        image: processAssets.opportunities,
         title: "Business opportunities",
         subtitle: "Prioritize improvements",
       },
@@ -89,24 +76,24 @@ const phases = [
     outcome:
       "An approved solution blueprint, implementation scope and project roadmap.",
 
-    icon: Route,
+    image: processAssets.design,
 
     visualTitle: "Design connected systems",
     visualDescription: "Technical solution blueprint",
 
     nodes: [
       {
-        icon: Database,
+        image: processAssets.database,
         title: "Data architecture",
         subtitle: "Information structure",
       },
       {
-        icon: Workflow,
+        image: processAssets.workflow,
         title: "Business workflows",
         subtitle: "Process and approval logic",
       },
       {
-        icon: Layers3,
+        image: processAssets.architecture,
         title: "System architecture",
         subtitle: "Connected components",
       },
@@ -133,24 +120,24 @@ const phases = [
     outcome:
       "A tested solution, agreed launch checklist and handover documentation.",
 
-    icon: Code2,
+    image: processAssets.deploy,
 
     visualTitle: "Build, integrate and validate",
     visualDescription: "Development and release lifecycle",
 
     nodes: [
       {
-        icon: Code2,
+        image: processAssets.development,
         title: "Development",
         subtitle: "Build the solution",
       },
       {
-        icon: Plug,
+        image: processAssets.integration,
         title: "Integration",
         subtitle: "Connect business systems",
       },
       {
-        icon: ShieldCheck,
+        image: processAssets.quality,
         title: "Quality assurance",
         subtitle: "Test before launch",
       },
@@ -177,24 +164,24 @@ const phases = [
     outcome:
       "A performance review and prioritized improvement roadmap within the agreed scope.",
 
-    icon: Activity,
+    image: processAssets.optimize,
 
     visualTitle: "Measure and improve",
     visualDescription: "Continuous improvement cycle",
 
     nodes: [
       {
-        icon: Gauge,
+        image: processAssets.performance,
         title: "Performance review",
         subtitle: "Evaluate results",
       },
       {
-        icon: Search,
+        image: processAssets.improvements,
         title: "Identify improvements",
         subtitle: "Review feedback",
       },
       {
-        icon: Route,
+        image: processAssets.roadmap,
         title: "Future roadmap",
         subtitle: "Prioritize enhancements",
       },
@@ -236,7 +223,7 @@ export default function HowWeWork() {
           </a>
         </div>
         <nav aria-label="How we work phases">
-          {phases.map(({ id, title, number, icon: Icon }, i) => (
+          {phases.map(({ id, title, number, image }, i) => (
             <button
               key={id}
               type="button"
@@ -244,7 +231,7 @@ export default function HowWeWork() {
               aria-pressed={index === i}
               onClick={() => setIndex(i)}
             >
-              <Icon size={19} aria-hidden="true" />
+              <ServiceImage src={image} alt="" size={19} />
               <span>{number}</span>
               {title}
             </button>
@@ -315,7 +302,7 @@ export default function HowWeWork() {
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
                     style={{ backgroundColor: C.sage, color: C.green }}
                   >
-                    <Layers3 className="h-4 w-4" aria-hidden="true" />
+                    <ServiceImage src={activePhase.image} alt="" size={16} />
                   </div>
                   <div className="min-w-0">
                     <p
@@ -342,7 +329,6 @@ export default function HowWeWork() {
 
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {activePhase.nodes.map((node, index) => {
-                    const NodeIcon = node.icon;
                     const highlighted = index === 1;
 
                     return (
@@ -373,7 +359,7 @@ export default function HowWeWork() {
                               color: C.green,
                             }}
                           >
-                            <NodeIcon className="h-4 w-4" aria-hidden="true" />
+                            <ServiceImage src={node.image} alt="" size={16} />
                           </span>
                           <p
                             className="text-[11px] font-semibold"

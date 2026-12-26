@@ -2,6 +2,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 
+import ServiceImage from "@/components/shared/ServiceImage";
+import { contactAssets } from "@/data/iconAssets";
+
 import brandLogo from "../../assets/logo-aiautomationhub.webp";
 /* ========================================
    CONTACT CONFIGURATION
@@ -19,13 +22,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/aiautomationhub_03";
    LOCAL BRAND ASSETS
 ======================================== */
 
-const FOOTER_ICONS = {
-  phone: "/images/brands/phone-call.svg",
-  email: "/images/brands/gmail.svg",
-  whatsapp: "/images/brands/whatsapp-icon.svg",
-  location: "/images/brands/location.svg",
-  instagram: "/images/brands/instagram-2016-5.svg",
-} as const;
+const FOOTER_ICONS = contactAssets;
 /* ========================================
    FOOTER NAVIGATION CONFIGURATION
 ======================================== */
@@ -135,18 +132,12 @@ function FooterIcon({ src, compact = false }: FooterIconProps) {
         ${compact ? "h-8 w-8" : "h-10 w-10"}
       `}
     >
-      <img
+      <ServiceImage
         src={src}
         alt=""
-        width={compact ? 22 : 26}
-        height={compact ? 22 : 26}
-        className={`
-          block object-contain object-center
-          ${compact ? "h-[22px] w-[22px]" : "h-[26px] w-[26px]"}
-        `}
+        size={compact ? 22 : 26}
+        className="block object-contain object-center"
         loading="lazy"
-        decoding="async"
-        draggable={false}
       />
     </span>
   );

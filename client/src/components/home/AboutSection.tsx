@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { contactAssets } from "@/data/iconAssets";
 import "./company.css";
 
 /* ========================================
@@ -11,9 +13,10 @@ export const profile = {
   role: "Founder",
   photo: "/images/founder.jpg",
 
-  instagram: "https://www.instagram.com/aiautomationhub_03",
-  linkedin: "https://www.linkedin.com/company/YOUR-COMPANY-SLUG/",
+  instagram: "https://www.instagram.com/aiautomationhub_03/",
+  linkedin: "",
   youtube: "",
+
   members: [] as {
     name: string;
     role: string;
@@ -28,7 +31,7 @@ const networks = [
   {
     label: "Instagram",
     url: profile.instagram,
-    logo: "/images/brands/instagram-2016-5.svg",
+    logo: contactAssets.instagram,
   },
   {
     label: "YouTube",
@@ -38,7 +41,7 @@ const networks = [
   {
     label: "LinkedIn",
     url: profile.linkedin,
-    logo: "/images/brands/linkedin-icon.svg",
+    logo: contactAssets.linkedin,
   },
 ] as const;
 
@@ -78,20 +81,13 @@ function SocialIcon({ src }: { src: string }) {
         motion-safe:group-hover:scale-105
       "
     >
-      <img
+      <ServiceImage
         src={src}
         alt=""
-        width={24}
-        height={24}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
+        size={24}
         style={{
           display: "block",
-          width: "24px",
-          height: "24px",
           maxWidth: "24px",
-          objectFit: "contain",
           objectPosition: "center",
         }}
       />

@@ -422,3 +422,18 @@
     font-size: 22px;
   }
 }
+
+/* ========================================
+   HERO WORKFLOW SVG IMAGE
+======================================== */
+
+.wf-in .wf-event-image {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+  vertical-align: middle;
+}

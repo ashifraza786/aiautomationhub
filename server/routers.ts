@@ -1,3 +1,7 @@
+import { timelineInput, leadTimeline } from "./leadTimeline.js";
+import { batch, inspectBatch } from "./leadImport.js";
+import { leadContacts } from "../shared/leadContacts.js";
+import { companyBrief } from "../shared/companyBrief.js";
 import { leadIntelligence, intelligenceFilter } from "./leadIntelligence.js";
 import * as activityFeed from "./enquiryActivity.js";
 import * as owners from "./ownership.js";
@@ -414,6 +418,23 @@ export const appRouter = router({
     readEnquiryEvent: permit("CRM")
       .input(activityFeed.decision)
       .mutation(({ ctx, input }) => activityFeed.mark(ctx.user, input)),
+    previewCsv: permit("CRM", "Edit")
+      .input(batch)
+      .mutation(({ input }) => inspectBatch(input)),
+    importCsv: permit("CRM", "Edit")
+      .input(batch)
+      .mutation(({ input }) => inspectBatch(input, true)),
+    exportCsv: permit("CRM", "Edit")
+      .input(intelligenceFilter)
+      .mutation(async ({ input }) => {
+        const { rows } = await leadIntelligence({ ...input, page: 1 }, true);
+        if (rows.length > 1000)
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Narrow filters to 1,000 leads.",
+          });
+        return rows;
+      }),
     leadIntelligence: permit("CRM")
       .input(intelligenceFilter)
       .query(({ input }) => leadIntelligence(input)),
@@ -736,6 +757,8 @@ export const appRouter = router({
         z.object({
           leadId: researchId,
           revision: z.number().int().min(0).max(2147483646),
+          contacts: leadContacts.optional(),
+          companyBrief: companyBrief.optional(),
           website: z.union([z.literal(""), researchUrl]),
           problem: z.string().trim().max(3000),
           opportunity: z.string().trim().max(3000),
@@ -766,6 +789,24 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         if (!(await profileById(input.leadId)))
           throw new TRPCError({ code: "NOT_FOUND" });
+        const info = input.companyBrief;
+        if (info) {
+          const reviewed = info.siteState === "Reviewed";
+          if (
+            (info.siteState === "Not reviewed") !== !info.reviewedOn ||
+            info.reviewedOn > todayIST() ||
+            (reviewed && (!input.website || !info.siteNotes)) ||
+            (info.siteState === "No website found" && input.website)
+          )
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message: "Check website, observations and review date.",
+            });
+        }
+        if (input.contacts) {
+          input.decisionMaker = input.contacts[0]?.name ?? "";
+          input.decisionRole = input.contacts[0]?.role ?? "";
+        }
         const row = await saveResearch(input);
         if (!row)
           throw new TRPCError({
@@ -883,6 +924,9 @@ export const appRouter = router({
         return row;
       }),
     pipeline: permit("CRM").query(() => getPipeline()),
+    timeline: permit("CRM")
+      .input(timelineInput)
+      .query(({ input }) => leadTimeline(input)),
     history: permit("CRM")
       .input(z.number().int().positive().max(2147483647))
       .query(({ input }) => getHistory(input)),

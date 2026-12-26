@@ -1,14 +1,9 @@
 import { useState } from "react";
 
-import {
-  ArrowRight,
-  ArrowLeft,
-  PhoneCall,
-  Receipt,
-  ShieldCheck,
-  Zap,
-  Boxes,
-} from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { solutionAssets } from "@/data/iconAssets";
 
 import "./workflow.css";
 
@@ -18,35 +13,35 @@ import "./workflow.css";
 
 const examples = [
   {
-    icon: PhoneCall,
+    image: solutionAssets.reception,
     name: "AI receptionist",
     event: "Missed call",
     action: "Send a booking link",
     result: "The caller can pick a time without waiting for a callback.",
   },
   {
-    icon: Receipt,
+    image: solutionAssets.payments,
     name: "Payment recovery",
     event: "Invoice overdue",
     action: "Check the balance",
     result: "Only customers with an unpaid balance receive a reminder.",
   },
   {
-    icon: ShieldCheck,
+    image: solutionAssets.access,
     name: "Business monitoring",
     event: "After-hours entry",
     action: "Check the shift roster",
     result: "The manager gets an alert if no one is scheduled.",
   },
   {
-    icon: Zap,
+    image: solutionAssets.energy,
     name: "Energy monitoring",
     event: "Idle machine drawing power",
     action: "Compare normal usage",
     result: "Maintenance gets a ticket when excess usage persists.",
   },
   {
-    icon: Boxes,
+    image: solutionAssets.inventory,
     name: "Inventory protection",
     event: "Stock running low",
     action: "Check incoming orders",
@@ -57,7 +52,6 @@ const examples = [
 
 /* ========================================
    EXISTING ANIMATED DESK
-
    Design and animation preserved.
 ======================================== */
 
@@ -122,7 +116,6 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
 
   const item = examples[index];
-  const Icon = item.icon;
 
   const currentExample = String(index + 1).padStart(2, "0");
   const totalExamples = String(examples.length).padStart(2, "0");
@@ -137,9 +130,7 @@ export default function Hero() {
   return (
     <section className="wf" aria-labelledby="wf-title">
       <div className="wf-wrap">
-        {/* ========================================
-            BUSINESS POSITIONING
-        ======================================== */}
+        {/* BUSINESS POSITIONING */}
 
         <div className="wf-copy">
           <small>AI Automation Hub</small>
@@ -156,8 +147,6 @@ export default function Hero() {
             operations and scale efficiently.
           </p>
 
-          {/* Existing conversion actions */}
-
           <div className="wf-links">
             <a href="/start-project">
               Request a free consultation
@@ -168,9 +157,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ========================================
-            INTERACTIVE WORKFLOW EXPERIENCE
-        ======================================== */}
+        {/* INTERACTIVE WORKFLOW EXPERIENCE */}
 
         <div
           className="wf-demo"
@@ -181,7 +168,14 @@ export default function Hero() {
 
           <div className="wf-story" aria-live="polite" aria-atomic="true">
             <div className="wf-in">
-              <Icon size={19} aria-hidden="true" />
+              <ServiceImage
+                key={item.image}
+                src={item.image}
+                alt=""
+                size={19}
+                className="wf-event-image"
+                loading="eager"
+              />
 
               {item.event}
             </div>
@@ -199,9 +193,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ========================================
-              CAROUSEL NAVIGATION
-          ======================================== */}
+          {/* CAROUSEL NAVIGATION */}
 
           <div className="wf-controls">
             {[-1, 1].map((direction) => (

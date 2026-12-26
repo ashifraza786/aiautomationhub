@@ -1,9 +1,19 @@
+import LeadContacts from "./LeadContacts";
+import {
+  leadContacts,
+  restoreContacts,
+  type LeadPerson,
+} from "../../../../shared/leadContacts";
+import CompanyBriefFields from "./CompanyBriefFields";
+import { emptyBrief } from "../../../../shared/companyBrief";
 import { useState, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 
 type Evidence = { url: string; finding: string; verifiedOn: string | null };
 const blank = {
   revision: 0,
+  contacts: [] as LeadPerson[],
+  companyBrief: emptyBrief,
   website: "",
   decisionMaker: "",
   decisionRole: "",
@@ -35,7 +45,15 @@ export default function LeadResearch({
   const [local, set] = useState<typeof blank | null>(null);
   const [notice, msg] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
-  const form = local ?? q.data ?? blank;
+  const form =
+    local ??
+    (q.data
+      ? {
+          ...q.data,
+          contacts: restoreContacts(q.data),
+          companyBrief: q.data.companyBrief ?? emptyBrief,
+        }
+      : blank);
   function change(patch: Partial<typeof blank>) {
     set({ ...form, ...patch });
     msg("Unsaved changes");
@@ -44,6 +62,8 @@ export default function LeadResearch({
     retry: false,
     onSuccess(row) {
       utils.contact.research.setData(leadId, row);
+      void utils.contact.timeline.invalidate({ leadId });
+      void utils.contact.leadIntelligence.invalidate();
       set(null);
       msg("Research saved.");
     },
@@ -88,7 +108,31 @@ export default function LeadResearch({
           draft,
           evidence,
         } = local;
+        const checked = leadContacts.safeParse(local.contacts);
+        if (!checked.success) {
+          const issue = checked.error.issues[0]!;
+          msg(
+            (typeof issue.path[0] === "number"
+              ? "Contact " + (issue.path[0] + 1) + " · "
+              : "") + issue.message,
+          );
+          return;
+        }
+        const info = local.companyBrief;
+        if (
+          info.siteState === "Reviewed" &&
+          (!website.trim() || !info.siteNotes.trim())
+        ) {
+          msg("Add a website URL and review observations.");
+          return;
+        }
+        if (info.siteState === "No website found" && website.trim()) {
+          msg("Clear the URL or change the website review status.");
+          return;
+        }
         save.mutate({
+          contacts: checked.data,
+          companyBrief: info,
           leadId,
           revision,
           website: website.trim(),
@@ -119,12 +163,28 @@ export default function LeadResearch({
           Save research separately from the contact profile. Leave unknown
           fields blank.
         </p>
+        <LeadContacts
+          people={form.contacts}
+          update={(contacts) =>
+            change({
+              contacts,
+              decisionMaker: contacts[0]?.name ?? "",
+              decisionRole: contacts[0]?.role ?? "",
+            })
+          }
+        />
+        <CompanyBriefFields
+          company={company}
+          today={today}
+          value={form.companyBrief}
+          patch={(p) =>
+            change({ companyBrief: { ...form.companyBrief, ...p } })
+          }
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           {(
             [
               ["website", "Company website", 2000],
-              ["decisionMaker", "Decision-maker name", 200],
-              ["decisionRole", "Decision-maker role", 200],
               ["service", "Recommended services", 500],
             ] as const
           ).map(([k, title, max]) => (
@@ -135,7 +195,21 @@ export default function LeadResearch({
                 type={k === "website" ? "url" : "text"}
                 maxLength={max}
                 value={form[k]}
-                onChange={(e) => change({ [k]: e.target.value })}
+                onChange={(e) =>
+                  k === "website"
+                    ? change({
+                        website: e.target.value,
+                        companyBrief: {
+                          ...form.companyBrief,
+                          siteState:
+                            form.companyBrief.siteState === "No website found"
+                              ? "Not reviewed"
+                              : form.companyBrief.siteState,
+                          reviewedOn: "",
+                        },
+                      })
+                    : change({ [k]: e.target.value })
+                }
               />
             </label>
           ))}
@@ -234,6 +308,11 @@ export default function LeadResearch({
         </button>
         <label>
           Outreach draft
+          {form.contacts[0]?.channel === "Do not contact" && (
+            <span className="block text-red-600">
+              Template and copy disabled for this primary contact.
+            </span>
+          )}
           <textarea
             ref={box}
             className={field}
@@ -248,7 +327,11 @@ export default function LeadResearch({
           <button
             type="button"
             className={btn}
-            disabled={!!form.draft.trim() || !form.opportunity.trim()}
+            disabled={
+              form.contacts[0]?.channel === "Do not contact" ||
+              !!form.draft.trim() ||
+              !form.opportunity.trim()
+            }
             onClick={() =>
               change({
                 draft: [
@@ -272,7 +355,10 @@ export default function LeadResearch({
           <button
             className={btn}
             type="button"
-            disabled={!form.draft.trim()}
+            disabled={
+              form.contacts[0]?.channel === "Do not contact" ||
+              !form.draft.trim()
+            }
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(form.draft);

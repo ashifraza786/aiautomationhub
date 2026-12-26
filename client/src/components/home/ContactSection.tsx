@@ -4,6 +4,9 @@ import { trpc } from "@/lib/trpc";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 
+import ServiceImage from "@/components/shared/ServiceImage";
+import { contactAssets } from "@/data/iconAssets";
+
 import brandLogo from "../../assets/logo-aiautomationhub.webp";
 
 /* ========================================
@@ -25,13 +28,7 @@ const LINKEDIN_URL: string = "";
    LOCAL BRAND ASSETS
 ======================================== */
 
-const CONTACT_ICONS = {
-  email: "/images/brands/gmail.svg",
-  phone: "/images/brands/phone-call.svg",
-  whatsapp: "/images/brands/whatsapp-icon.svg",
-  instagram: "/images/brands/instagram-2016-5.svg",
-  linkedin: "/images/brands/linkedin-icon.svg",
-} as const;
+const CONTACT_ICONS = contactAssets;
 
 const PROJECT_TOPICS = [
   "AI Automation",
@@ -70,18 +67,11 @@ function ContactIcon({ src, compact = false }: ContactIconProps) {
         ${compact ? "h-8 w-8" : "h-11 w-11"}
       `}
     >
-      <img
+      <ServiceImage
         src={src}
         alt=""
-        width={compact ? 20 : 28}
-        height={compact ? 20 : 28}
-        className={`
-          block object-contain
-          ${compact ? "h-5 w-5" : "h-7 w-7"}
-        `}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
+        size={compact ? 20 : 28}
+        className="block object-contain"
       />
     </span>
   );
@@ -543,13 +533,10 @@ export default function ContactSection() {
                     }}
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg px-2 py-3 text-sm font-semibold transition-colors aria-pressed:bg-foreground aria-pressed:text-background"
                   >
-                    <img
+                    <ServiceImage
                       src={CONTACT_ICONS.whatsapp}
                       alt=""
-                      width={22}
-                      height={22}
-                      className="h-[22px] w-[22px] shrink-0 object-contain"
-                      draggable={false}
+                      size={22}
                     />
                     WhatsApp
                   </button>
@@ -776,13 +763,10 @@ export default function ContactSection() {
                     <Send size={16} aria-hidden="true" />
                   ) : (
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
-                      <img
+                      <ServiceImage
                         src={CONTACT_ICONS.whatsapp}
                         alt=""
-                        width={20}
-                        height={20}
-                        className="h-5 w-5 object-contain"
-                        draggable={false}
+                        size={20}
                       />
                     </span>
                   )}

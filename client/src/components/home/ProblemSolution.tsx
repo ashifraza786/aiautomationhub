@@ -1,20 +1,17 @@
 import { useState } from "react";
 
-import {
-  PhoneMissed,
-  Receipt,
-  ShieldCheck,
-  Zap,
-  Boxes,
-  ArrowRight,
-  BarChart3,
-  Check,
-  Workflow,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import {
+  serviceAssets,
+  solutionAssets,
+  appAssets,
+  contactAssets,
+} from "@/data/iconAssets";
 
 import "./problems.css";
 
@@ -31,7 +28,7 @@ const C = {
 const beforeItems = [
   {
     id: "reception",
-    icon: PhoneMissed,
+    image: solutionAssets.reception,
     label: "Missed calls & enquiries",
     description:
       "Potential customers leave when your team cannot respond in time.",
@@ -51,7 +48,7 @@ const beforeItems = [
   },
   {
     id: "payments",
-    icon: Receipt,
+    image: solutionAssets.payments,
     label: "Delayed customer payments",
     description:
       "Unpaid invoices and manual payment follow-ups consume staff time.",
@@ -71,7 +68,7 @@ const beforeItems = [
   },
   {
     id: "access",
-    icon: ShieldCheck,
+    image: solutionAssets.access,
     label: "Unnoticed security incidents",
     description: "Unexpected access or after-hours activity may go unnoticed.",
     impact: "Delayed incident response and increased operational risk.",
@@ -91,7 +88,7 @@ const beforeItems = [
   },
   {
     id: "energy",
-    icon: Zap,
+    image: solutionAssets.energy,
     label: "Unnecessary energy consumption",
     description:
       "Equipment continues consuming electricity outside operating hours.",
@@ -111,7 +108,7 @@ const beforeItems = [
   },
   {
     id: "inventory",
-    icon: Boxes,
+    image: solutionAssets.inventory,
     label: "Stock shortages & inventory gaps",
     description:
       "High-demand products run out before replacement stock arrives.",
@@ -133,6 +130,64 @@ const beforeItems = [
 ];
 
 type Scenario = (typeof beforeItems)[number];
+
+const workflowAssets: Record<
+  string,
+  readonly [string, string, string, string, string]
+> = {
+  reception: [
+    contactAssets.phone,
+    serviceAssets.workflow,
+    serviceAssets.ai,
+    serviceAssets.automation,
+    serviceAssets.crm,
+  ],
+
+  payments: [
+    serviceAssets.billing,
+    serviceAssets.database,
+    serviceAssets.workflow,
+    solutionAssets.payments,
+    appAssets.reports,
+  ],
+
+  access: [
+    solutionAssets.access,
+    serviceAssets.crm,
+    serviceAssets.workflow,
+    serviceAssets.automation,
+    appAssets.reports,
+  ],
+
+  energy: [
+    solutionAssets.energy,
+    serviceAssets.workflow,
+    serviceAssets.analytics,
+    serviceAssets.automation,
+    appAssets.dataEntry,
+  ],
+
+  inventory: [
+    serviceAssets.inventory,
+    appAssets.dataEntry,
+    serviceAssets.analytics,
+    solutionAssets.inventory,
+    serviceAssets.crm,
+  ],
+};
+
+const defaultWorkflowAssets = [
+  serviceAssets.workflow,
+  serviceAssets.database,
+  serviceAssets.ai,
+  serviceAssets.automation,
+  appAssets.reports,
+] as const;
+
+
+
+
+
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0 },
@@ -149,8 +204,6 @@ function BeforeItem({
   selected: boolean;
   choose: () => void;
 }) {
-  const Icon = item.icon;
-
   return (
     <motion.div
       variants={fadeUp}
@@ -175,7 +228,7 @@ function BeforeItem({
             color: C.green,
           }}
         >
-          <Icon size={20} aria-hidden="true" />{" "}
+          <ServiceImage src={item.image} alt="" size={20} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold">{item.label}</span>
@@ -206,12 +259,12 @@ function BeforeItem({
 function SystemNode({
   title,
   subtitle,
-  icon: Icon,
+  image,
   className = "",
 }: {
   title: string;
   subtitle: string;
-  icon: typeof Workflow;
+  image: string;
   className?: string;
 }) {
   return (
@@ -222,14 +275,19 @@ function SystemNode({
       <div className="problem-node flex items-center gap-2.5">
         <div
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: C.sage, color: C.green }}
+          style={{
+            backgroundColor: C.sage,
+            color: C.green,
+          }}
         >
-          <Icon className="h-4 w-4" aria-hidden="true" />
+          <ServiceImage src={image} alt="" size={16} />
         </div>
+
         <div className="min-w-0">
           <p className="text-xs font-semibold" style={{ color: C.charcoal }}>
             {title}
           </p>
+
           <p className="mt-0.5 text-[10px]" style={{ color: C.gray }}>
             {subtitle}
           </p>
@@ -239,8 +297,9 @@ function SystemNode({
   );
 }
 
-function ConnectedSystemVisual({ steps }: Scenario) {
+function ConnectedSystemVisual({ id, steps }: Scenario) {
   const reduceMotion = useReducedMotion();
+  const images = workflowAssets[id] ?? defaultWorkflowAssets;
 
   return (
     <div
@@ -326,14 +385,14 @@ function ConnectedSystemVisual({ steps }: Scenario) {
           <SystemNode
             title={steps[0][0]}
             subtitle={steps[0][1]}
-            icon={Workflow}
+            image={images[0]}
             className="w-full !p-2 sm:!p-3"
           />
 
           <SystemNode
             title={steps[1][0]}
             subtitle={steps[1][1]}
-            icon={BarChart3}
+            image={images[1]}
             className="w-full !p-2 sm:!p-3"
           />
         </div>
@@ -368,7 +427,7 @@ function ConnectedSystemVisual({ steps }: Scenario) {
             }}
           >
             <div className="mx-auto flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14">
-              <Workflow color={C.green} size={28} aria-hidden="true" />
+              <ServiceImage src={images[2]} alt="" size={28} />
             </div>
 
             <p
@@ -409,14 +468,14 @@ function ConnectedSystemVisual({ steps }: Scenario) {
           <SystemNode
             title={steps[3][0]}
             subtitle={steps[3][1]}
-            icon={Workflow}
+            image={images[3]}
             className="w-full !p-2 sm:!p-3"
           />
 
           <SystemNode
             title={steps[4][0]}
             subtitle={steps[4][1]}
-            icon={BarChart3}
+            image={images[4]}
             className="w-full !p-2 sm:!p-3"
           />
         </div>
@@ -456,8 +515,10 @@ function ConnectedSystemVisual({ steps }: Scenario) {
   );
 }
 
-function MobileConnectedSystem({ steps }: Scenario) {
+function MobileConnectedSystem({ id, steps }: Scenario) {
   const reduceMotion = useReducedMotion();
+
+  const images = workflowAssets[id] ?? defaultWorkflowAssets;
 
   return (
     <div className="mt-5 lg:hidden">
@@ -466,12 +527,12 @@ function MobileConnectedSystem({ steps }: Scenario) {
         style={{ borderColor: C.border, backgroundColor: C.sage }}
       >
         <div className="grid grid-cols-2 gap-2.5">
-          {steps.slice(0, 2).map((item) => (
+          {steps.slice(0, 2).map((item, index) => (
             <SystemNode
               key={item[0]}
               title={item[0]}
               subtitle={item[1]}
-              icon={Workflow}
+              image={images[index]}
             />
           ))}
         </div>
@@ -500,7 +561,7 @@ function MobileConnectedSystem({ steps }: Scenario) {
           style={{ borderColor: "rgba(184,62,24,0.28)" }}
         >
           <div className="mx-auto flex h-12 w-12 items-center justify-center">
-            <Workflow color={C.green} size={28} aria-hidden="true" />
+            <ServiceImage src={images[2]} alt="" size={28} />
           </div>
           <p
             className="mt-2 text-sm font-semibold"
@@ -533,12 +594,12 @@ function MobileConnectedSystem({ steps }: Scenario) {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          {steps.slice(3).map((item) => (
+          {steps.slice(3).map((item, index) => (
             <SystemNode
               key={item[0]}
               title={item[0]}
               subtitle={item[1]}
-              icon={Workflow}
+              image={images[index + 3]}
             />
           ))}
         </div>
@@ -832,10 +893,10 @@ export default function ProblemSolution() {
                     className="mt-3 flex items-start gap-2 border-t pt-3"
                     style={{ borderColor: C.border }}
                   >
-                    <BarChart3
+                    <ServiceImage
+                      src={serviceAssets.analytics}
+                      alt=""
                       size={15}
-                      style={{ color: C.green }}
-                      aria-hidden="true"
                     />
 
                     <span className="text-xs leading-relaxed">
@@ -922,3 +983,5 @@ export default function ProblemSolution() {
     </section>
   );
 }
+
+

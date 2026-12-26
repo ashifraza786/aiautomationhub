@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { industries } from "../layout/navigation";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { industryAssets } from "@/data/iconAssets";
 
 const examples = {
   retail: {
@@ -225,7 +227,7 @@ export default function Industries() {
           role="group"
           aria-label="Choose an industry"
         >
-          {industries.map(({ id, icon: Icon, name }, i) => (
+          {industries.map(({ id, name }, i) => (
             <button
               type="button"
               key={id}
@@ -242,7 +244,14 @@ export default function Industries() {
                   : "border-[#ddd6ca] bg-white text-[#242524]")
               }
             >
-              <Icon aria-hidden size={16} />
+              <ServiceImage
+                src={industryAssets[id]}
+                alt=""
+                size={16}
+                style={{
+                  filter: selected === i ? "brightness(0) invert(1)" : "none",
+                }}
+              />
               {name}
             </button>
           ))}
@@ -255,7 +264,7 @@ export default function Industries() {
         >
           <div>
             <div className="flex items-center gap-3 text-[#a63512] font-bold text-sm">
-              <item.icon aria-hidden size={24} />
+              <ServiceImage src={industryAssets[item.id]} alt="" size={24} />
               {item.name}
             </div>
             <h3
@@ -354,3 +363,4 @@ export default function Industries() {
     </section>
   );
 }
+

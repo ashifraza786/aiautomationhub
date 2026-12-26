@@ -1,18 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Building2,
-  Check,
-  Code2,
-  Globe2,
-  Workflow,
-  Radio,
-  Compass,
-  Pause,
-  Play,
-} from "lucide-react";
+import { ArrowRight, Check, Pause, Play } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -42,7 +29,7 @@ const categories = [
       "API & Business Integrations",
     ],
     href: "/solutions/ai-automation",
-    icon: Bot,
+    image: serviceAssets.ai,
     accent: "blue",
     visualTitle: "Workflow Builder",
     visualSubtitle: "Lead Automation",
@@ -62,7 +49,7 @@ const categories = [
       "Custom Applications",
     ],
     href: "/solutions/custom-software",
-    icon: Code2,
+    image: serviceAssets.software,
     accent: "blue",
     visualTitle: "Business Software",
     visualSubtitle: "Operations System",
@@ -82,7 +69,7 @@ const categories = [
       "Reporting & Business Data",
     ],
     href: "/solutions/erp-business-systems",
-    icon: Building2,
+    image: serviceAssets.erp,
     accent: "violet",
     visualTitle: "Business Operations",
     visualSubtitle: "Connected ERP",
@@ -102,7 +89,7 @@ const categories = [
       "Portals & Web Apps",
     ],
     href: "/solutions/websites-digital-solutions",
-    icon: Globe2,
+    image: serviceAssets.websites,
     accent: "mint",
     visualTitle: "Digital Experience",
     visualSubtitle: "Business Website",
@@ -122,7 +109,7 @@ const categories = [
       "Maintenance Alerts",
     ],
     href: "/services/ai-iot",
-    icon: Radio,
+    image: serviceAssets.iot,
     accent: "blue",
     visualTitle: "Equipment monitor",
     visualSubtitle: "After-hours power",
@@ -143,7 +130,7 @@ const categories = [
       "Exception Alerts",
     ],
     href: "/services/analytics",
-    icon: BarChart3,
+    image: serviceAssets.analytics,
     accent: "blue",
     visualTitle: "Margin dashboard",
     visualSubtitle: "Order breakdown",
@@ -164,7 +151,7 @@ const categories = [
       "Pilot & Roadmap Design",
     ],
     href: "/services/consulting",
-    icon: Compass,
+    image: serviceAssets.consulting,
     accent: "blue",
     visualTitle: "Pilot planning",
     visualSubtitle: "Invoice processing",
@@ -224,7 +211,12 @@ function CategoryVisual({
                 accent.icon,
               ].join(" ")}
             >
-              <ServiceImage src={category.image} size={16} />
+              <ServiceImage
+                src={category.image}
+                alt=""
+                size={24}
+                loading="eager"
+              />
             </div>
 
             <div>
@@ -316,7 +308,7 @@ function CategoryVisual({
         {/* Visual footer */}
         <div className="mt-5 flex items-center justify-between border-t border-border/70 pt-4">
           <div className="flex items-center gap-2">
-            <Workflow className="h-3.5 w-3.5 text-primary" />
+            <ServiceImage src={serviceAssets.workflow} alt="" size={14} />
 
             <span className="text-[9px] font-medium text-muted-foreground">
               Concept system view
@@ -544,7 +536,12 @@ export default function WhatWeBuild() {
                       getAccentClasses(active.accent).icon,
                     ].join(" ")}
                   >
-                    <ServiceImage src={active.image} size={20} />
+                    <ServiceImage
+                      src={active.image}
+                      alt=""
+                      size={28}
+                      loading="eager"
+                    />
                   </div>
 
                   <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl">
@@ -648,3 +645,4 @@ export default function WhatWeBuild() {
     </section>
   );
 }
+

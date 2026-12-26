@@ -1,50 +1,45 @@
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Check,
-  Globe2,
-  MousePointer2,
-  Target,
-  UserPlus,
-} from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, appAssets } from "@/data/iconAssets";
 
 const growthSteps = [
   {
     id: "campaign",
     label: "Campaign",
     detail: "Reach the audience",
-    icon: Target,
+    image: serviceAssets.consulting,
   },
   {
     id: "traffic",
     label: "Traffic",
     detail: "Visitors arrive",
-    icon: MousePointer2,
+    image: serviceAssets.analytics,
   },
   {
     id: "website",
     label: "Website",
     detail: "Experience & engage",
-    icon: Globe2,
+    image: appAssets.website,
   },
   {
     id: "lead",
     label: "Lead",
     detail: "Opportunity created",
-    icon: UserPlus,
+    image: appAssets.dataEntry,
   },
   {
     id: "crm",
     label: "CRM",
     detail: "Lead organized",
-    icon: Check,
+    image: serviceAssets.crm,
   },
   {
     id: "conversion",
     label: "Conversion",
     detail: "Business action",
-    icon: BarChart3,
+    image: appAssets.reports,
   },
 ];
 
@@ -98,7 +93,7 @@ export default function BusinessGrowthShowcase() {
         <div className="flex items-center justify-between border-b border-border/70 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
-              <BarChart3 className="h-4 w-4" />
+              <ServiceImage src={serviceAssets.growth} alt="" size={16} />
             </div>
 
             <div>
@@ -154,7 +149,6 @@ export default function BusinessGrowthShowcase() {
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-6 sm:gap-2">
               {growthSteps.map((step, index) => {
-                const Icon = step.icon;
                 const isActive = index === activeStep;
                 const isComplete = index < activeStep;
 
@@ -214,7 +208,7 @@ export default function BusinessGrowthShowcase() {
                               : "border-border bg-elevated text-muted-foreground",
                         ].join(" ")}
                       >
-                        <Icon className="h-3.5 w-3.5" />
+                        <ServiceImage src={step.image} alt="" size={14} />
                       </motion.div>
 
                       <p className="relative z-10 mt-2 truncate text-center text-[9px] font-semibold text-foreground">
@@ -366,3 +360,4 @@ export default function BusinessGrowthShowcase() {
     </div>
   );
 }
+

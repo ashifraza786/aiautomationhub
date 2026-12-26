@@ -1,19 +1,15 @@
+import ProfileOwner from "./ProfileOwner";
+import LeadTimeline from "./LeadTimeline";
+import LeadQualification from "./LeadQualification";
+export { priority } from "./LeadQualification";
 import ClientAccount from "./ClientAccount";
-import ProposalBuilder from "./Proposalbuilder";
+import ProposalBuilder from "./ProposalBuilder";
 import DiscoveryMeetings from "./DiscoveryMeetings";
 import LeadResearch from "./LeadResearch";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 
-const weights = [25, 25, 20, 15, 15];
-const criteria = [
-  "Problem severity",
-  "Solution fit",
-  "Purchasing capacity",
-  "Decision-maker access",
-  "Urgency",
-];
 const channels = [
   "Manual",
   "Referral",
@@ -26,18 +22,6 @@ const channels = [
   "Email",
   "Market research",
 ] as const;
-export function priority(values: (number | null)[] | null) {
-  if (!values || values.length !== 5 || values.some((x) => x === null))
-    return "Unscored";
-  const score =
-    weights.reduce((sum, w, i) => sum + w * (values[i] ?? 0), 0) / 100;
-  return (
-    (score >= 75 ? "Hot" : score >= 45 ? "Warm" : "Cold") +
-    " · " +
-    score +
-    "/100"
-  );
-}
 const input =
   "mt-1 block w-full rounded-lg border bg-background p-3 font-normal";
 export default function LeadProfile({
@@ -54,10 +38,6 @@ export default function LeadProfile({
     retry: false,
     refetchOnWindowFocus: false,
     staleTime: 0,
-  });
-  const history = trpc.contact.history.useQuery(id ?? 1, {
-    enabled: id !== null,
-    retry: false,
   });
   const utils = trpc.useUtils();
   const [, go] = useLocation();
@@ -79,8 +59,10 @@ export default function LeadProfile({
         api.getLeads.invalidate(),
         api.getStats.invalidate(),
         api.pipeline.invalidate(),
+        api.leadIntelligence.invalidate(),
         api.profile.invalidate(),
         api.history.invalidate(),
+        api.timeline.invalidate(),
         api.followUps.invalidate(),
       ]);
       if (!id) go("/admin/leads/" + data.saved);
@@ -215,45 +197,14 @@ export default function LeadProfile({
                 className={input}
                 rows={5}
                 name="requirements"
+                placeholder="Describe the workflow, desired outcome, confirmed budget range and timeline."
                 required
                 maxLength={20000}
                 defaultValue={row?.requirements}
               />
             </label>
           </section>
-          <section className="min-w-0 rounded-2xl border p-5">
-            <h2 className="text-lg font-semibold">Lead priority</h2>
-            <p
-              aria-live="polite"
-              className="my-4 rounded-xl bg-[#063f34] p-5 text-xl font-bold text-white"
-            >
-              {priority(assessment)}
-            </p>
-            <p>
-              Enter 0–100 per factor. Leave unknowns blank. Hot starts at 75,
-              warm at 45.
-            </p>
-            {criteria.map((title, i) => (
-              <label key={title} className="mt-4 block">
-                {title} ({weights[i]}%)
-                <input
-                  className={input}
-                  type="number"
-                  min={0}
-                  max={100}
-                  step={1}
-                  placeholder="Unknown"
-                  value={assessment[i] ?? ""}
-                  onChange={(e) => {
-                    const a = [...assessment];
-                    a[i] =
-                      e.target.value === "" ? null : Number(e.target.value);
-                    rate(a);
-                  }}
-                />
-              </label>
-            ))}
-          </section>
+          <LeadQualification values={assessment} onChange={rate} />
         </fieldset>
         <div className="my-5 flex flex-wrap items-center gap-4">
           <button
@@ -270,6 +221,7 @@ export default function LeadProfile({
           )}
         </div>
       </form>
+      {row && <ProfileOwner key={row.id} id={row.id} />}
       {row && <ClientAccount key={"account-" + row.id} lead={row} />}
       {row && (
         <ProposalBuilder
@@ -289,23 +241,7 @@ export default function LeadProfile({
           name={row.fullName}
         />
       )}
-      {row && (
-        <section>
-          <h2 className="text-lg font-semibold">Recent activity</h2>
-          {history.isError
-            ? "History unavailable"
-            : !history.data
-              ? "Loading…"
-              : !history.data.length
-                ? "No changes yet."
-                : history.data.map((h) => (
-                    <p key={h.id} className="break-words border-b py-3 text-sm">
-                      {new Date(h.changedAt).toLocaleString("en-IN")} ·{" "}
-                      {h.previous} → {h.status} · {h.note || "Updated"}
-                    </p>
-                  ))}
-        </section>
-      )}
+      {row && <LeadTimeline key={row.id} leadId={row.id} />}
     </main>
   );
 }

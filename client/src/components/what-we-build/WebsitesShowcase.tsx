@@ -1,32 +1,32 @@
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Check,
-  Globe2,
-  MousePointer2,
-  UserPlus,
-} from "lucide-react";
+import { Check, MousePointer2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, appAssets } from "@/data/iconAssets";
 
 const journeySteps = [
   {
     id: "visitor",
     label: "Visitor",
+    image: appAssets.website,
     detail: "Arrives on website",
   },
   {
     id: "interaction",
     label: "Interaction",
+    image: serviceAssets.workflow,
     detail: "Explores & engages",
   },
   {
     id: "lead",
     label: "New Lead",
+    image: appAssets.dataEntry,
     detail: "Form submitted",
   },
   {
     id: "crm",
     label: "CRM",
+    image: serviceAssets.crm,
     detail: "Lead captured",
   },
 ];
@@ -34,7 +34,6 @@ const journeySteps = [
 export default function WebsitesShowcase() {
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const step = journeySteps[activeStep];
 
   useEffect(() => {
     if (isPaused) return;
@@ -78,7 +77,7 @@ export default function WebsitesShowcase() {
         <div className="flex items-center justify-between border-b border-border/70 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-mint/25 bg-mint/10 text-mint">
-              <Globe2 className="h-4 w-4" />
+              <ServiceImage src={serviceAssets.websites} alt="" size={16} />
             </div>
 
             <div>
@@ -212,7 +211,7 @@ export default function WebsitesShowcase() {
               <div className="border-t border-border/50 px-3 py-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2">
-                    <UserPlus className="h-3 w-3 shrink-0 text-mint" />
+                    <ServiceImage src={appAssets.dataEntry} alt="" size={12} />
 
                     <span className="truncate text-[8px] text-muted-foreground">
                       Business enquiry form
@@ -257,7 +256,6 @@ export default function WebsitesShowcase() {
 
             <div className="grid grid-cols-4 gap-2">
               {journeySteps.map((step, index) => {
-                const Icon = Globe2;
                 const isActive = index === activeStep;
                 const isComplete = index < activeStep;
 
@@ -301,7 +299,7 @@ export default function WebsitesShowcase() {
                               : "border-border bg-elevated text-muted-foreground",
                         ].join(" ")}
                       >
-                        <Icon className="h-3 w-3" />
+                        <ServiceImage src={step.image} alt="" size={12} />
                       </motion.div>
 
                       <p className="mt-2 truncate text-center text-[8px] font-semibold text-foreground">
@@ -360,3 +358,4 @@ export default function WebsitesShowcase() {
     </div>
   );
 }
+

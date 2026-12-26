@@ -1,19 +1,11 @@
 import { flushSync } from "react-dom";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Check,
-  CircleDot,
-  Megaphone,
-  MousePointerClick,
-  Settings2,
-  TrendingUp,
-  Wrench,
-} from "lucide-react";
+
+import { ArrowDownRight, ArrowRight, Check, CircleDot } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets } from "@/data/iconAssets";
 
 const stages = [
   {
@@ -32,7 +24,7 @@ const stages = [
 
     metric: "Website visitor-to-enquiry conversion rate",
 
-    icon: Wrench,
+    image: serviceAssets.websites,
   },
 
   {
@@ -51,7 +43,7 @@ const stages = [
 
     metric: "Cost per qualified lead by marketing channel",
 
-    icon: Megaphone,
+    image: serviceAssets.consulting,
   },
 
   {
@@ -70,7 +62,7 @@ const stages = [
 
     metric: "Percentage of qualified leads assigned to a sales owner",
 
-    icon: MousePointerClick,
+    image: serviceAssets.crm,
   },
 
   {
@@ -89,7 +81,7 @@ const stages = [
 
     metric: "Average time from enquiry to first response",
 
-    icon: Bot,
+    image: serviceAssets.ai,
   },
 
   {
@@ -108,7 +100,7 @@ const stages = [
 
     metric: "Qualified lead-to-customer conversion rate",
 
-    icon: TrendingUp,
+    image: serviceAssets.growth,
   },
 
   {
@@ -128,7 +120,7 @@ const stages = [
     metric:
       "Customer acquisition cost and marketing ROI where attribution is reliable",
 
-    icon: BarChart3,
+    image: serviceAssets.analytics,
   },
 ] as const;
 
@@ -159,7 +151,6 @@ function StageButton({
   reduceMotion,
   onSelect,
 }: StageButtonProps) {
-  const Icon = stage.icon;
   const accent = accentClasses();
 
   return (
@@ -198,7 +189,7 @@ function StageButton({
               : "border-border bg-background/70 text-muted-foreground group-hover:text-foreground"
           }`}
         >
-          <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+          <ServiceImage src={stage.image} alt="" size={19} />
         </span>
 
         <span className="min-w-0 flex-1">
@@ -260,7 +251,7 @@ function GrowthVisualization({
   reduceMotion: boolean;
 }) {
   const selected = stages[selectedIndex];
-  const SelectedIcon = selected.icon;
+
   const accent = accentClasses();
 
   return (
@@ -307,7 +298,7 @@ function GrowthVisualization({
           <span
             className={`flex h-8 w-8 items-center justify-center rounded-2xl border ${accent.border} ${accent.background} ${accent.text} sm:h-14 sm:w-14`}
           >
-            <SelectedIcon size={26} strokeWidth={1.6} aria-hidden="true" />
+            <ServiceImage src={selected.image} alt="" size={26} />
           </span>
           <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.13em] text-foreground sm:text-xs">
             {selected.label}
@@ -318,7 +309,6 @@ function GrowthVisualization({
         </motion.div>
 
         {stages.map((stage, index) => {
-          const Icon = stage.icon;
           const isSelected = index === selectedIndex;
           const positions = [
             "left-[50%] top-[4%]",
@@ -346,7 +336,7 @@ function GrowthVisualization({
                   : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
-              <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+              <ServiceImage src={stage.image} alt="" size={21} />
               <span className="absolute -bottom-5 font-mono text-[9px] text-muted-foreground">
                 {stage.number}
               </span>
@@ -364,7 +354,8 @@ function GrowthVisualization({
             cx="50"
             cy="50"
             r="24"
-            stroke="#00452F" stroke-width="1.8"
+            stroke="#00452F"
+            strokeWidth="1.8"
             strokeOpacity="0.13"
             strokeDasharray="1.5 2.5"
           />
@@ -523,11 +514,7 @@ export default function BusinessGrowth() {
                 <span
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${accentClasses().border} ${accentClasses().background} ${accentClasses().text}`}
                 >
-                  <selectedStage.icon
-                    size={19}
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
+                  <ServiceImage src={selectedStage.image} alt="" size={19} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
@@ -589,10 +576,11 @@ export default function BusinessGrowth() {
           className="mt-12 flex flex-col gap-5 border-t border-border/70 pt-8 md:mt-16 md:flex-row md:items-center md:justify-between md:pt-10"
         >
           <div className="flex items-start gap-3">
-            <Settings2
-              className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-              strokeWidth={1.7}
-              aria-hidden="true"
+            <ServiceImage
+              src={serviceAssets.workflow}
+              alt=""
+              size={20}
+              className="mt-0.5"
             />
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

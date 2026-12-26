@@ -1,36 +1,32 @@
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Bot,
-  Check,
-  Globe2,
-  Layers3,
-  MessageCircle,
-  Workflow,
-} from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets } from "@/data/iconAssets";
 
 const workflowSteps = [
   {
     id: "lead",
-    icon: Globe2,
+    image: serviceAssets.websites,
     label: "New Lead",
     detail: "Website / Campaign",
   },
   {
     id: "ai",
-    icon: Bot,
+    image: serviceAssets.ai,
     label: "AI Agent",
     detail: "Understand & qualify",
   },
   {
     id: "crm",
-    icon: Layers3,
+    image: serviceAssets.crm,
     label: "CRM",
     detail: "Store & organize",
   },
   {
     id: "action",
-    icon: MessageCircle,
+    image: serviceAssets.automation,
     label: "Action",
     detail: "Follow-up",
   },
@@ -102,7 +98,7 @@ export default function AIAutomationShowcase({
           <div className="flex items-center justify-between border-b border-border/70 pb-4">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
-                <Bot className="h-4 w-4" />
+                <ServiceImage src={serviceAssets.ai} alt="" size={16} />
               </div>
 
               <div>
@@ -152,7 +148,6 @@ export default function AIAutomationShowcase({
 
           <div className="space-y-0">
             {workflowSteps.map((step, index) => {
-              const Icon = step.icon;
               const isActive = index === activeStep;
               const isComplete = index < activeStep;
               const isLast = index === workflowSteps.length - 1;
@@ -220,7 +215,7 @@ export default function AIAutomationShowcase({
                               : "border-border bg-elevated text-muted-foreground",
                       ].join(" ")}
                     >
-                      <Icon className="h-4 w-4" />
+                      <ServiceImage src={step.image} alt="" size={16} />
                     </motion.div>
 
                     {/* Content */}
@@ -305,7 +300,7 @@ export default function AIAutomationShowcase({
         <div className="mt-5 border-t border-border/70 pt-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Workflow className="h-3.5 w-3.5 text-primary" />
+              <ServiceImage src={serviceAssets.workflow} alt="" size={14} />
 
               <span className="text-[9px] font-medium text-muted-foreground">
                 Automation capabilities
@@ -355,3 +350,4 @@ export default function AIAutomationShowcase({
     </div>
   );
 }
+

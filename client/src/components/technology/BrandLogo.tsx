@@ -5,16 +5,18 @@ interface BrandLogoProps {
   brand: TechnologyBrand;
   size?: number;
   className?: string;
+  loading?: "eager" | "lazy";
 }
 
 export default function BrandLogo({
   brand,
   size = 36,
   className = "",
+  loading = "lazy",
 }: BrandLogoProps) {
-  const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
 
-  const failed = failedSource === brand.logo;
+  const failed = !brand.logo || failedSources.includes(brand.logo);
 
   return (
     <span
@@ -23,6 +25,7 @@ export default function BrandLogo({
       style={{
         width: size,
         height: size,
+        flexShrink: 0,
       }}
     >
       {!failed ? (
@@ -31,10 +34,23 @@ export default function BrandLogo({
           alt=""
           width={size}
           height={size}
-          loading="lazy"
+          loading={loading}
           decoding="async"
           draggable={false}
-          onError={() => setFailedSource(brand.logo)}
+          onError={() => {
+            setFailedSources((previous) =>
+              previous.includes(brand.logo)
+                ? previous
+                : [...previous, brand.logo],
+            );
+
+            if (import.meta.env.DEV) {
+              console.warn(
+                `[BrandLogo] SVG unavailable: ${brand.name}`,
+                brand.logo,
+              );
+            }
+          }}
           style={{
             display: "block",
             width: "100%",

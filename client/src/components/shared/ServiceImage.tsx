@@ -1,44 +1,73 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 interface ServiceImageProps {
   src: string;
   alt?: string;
   size?: number;
   className?: string;
+  style?: CSSProperties;
+  fallbackSrc?: string;
+  loading?: "eager" | "lazy";
 }
 
 export default function ServiceImage({
   src,
   alt = "",
-  size = 32,
+  size = 28,
   className = "",
+  style,
+  fallbackSrc,
+  loading = "lazy",
 }: ServiceImageProps) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [failedAssets, setFailedAssets] = useState<string[]>([]);
 
-  if (failedSrc === src) {
+  const activeSrc = [src, fallbackSrc].find(
+    (asset): asset is string =>
+      typeof asset === "string" &&
+      asset.length > 0 &&
+      !failedAssets.includes(asset),
+  );
+
+  if (!activeSrc) {
     return (
       <span
         aria-hidden="true"
-        style={{ width: size, height: size }}
-        className="inline-block shrink-0"
+        className={className}
+        style={{
+          display: "inline-block",
+          width: size,
+          height: size,
+          flexShrink: 0,
+          ...style,
+        }}
       />
     );
   }
 
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
       width={size}
       height={size}
-      loading="lazy"
+      loading={loading}
       decoding="async"
       draggable={false}
-      onError={() => {
-        setFailedSrc(src);
-        console.warn("Missing service image:", src);
+      className={`inline-block shrink-0 object-contain ${className}`}
+      style={{
+        width: size,
+        height: size,
+        objectFit: "contain",
+        flexShrink: 0,
+        ...style,
       }}
-      className={`shrink-0 object-contain ${className}`}
+      onError={() => {
+        setFailedAssets((previous) => [...previous, activeSrc]);
+
+        if (import.meta.env.DEV) {
+          console.warn("SVG asset unavailable:", activeSrc);
+        }
+      }}
     />
   );
 }

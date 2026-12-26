@@ -108,6 +108,31 @@ export const appAssets = {
   workflow: `${APP_PATH}/workflow.svg`,
 } as const;
 
+export const processAssets = {
+  discover: serviceAssets.consulting,
+  design: serviceAssets.erp,
+  deploy: appAssets.deployment,
+  optimize: serviceAssets.analytics,
+
+  requirements: appAssets.reports,
+  challenges: serviceAssets.workflow,
+  opportunities: serviceAssets.ai,
+
+  database: serviceAssets.database,
+  workflow: serviceAssets.workflow,
+  architecture: serviceAssets.erp,
+
+  development: serviceAssets.software,
+  integration: serviceAssets.iot,
+  quality: solutionAssets.access,
+
+  performance: serviceAssets.growth,
+  improvements: serviceAssets.consulting,
+  roadmap: appAssets.workflow,
+} as const;
+
+export type ProcessAssetKey = keyof typeof processAssets;
+
 // ==========================================
 // 06. CENTRAL ASSET REGISTRY
 // ==========================================
@@ -118,6 +143,8 @@ export const iconAssets = {
   brands: brandAssets,
   contact: contactAssets,
   apps: appAssets,
+  industries: industryAssets,
+  process: processAssets,
 } as const;
 
 // ==========================================
@@ -129,3 +156,17 @@ export type SolutionAssetKey = keyof typeof solutionAssets;
 export type BrandAssetKey = keyof typeof brandAssets;
 export type ContactAssetKey = keyof typeof contactAssets;
 export type AppAssetKey = keyof typeof appAssets;
+
+const INDUSTRY_PATH = "/images/industries";
+
+export const industryAssets = {
+  retail: `${INDUSTRY_PATH}/retail.svg`,
+  healthcare: `${INDUSTRY_PATH}/healthcare.svg`,
+  manufacturing: `${INDUSTRY_PATH}/manufacturing.svg`,
+  "real-estate": `${INDUSTRY_PATH}/real-estate.svg`,
+  hospitality: `${INDUSTRY_PATH}/hospitality.svg`,
+  logistics: `${INDUSTRY_PATH}/logistics.svg`,
+  professional: `${INDUSTRY_PATH}/professional-services.svg`,
+} as const;
+
+export type IndustryAssetKey = keyof typeof industryAssets;

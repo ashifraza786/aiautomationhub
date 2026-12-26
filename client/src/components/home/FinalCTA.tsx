@@ -1,17 +1,10 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Sparkles,
-  Workflow,
-  BrainCircuit,
-  Globe2,
-  Blocks,
-  Radio,
-  ChartColumn,
-  Compass,
-} from "lucide-react";
+
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, contactAssets } from "@/data/iconAssets";
 
 const palette = {
   ivory: "#FAF6EF",
@@ -25,34 +18,34 @@ const palette = {
 
 const capabilities = [
   {
-    icon: BrainCircuit,
+    image: serviceAssets.ai,
     label: "AI Automation",
   },
   {
-    icon: Globe2,
+    image: serviceAssets.websites,
     label: "Website & App Development",
   },
   {
-    icon: Blocks,
+    image: serviceAssets.software,
     label: "Custom Software",
   },
   {
-    icon: Workflow,
+    image: serviceAssets.erp,
     label: "ERP & CRM",
   },
   {
-    icon: Radio,
+    image: serviceAssets.iot,
     label: "AI & IoT Integration",
   },
   {
-    icon: ChartColumn,
+    image: serviceAssets.analytics,
     label: "Data Analytics & BI",
   },
   {
-    icon: Compass,
+    image: serviceAssets.consulting,
     label: "Technology Consulting",
   },
-];
+] as const;
 
 export default function FinalCTA() {
   const [topics, setTopics] = useState<string[]>([]);
@@ -143,11 +136,7 @@ export default function FinalCTA() {
                 backgroundColor: "rgba(255,255,255,0.68)",
               }}
             >
-              <Sparkles
-                className="h-3.5 w-3.5 shrink-0"
-                style={{ color: palette.green }}
-                aria-hidden="true"
-              />
+              <ServiceImage src={serviceAssets.consulting} alt="" size={14} />
 
               <span
                 className="text-[10px] font-semibold uppercase tracking-[0.13em] sm:text-[11px]"
@@ -190,7 +179,7 @@ export default function FinalCTA() {
                 <span className="font-normal text-[#54534f]">(optional)</span>
               </legend>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {capabilities.map(({ icon: Icon, label }) => {
+                {capabilities.map(({ image, label }) => {
                   const chosen = topics.includes(label);
                   return (
                     <button
@@ -211,10 +200,11 @@ export default function FinalCTA() {
                           : "bg-white text-[#242524] border-[#ddd6ca] hover:border-[#b83e18]")
                       }
                     >
-                      <Icon
-                        aria-hidden
+                      <ServiceImage
+                        src={image}
+                        alt=""
                         size={16}
-                        color={chosen ? "#ffad88" : "#b83e18"}
+                        className={chosen ? "brightness-0 invert" : ""}
                       />
                       {label}
                       {chosen && <span aria-hidden>✓</span>}

@@ -1,20 +1,31 @@
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Check,
-  CircleDollarSign,
-  ClipboardList,
-  Package,
-  Users,
-} from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, appAssets } from "@/data/iconAssets";
+
 const navigationItems = [
-  { label: "Overview", icon: BarChart3 },
-  { label: "Orders", icon: ClipboardList },
-  { label: "Inventory", icon: Package },
-  { label: "Billing", icon: CircleDollarSign },
-  { label: "CRM", icon: Users },
+  {
+    label: "Overview",
+    image: serviceAssets.growth,
+  },
+  {
+    label: "Orders",
+    image: appAssets.reports,
+  },
+  {
+    label: "Inventory",
+    image: serviceAssets.inventory,
+  },
+  {
+    label: "Billing",
+    image: serviceAssets.billing,
+  },
+  {
+    label: "CRM",
+    image: serviceAssets.crm,
+  },
 ];
 
 const orderStates = ["Processing", "Confirmed"];
@@ -100,7 +111,6 @@ export default function CustomSoftwareShowcase() {
 
             <div className="space-y-1">
               {navigationItems.map((item) => {
-                const Icon = item.icon;
                 const selected = activeNav === item.label;
 
                 return (
@@ -115,7 +125,7 @@ export default function CustomSoftwareShowcase() {
                         : "text-muted-foreground hover:bg-elevated hover:text-foreground",
                     ].join(" ")}
                   >
-                    <Icon className="h-3 w-3 shrink-0" />
+                    <ServiceImage src={item.image} alt="" size={12} />
                     <span className="truncate">{item.label}</span>
                   </button>
                 );
@@ -228,8 +238,11 @@ export default function CustomSoftwareShowcase() {
                   <span className="text-[8px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                     Inventory
                   </span>
-
-                  <Package className="h-3 w-3 text-primary" />
+                  <ServiceImage
+                    src={serviceAssets.inventory}
+                    alt=""
+                    size={12}
+                  />
                 </div>
 
                 <motion.div

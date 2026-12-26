@@ -84,6 +84,8 @@ export default function LeadOwner({
                 );
               }
               await Promise.all([
+                utils.contact.leadIntelligence.invalidate(),
+                utils.contact.timeline.invalidate({ leadId: row.id }),
                 utils.contact.websiteInbox.invalidate(),
                 utils.contact.enquiryOwners.invalidate(),
                 utils.contact.ownershipHistory.invalidate(row.id),
@@ -103,7 +105,7 @@ export default function LeadOwner({
               {row.ownerId && <option value="0">Remove assignment</option>}
               {people.map((p) => (
                 <option key={p.id} value={p.id} disabled={p.id === row.ownerId}>
-                  {p.name} #{p.id} · {p.role} · {p.total} inbox
+                  {p.name} #{p.id} · {p.role} · {p.total} website inbox
                 </option>
               ))}
             </select>

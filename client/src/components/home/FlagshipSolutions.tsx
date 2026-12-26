@@ -21,7 +21,7 @@ export const cases = [
   {
     id: "reception",
     icon: PhoneCall,
-    logo: "/images/icons/Ai Receptionist.svg",
+    logo: solutionAssets.reception,
     name: "AI Revenue Recovery & Receptionist",
     goal: "Give callers a way to book after hours.",
     description:
@@ -42,7 +42,7 @@ export const cases = [
   {
     id: "payments",
     icon: Receipt,
-    logo: "/images/icons/payment-recovery.svg",
+    logo: solutionAssets.payments,
     name: "Smart Payment Recovery",
     goal: "Follow up on the balance that’s actually due.",
     description:
@@ -65,7 +65,7 @@ export const cases = [
 
     icon: ShieldCheck,
 
-    logo: "/images/icons/business-monitoring.svg",
+    logo: solutionAssets.access,
 
     name: "Smart Business Monitoring",
 
@@ -95,7 +95,7 @@ export const cases = [
 
     icon: Zap,
 
-    logo: "/images/icons/energy-monitoring.svg",
+    logo: solutionAssets.energy,
 
     name: "Smart Energy & Equipment Monitoring",
 
@@ -122,7 +122,7 @@ export const cases = [
 
     icon: Boxes,
 
-    logo: "/images/icons/inventory-management.svg",
+    logo: solutionAssets.inventory,
 
     name: "Intelligent Inventory & Profit Protection",
 
@@ -377,3 +377,4 @@ export default function FlagshipSolutions() {
     </section>
   );
 }
+

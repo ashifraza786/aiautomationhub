@@ -28,8 +28,12 @@ import {
   MessageCircleQuestion,
   type LucideIcon,
 } from "lucide-react";
-import { serviceAssets, solutionAssets } from "@/data/iconAssets";
-
+import {
+  serviceAssets,
+  solutionAssets,
+  appAssets,
+  industryAssets,
+} from "@/data/iconAssets";
 type Item = [
   icon: LucideIcon,
   label: string,
@@ -318,6 +322,7 @@ export const groups: Group[] = [
         name,
         summary,
         "/#industry-" + id,
+        industryAssets[id],
       ],
     ),
   },
@@ -326,32 +331,36 @@ export const groups: Group[] = [
   {
     title: "Our Work",
     intro:
-      "Explore our projects, software prototypes and research initiatives.",
-    action: ["Full portfolio", "/work"],
+      "Explore client projects, product prototypes and research initiatives.",
+    action: ["Explore all projects", "/work"],
     items: [
       [
         FolderOpen,
-        "Case studies",
-        "Featured projects on the homepage",
-        "/#selected-work",
+        "Project portfolio",
+        "Explore our software projects and innovations",
+        "/work",
+        appAssets.reports,
       ],
       [
         Database,
-        "ERP management",
-        "Sales, stock and billing concept",
+        "Business systems",
+        "ERP and connected business applications",
         "/work/erp-management-system",
+        serviceAssets.erp,
       ],
       [
-        Workflow,
-        "AI automation",
-        "Lead workflow concept",
-        "/work/ai-automation-case-study",
+        Bot,
+        "AI & research",
+        "Intelligent automation and research initiatives",
+        "/work/ai-based-early-detection-of-medication-non-adherence",
+        serviceAssets.ai,
       ],
       [
         Globe,
-        "Digital store",
-        "Website and commerce concept",
+        "Digital experiences",
+        "Websites and digital business platforms",
         "/work/business-website-digital-store",
+        appAssets.website,
       ],
     ],
   },
@@ -360,10 +369,29 @@ export const groups: Group[] = [
   {
     title: "Company",
     intro: "Meet AI Automation Hub and discover how we approach a project.",
+
     items: [
-      [Users, "About us", "Our company and approach", "/about"],
-      [Compass, "Vision & mission", "Where we are heading", "/#future-vision"],
-      [Route, "Our process", "From discovery to delivery", "/process"],
+      [
+        Users,
+        "About us",
+        "Our company and approach",
+        "/about",
+        serviceAssets.consulting,
+      ],
+      [
+        Compass,
+        "Vision & mission",
+        "Where we are heading",
+        "/#future-vision",
+        serviceAssets.growth,
+      ],
+      [
+        Route,
+        "Our process",
+        "From discovery to delivery",
+        "/process",
+        serviceAssets.workflow,
+      ],
     ],
   },
 
@@ -371,24 +399,35 @@ export const groups: Group[] = [
   {
     title: "Resources",
     intro: "Useful starting points for planning your next project.",
+
     items: [
-      [Cpu, "Technology", "Tools and capabilities", "/technology"],
+      [
+        Cpu,
+        "Technology",
+        "Tools and capabilities",
+        "/technology",
+        serviceAssets.iot,
+      ],
       [
         BookOpen,
         "Workflow examples",
         "Explore our business solution areas",
         solutions,
+        appAssets.workflow,
       ],
       [
         MessageCircleQuestion,
         "What should I prepare?",
         "Bring a description of the problem, the tools you use and your ideal outcome.",
+        undefined,
+        appAssets.reports,
       ],
       [
         MessageCircleQuestion,
         "Can I request a consultation?",
         "Yes. Share your needs in the project form and the team can follow up.",
         "/start-project",
+        serviceAssets.consulting,
       ],
     ],
   },

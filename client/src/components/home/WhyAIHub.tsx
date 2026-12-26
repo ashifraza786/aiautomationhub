@@ -1,16 +1,10 @@
 import "./why.css";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Blocks,
-  Check,
-  Workflow,
-  Globe2,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, solutionAssets } from "@/data/iconAssets";
 
 const journey = [
   {
@@ -22,7 +16,7 @@ const journey = [
     outcome:
       "A clearly defined business problem, project priorities and agreed success criteria.",
     flow: ["Understand business", "Identify impact", "Define solution"],
-    icon: Workflow,
+    image: serviceAssets.workflow,
   },
 
   {
@@ -34,7 +28,7 @@ const journey = [
     outcome:
       "A practical technology plan that identifies what to retain, integrate or improve.",
     flow: ["Review systems", "Plan architecture", "Connect & scale"],
-    icon: Globe2,
+    image: serviceAssets.erp,
   },
 
   {
@@ -46,7 +40,7 @@ const journey = [
     outcome:
       "Agreed access controls, approval rules and responsibility for handling exceptions.",
     flow: ["Define access", "Validate actions", "Human oversight"],
-    icon: Blocks,
+    image: solutionAssets.access,
   },
 
   {
@@ -60,7 +54,7 @@ const journey = [
       "Clear project expectations, acceptance criteria and a measurable improvement plan.",
     flow: ["Agree scope", "Review delivery", "Measure results"],
 
-    icon: Sparkles,
+    image: serviceAssets.analytics,
   },
 ];
 
@@ -138,7 +132,6 @@ export default function WhyAIHub() {
           <div className="reason-journey">
             <div className="reason-journey-list" aria-label="Our approach">
               {journey.map((item, index) => {
-                const Icon = item.icon;
                 const isActive = activeJourney === index;
 
                 return (
@@ -154,7 +147,7 @@ export default function WhyAIHub() {
                   >
                     <span className="reason-journey-number">{item.number}</span>
                     <span className="reason-journey-icon">
-                      <Icon size={19} strokeWidth={1.6} />
+                      <ServiceImage src={item.image} alt="" size={19} />
                     </span>
                     <span className="reason-journey-title">
                       <span>{item.eyebrow}</span>

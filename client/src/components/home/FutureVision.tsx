@@ -1,17 +1,10 @@
 import { useState, useEffect } from "react";
 import { productIdeas } from "../layout/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BrainCircuit,
-  CheckCircle2,
-  Globe2,
-  Layers3,
-  Network,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import ServiceImage from "@/components/shared/ServiceImage";
+import { serviceAssets, solutionAssets } from "@/data/iconAssets";
 
 const stages = [
   {
@@ -19,7 +12,7 @@ const stages = [
     title: "Digital Presence",
     description:
       "Build professional digital platforms that connect businesses with their customers.",
-    icon: Globe2,
+    image: serviceAssets.websites,
     color: "blue",
   },
   {
@@ -27,7 +20,7 @@ const stages = [
     title: "Business Systems",
     description:
       "Connect customer records, business operations and internal processes through reliable software.",
-    icon: Layers3,
+    image: serviceAssets.erp,
     color: "blue",
   },
   {
@@ -35,7 +28,7 @@ const stages = [
     title: "Automation",
     description:
       "Reduce repetitive work through connected workflows, integrations and intelligent automation.",
-    icon: Workflow,
+    image: serviceAssets.automation,
     color: "violet",
   },
   {
@@ -43,7 +36,7 @@ const stages = [
     title: "Intelligence",
     description:
       "Use AI and business data to support informed decisions and operational improvements.",
-    icon: BrainCircuit,
+    image: serviceAssets.ai,
     color: "violet",
   },
   {
@@ -51,9 +44,16 @@ const stages = [
     title: "SaaS Products",
     description:
       "Transform validated business solutions into configurable, scalable subscription-based software.",
-    icon: Sparkles,
+    image: serviceAssets.software,
     color: "mint",
   },
+];
+const productIconAssets: readonly string[] = [
+  solutionAssets.reception,
+  solutionAssets.payments,
+  solutionAssets.access,
+  solutionAssets.energy,
+  solutionAssets.inventory,
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -186,7 +186,6 @@ export default function FutureVision() {
 
           <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-5">
             {stages.map((stage, index) => {
-              const Icon = stage.icon;
               const isAutomation = index === 2;
               const isFuture = index === 4;
 
@@ -251,11 +250,7 @@ export default function FutureVision() {
                         iconSurface,
                       ].join(" ")}
                     >
-                      <Icon
-                        className={["h-5 w-5", iconColor].join(" ")}
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
+                      <ServiceImage src={stage.image} alt="" size={20} />
                     </div>
 
                     {index < stages.length - 1 && (
@@ -317,7 +312,13 @@ export default function FutureVision() {
 
           <div className="relative">
             <p className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#ffad88]">
-              <Network size={17} /> Product roadmap
+              <ServiceImage
+                src={serviceAssets.workflow}
+                alt=""
+                size={17}
+                className="brightness-0 invert"
+              />
+              Product roadmap
             </p>
             <h3
               className="mt-3 text-3xl sm:text-4xl text-white"
@@ -334,7 +335,7 @@ export default function FutureVision() {
               aria-label="Product concepts"
               className="my-6 flex flex-wrap gap-2"
             >
-              {productIdeas.map(({ icon: Icon, title, id }, i) => (
+              {productIdeas.map(({ title, id }, i) => (
                 <button
                   key={id}
                   type="button"
@@ -351,7 +352,12 @@ export default function FutureVision() {
                     history.replaceState(history.state, "", "#product-" + id);
                   }}
                 >
-                  <Icon size={16} aria-hidden="true" />
+                  <ServiceImage
+                    src={productIconAssets[i] ?? serviceAssets.software}
+                    alt=""
+                    size={16}
+                    className={i === selected ? "" : "brightness-0 invert"}
+                  />
                   {title}
                 </button>
               ))}
